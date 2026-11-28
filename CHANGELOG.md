@@ -4,7 +4,13 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
-## Unreleased
+## v0.5.0
+
+lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
+asks whether you already use Ligus, and one link brings all your
+workspaces), passkey steps confirmed on your desktop or phone, leaving a
+workspace, turns that say why they don't run with **Run here this time**,
+no silent stand-in runtimes, and secrets only from `host.toml`.
 
 ### Changed
 
@@ -32,8 +38,6 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 - The recovery key screen after creating a workspace can't be closed by
   accident: `esc` or ctrl-c asks **Finish later?** (Keep going / Finish
   later), and finishing later leaves the key unconfirmed.
-- lt builds on a pre-release commit of the Ligus crates (the passkey
-  hand-off); the release pins the Ligus 0.5 tag.
 - A workspace runtime's `--secret-ref` resolves on this terminal only when
   `host.toml` in lt's data dir declares that name for the workspace
   (`[workspaces."<workspace id>"] secrets = ["<name>"]`), as on every Ligus
@@ -105,6 +109,13 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   already use Ligus, or when the checked invite is for a workspace it
   already has; `ctrl-l` switches to linking. It is only a hint: joining
   still works.
+
+### Dependencies
+
+- Built on the Ligus 0.5.0 crates (`ligus-core` and `ligus-runtime`,
+  previously 0.4.1): the passkey hand-off, one link for all your
+  workspaces, the one-step Add an agent form, leaving a workspace and
+  synced renames, and where a turn waits and how a reply ended.
 
 ## v0.4.1
 
