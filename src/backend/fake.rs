@@ -2945,7 +2945,12 @@ impl SetupOps for FakeOps {
         self.with(|w| {
             w.agents
                 .iter()
-                .map(|a| AgentFact { id: agent_uuid(a.id.as_str()), name: a.handle.clone(), runtime_id: a.runtime.0.clone() })
+                .map(|a| AgentFact {
+                    id: agent_uuid(a.id.as_str()),
+                    name: a.handle.clone(),
+                    runtime_id: a.runtime.0.clone(),
+                    ..Default::default()
+                })
                 .collect()
         })
         .unwrap_or_default()
