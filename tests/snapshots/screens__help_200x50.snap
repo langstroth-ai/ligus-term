@@ -44,11 +44,11 @@ expression: screen
 ┃                              ┃│                             ┃  +                        Create or join a workspace                     ┃                     ││                                      │
 ┃                              ┃│                             ┃  u                        Set up: an agent, a tool, a folder, a box, a ph┃                     ││                                      │
 ┃                              ┃│                             ┃  unbound                  Link this computer to my devices               ┃                     ││                                      │
+┃                              ┃│                             ┃  unbound                  Link a device: show a short code your new devic┃                     ││                                      │
 ┃                              ┃│                             ┃  unbound                  Approval requests waiting in this workspace (re┃                     ││                                      │
-┃                              ┃│                             ┃  unbound                  Leave this workspace (asks first; others see yo┃                     ││                                      │
-┃                              ┃╰─────────────────────────────┃  c, 1                     Chats                                          ┃─────────────────────╯│                                      │
-┃                              ┃                              ┃  f, 2                     Workflows and runs                             ┃                      │                                      │
-┃                              ┃╭ Message the room ───────────┃  p, 3                     Proposals                                      ┃─────────────────────╮│                                      │
-┃                              ┃│i to write · @ mentions an ag┃  a, 4                     Agents and hand-offs                           ┃                     ││                                      │
+┃                              ┃╰─────────────────────────────┃  unbound                  Leave this workspace (asks first; others see yo┃─────────────────────╯│                                      │
+┃                              ┃                              ┃  c, 1                     Chats                                          ┃                      │                                      │
+┃                              ┃╭ Message the room ───────────┃  f, 2                     Workflows and runs                             ┃─────────────────────╮│                                      │
+┃                              ┃│i to write · @ mentions an ag┃  p, 3                     Proposals                                      ┃                     ││                                      │
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰─────────────────────────────┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛─────────────────────╯╰──────────────────────────────────────╯
 / search  ↑↓ scroll  pgup/pgdn page  g/G top/end  esc close                                                                                                              peer to peer · 1 running · demo
