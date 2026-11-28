@@ -160,6 +160,8 @@ pub enum Event {
         until: i64,
         why: String,
     },
+    /// The short code on screen moved on (used, expired, posted again).
+    LinkCode(LinkCodeView),
     /// A live link request moved on (`rid` names it; a stale one is ignored).
     LiveLink {
         rid: String,
@@ -238,6 +240,12 @@ pub trait Backend: Send + Sync {
     /// The live approval requests in the workspace's approval mailbox, read
     /// only: they are approved on a desktop or a phone.
     async fn approvals(&self, workspace: &WorkspaceId) -> Result<Vec<ApprovalRequest>>;
+    /// Show a short code for `workspace`'s approval address: a new device of
+    /// yours types it to link itself. Kept posted (again after a relay
+    /// restart) until it is used or expires; progress is [`Event::LinkCode`].
+    async fn link_code_show(&self, workspace: &WorkspaceId) -> Result<LinkCodeView>;
+    /// The code's screen closed: take a code nobody typed back.
+    async fn link_code_close(&self) -> Result<()>;
     /// The person this computer is a device of, once linked.
     fn linked_person(&self) -> Option<String>;
     /// Where linking stands: linked, or a request waiting for the
@@ -394,6 +402,12 @@ pub trait Backend: Send + Sync {
     /// The Set up list for `workspace` (or before there is one): each flow
     /// and what is done (cheap: no network, no probes).
     async fn setup_status(&self, workspace: Option<&WorkspaceId>) -> Result<Vec<FlowRow>>;
+    /// The "Set up Ligus" checklist for `workspace` (cheap and local: no
+    /// network); `None` before there is a workspace.
+    async fn setup_checklist(&self, workspace: Option<&WorkspaceId>) -> Result<Option<crate::setup::Checklist>>;
+    /// Clean up's Remove from view: hide `key` (`kind:id`) on this device
+    /// only; nothing in the workspace changes.
+    async fn setup_hide(&self, key: &str) -> Result<()>;
     /// A flow's form for these values so far (a harness's models fill in
     /// once it is chosen).
     async fn setup_form(&self, workspace: Option<&WorkspaceId>, flow: LtFlow, inputs: SetupInputs) -> Result<SetupForm>;

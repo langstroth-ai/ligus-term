@@ -410,10 +410,6 @@ pub enum Overlay {
         member: MemberId,
         sel: usize,
     },
-    RuntimePicker {
-        agent: AgentId,
-        sel: usize,
-    },
     ConfirmRemove {
         member: MemberId,
         name: String,
@@ -448,9 +444,20 @@ pub enum Overlay {
     Approvals {
         list: Option<std::result::Result<Vec<ApprovalRequest>, String>>,
     },
+    /// Link a device: the short code a new device of yours types (`None`
+    /// while it is posted; the error when it can't be).
+    LinkCode {
+        view: Option<std::result::Result<crate::backend::model::LinkCodeView, String>>,
+    },
     /// The Set up list (`u`): each guided flow and what is done.
     Setup {
         sel: usize,
+    },
+    /// Set up Ligus's Clean up: the leftovers, one action each. Remove from
+    /// view asks first (`confirming`); a removal is the desktop's.
+    Cleanup {
+        sel: usize,
+        confirming: bool,
     },
     /// One flow, one step per screen (`crate::app::setup`).
     SetupFlow(Box<crate::app::setup::Wizard>),
@@ -756,6 +763,9 @@ pub struct State {
     pub checkout: Option<String>,
     /// The Set up list's rows; `None` while loading.
     pub setup_rows: Option<Vec<crate::setup::FlowRow>>,
+    /// The Set up Ligus checklist (`None` while loading or before a
+    /// workspace).
+    pub setup_checklist: Option<crate::setup::Checklist>,
 
     /// The toast on screen: at most one, in the status bar's centre.
     pub toasts: Vec<Toast>,
@@ -889,6 +899,7 @@ impl State {
             handoffs: vec![],
             checkout: None,
             setup_rows: None,
+            setup_checklist: None,
             toasts: vec![],
             log: vec![],
             sync_status: HashMap::new(),

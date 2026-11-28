@@ -134,6 +134,8 @@ struct MemberRec {
 }
 
 struct World {
+    /// Clean up keys removed from view (Set up Ligus).
+    setup_hidden: Vec<String>,
     your_name: Option<String>,
     you: MemberId,
     order: Vec<WorkspaceId>,
@@ -199,6 +201,8 @@ pub const DEMO_APPROVER: &str = "2C41-88E0-1B9D-04AF-6E73";
 /// The demo's approval address (what a desktop's My devices > Add a
 /// computer copies). The demo answers any `ligusaddr1:` text; one that
 /// holds `no-mailbox` behaves like a relay without an approval mailbox.
+/// The short code the demo shows under Link a device.
+pub const DEMO_SHORT_CODE: &str = "K7Q-4MX";
 pub const DEMO_ADDRESS: &str = "ligusaddr1:eyJ2IjoxLCJyZWxheSI6Imh0dHBzOi8vcmVsYXkuZXhhbXBsZSJ9";
 /// The code both screens show in the demo.
 pub const DEMO_MATCH_CODE: &str = "K7Q4 M9X2";
@@ -226,6 +230,7 @@ impl FakeBackend {
     pub fn new(cfg: FakeConfig) -> Self {
         let (tx, _) = broadcast::channel(4096);
         let world = World {
+            setup_hidden: Vec::new(),
             your_name: None,
             you: MemberId::new("m-you"),
             order: vec![],
@@ -1679,8 +1684,16 @@ impl Backend for FakeBackend {
 
     async fn link_live(&self, address: &str) -> Result<LiveLinkStart> {
         let address = address.trim();
-        if !address.starts_with("ligusaddr1:") || address.len() < 16 {
-            return err("not a Ligus approval address (expected ligusaddr1:...)");
+        // The demo takes any short code but ZZZ-ZZZ (nobody shows it).
+        match crate::link_code::short_code_in(address) {
+            Some((code, _)) if code == "ZZZZZZ" => {
+                return err("no device is showing that code on relay.langstroth.ai: check it, or get a new one on your desktop");
+            }
+            Some(_) => {}
+            None if !address.starts_with("ligusaddr1:") || address.len() < 16 => {
+                return err("not a short code (K7Q-4MX) or an approval address (ligusaddr1:...)");
+            }
+            None => {}
         }
         let request = self.link_request().await?;
         if address.contains("no-mailbox") {
@@ -1766,6 +1779,19 @@ impl Backend for FakeBackend {
         if w.live.as_deref() == Some(rid) {
             w.live = None;
         }
+        Ok(())
+    }
+
+    async fn link_code_show(&self, workspace: &WorkspaceId) -> Result<LinkCodeView> {
+        let now = {
+            let mut w = self.lock();
+            w.ws(workspace)?;
+            w.clock
+        };
+        Ok(LinkCodeView { code: DEMO_SHORT_CODE.into(), relay: None, expires_at: now + 10 * MIN, state: LinkCodeState::Live, notice: None })
+    }
+
+    async fn link_code_close(&self) -> Result<()> {
         Ok(())
     }
 
@@ -2739,6 +2765,31 @@ impl Backend for FakeBackend {
         Ok(crate::setup::rows(&ops, Some(crate::setup::device_row(self.linked_person()))))
     }
 
+    async fn setup_checklist(&self, workspace: Option<&WorkspaceId>) -> Result<Option<crate::setup::Checklist>> {
+        use ligus_runtime::setup::checklist::{self, Facts, fixture};
+        if workspace.is_none() {
+            return Ok(None);
+        }
+        // The shared fixture every surface renders, with this demo's hidden keys.
+        let Ok(mut facts) = serde_json::from_str::<Facts>(fixture::SETTLED_TEAM_FACTS) else {
+            return err("the demo checklist didn't load");
+        };
+        facts.hidden = self.lock().setup_hidden.clone();
+        Ok(Some(checklist::checklist(&facts)))
+    }
+
+    async fn setup_hide(&self, key: &str) -> Result<()> {
+        if !key.contains(':') {
+            return err("not a Clean up key (kind:id)");
+        }
+        let mut w = self.lock();
+        let h = &mut w.setup_hidden;
+        if !h.iter().any(|k| k == key) {
+            h.push(key.to_string());
+        }
+        Ok(())
+    }
+
     async fn setup_form(
         &self,
         workspace: Option<&WorkspaceId>,
@@ -2808,8 +2859,8 @@ impl FakeOps {
 }
 
 use ligus_runtime::setup::{
-    AgentFact, FolderFact, HarnessFact, HostSourceFact, McpFact, OpsError, OpsResult, ProbeFact, RepoFact, RuntimeFact, RuntimeSpec,
-    SandboxFact, SetupOps, Surface, TestTurn,
+    AgentEdit, AgentFact, FolderFact, HarnessFact, HostSourceFact, McpFact, OpsError, OpsResult, ProbeFact, RepoFact, RuntimeFact,
+    RuntimeSpec, SandboxFact, SetupOps, Surface, TestTurn,
 };
 
 impl SetupOps for FakeOps {
@@ -2922,7 +2973,15 @@ impl SetupOps for FakeOps {
         self.with(|w| {
             w.agents
                 .iter()
-                .map(|a| AgentFact { id: agent_uuid(a.id.as_str()), name: a.handle.clone(), runtime_id: a.runtime.0.clone() })
+                .map(|a| AgentFact {
+                    id: agent_uuid(a.id.as_str()),
+                    name: a.handle.clone(),
+                    runtime_id: a.runtime.0.clone(),
+                    host_id: a.host.as_ref().map(|h| h.0.clone()).unwrap_or_default(),
+                    owner: if a.shared { String::new() } else { "me".into() },
+                    mine: !a.shared && a.can_manage,
+                    ..Default::default()
+                })
                 .collect()
         })
         .unwrap_or_default()
@@ -2964,6 +3023,28 @@ impl SetupOps for FakeOps {
     }
     fn add_agent(&mut self, name: &str, runtime_id: &str) -> OpsResult<uuid::Uuid> {
         self.add_agent_placed(name, runtime_id, "")
+    }
+    /// Change model… and Runs on… (rules 3 here: the runtime and the host).
+    fn change_agent(&mut self, agent_id: uuid::Uuid, edit: &AgentEdit) -> OpsResult<()> {
+        let runtime = edit.runtime_id.as_ref().map(|r| self.defined.get(r).cloned().unwrap_or_else(|| r.clone()));
+        let host = edit.host_id.clone();
+        let changed = self
+            .with(|w| {
+                let a = w.agents.iter_mut().find(|a| agent_uuid(a.id.as_str()) == agent_id)?;
+                if let Some(r) = &runtime {
+                    a.runtime = RuntimeId::new(r);
+                }
+                if let Some(h) = &host {
+                    a.host = (!h.is_empty()).then(|| HostId::new(h));
+                }
+                Some(())
+            })
+            .flatten();
+        if changed.is_none() {
+            return Err(OpsError::Failed("no such agent".into()));
+        }
+        self.changed(|w| Event::AgentsChanged { workspace: w });
+        Ok(())
     }
     fn add_agent_placed(&mut self, name: &str, runtime_id: &str, host_id: &str) -> OpsResult<uuid::Uuid> {
         let local = self.defined.get(runtime_id).cloned().unwrap_or_else(|| runtime_id.to_string());
