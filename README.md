@@ -161,9 +161,14 @@ name, your role, your chats):
 1. First run: answer **I already use Ligus on another device**. In an install you already use,
    press **D** in Settings or People (they say **This terminal is its own
    member** while it is), or type **link** in the palette (`:`).
-2. On your desktop: **Settings > Profile > My devices > Add a computer**, and
-   **Copy** its approval address (`ligusaddr1:…`, not a secret). Paste it into
-   `lt` and press **enter**: the request shows up on the desktop by itself.
+2. On your desktop: **Settings > Profile > My devices > Add a computer** shows
+   **Link a device** with a short code (`K7Q-4MX`). Type it into `lt` and press
+   **enter** (with your own relay, type its address after the code:
+   `K7Q-4MX https://relay.example.org`). The code works once, for 10 minutes,
+   and finds the desktop's approval address on the relay; you can also paste
+   that address (`ligusaddr1:…`, under **Other ways to link**). The request
+   shows up on the desktop by itself. If the relay restarts meanwhile, `lt`
+   asks again and says so.
 3. When the desktop opens it, both screens show the same 8-symbol code, framed
    in `lt` (`K7Q4 M9X2`). **Check your desktop shows the same code**, then
    choose **Yes, they match** in `lt` and confirm on the desktop with your
@@ -385,6 +390,18 @@ device and the workers: online (from heartbeats) or last seen, busy or
 idle, and their agents. Memory (`y`) shows agents' live task state and the
 workspace memory, read-only.
 
+#### Changing an agent's model or where it runs
+
+On an agent you manage, the row menu (`.`) has **Change model…** (`r`) and
+**Runs on…** (`o`). Each opens the Add an agent form for that agent with
+just that field: the models its source lists where it runs (a gateway's own
+list from its host, `auto` first when it lists one), or your own devices and
+the hosts that offer its source, each with its state and one line on what it
+means. What it asks for follows the workspace's rules: on rules 4, another
+model from the same source for your own agent needs no passkey; a move, or a
+shared agent, takes your passkey (handed to your desktop or phone) and, for a
+shared agent or someone else's host, an Admin.
+
 #### Adding an agent from this device
 
 "Add an agent" (`N`, the Agents view's primary action) opens a popup of
@@ -540,6 +557,19 @@ device. It is the same engine as `ligus setup` and the Ligus desktop's
 wizards, so the steps, checks, fix lines and rules are the same
 everywhere.
 
+Above the flows, **Set up Ligus** shows one line each for you, your
+passkey, this terminal's name, your other devices, your phone, a box, the
+agents and where each answers, the workspace and its rules, and Clean up:
+the same rows as the desktop's Settings > Set up Ligus, `ligus setup` and
+the phone's Health. `✓` is done, a grey `○` is something you never set up
+(never red), an amber `•` wants a look; each line names its one next step.
+`x` opens **Clean up**: the leftovers (members who asked to leave, devices
+revoked or never used, former members' hosts, old agent names), one action
+each. **Remove from view** hides one on this terminal only after you
+confirm with `y`; nothing changes in the workspace. Removing one from the
+workspace takes your passkey, on your desktop (Settings > Set up Ligus >
+Clean up).
+
 - `enter` runs a flow in a popup, one step per screen: pick a harness
   (each shows whether it is installed and signed in), type a name, take a
   model suggestion with `↑`/`↓`, tick the agents a tool may reach, switch a
@@ -577,7 +607,7 @@ On the command line, `lt setup` lists the flows and `lt setup FLOW` runs
 one, with the engine's field ids as flags, as `ligus setup` takes them:
 
 ```sh
-lt setup                                   # what is done (--json: ligus.checks.v1)
+lt setup                                   # Set up Ligus, then what is done (--json: ligus.checks.v1, with checklist)
 lt setup agent --name fixer --source codex --test-turn
 lt setup tool --id issues --kind url --url https://mcp.example.com/v1 --token - < token.txt
 lt setup folder --path ~/src/web --dry-run

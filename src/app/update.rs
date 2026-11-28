@@ -75,6 +75,7 @@ pub enum Msg {
     LinkConfirmed(Result<()>),
     /// The workspace's live approval requests (read only).
     Approvals(WorkspaceId, Result<Vec<ApprovalRequest>>),
+    LinkCodeShown(Result<crate::backend::model::LinkCodeView>),
     /// A join request read (no passkey yet): the request and its fingerprint.
     JoinRequestChecked(String, Result<JoinRequestCheck>),
     Admitted(Result<BoxAdmission>),
@@ -107,6 +108,10 @@ pub enum Msg {
     Edited(Result<String>),
     /// The Set up list's rows.
     SetupRows(Result<Vec<crate::setup::FlowRow>>),
+    /// The Set up Ligus checklist.
+    SetupChecklist(Result<Option<crate::setup::Checklist>>),
+    /// A Clean up item was removed from view (its key), or not.
+    SetupHidden(String, Result<()>),
     /// The passkey hand-offs left waiting in this data dir.
     PendingPresence(Result<Vec<PendingPresence>>),
     /// A resumed hand-off was confirmed and written (its summary), or not.
@@ -178,7 +183,6 @@ pub enum Effect {
     ArchiveProposal(WorkspaceId, ProposalId, bool),
     /// Hide (`true`) a proposal on this device, or show it again.
     HideProposal(WorkspaceId, ProposalId, bool),
-    SetAgentRuntime(WorkspaceId, AgentId, RuntimeId),
     /// Who may use an agent: everyone (`true`) or only its owner.
     SetAgentAccess(WorkspaceId, AgentId, bool),
     SetRole(WorkspaceId, MemberId, Role),
@@ -219,6 +223,10 @@ pub enum Effect {
     ConfirmLink,
     /// The workspace's live approval requests.
     LoadApprovals(WorkspaceId),
+    /// Show a short code for the workspace (Link a device).
+    ShowLinkCode(WorkspaceId),
+    /// Its screen closed: take the code back.
+    CloseLinkCode,
     ConnectDeployment {
         your_name: String,
         spec: DeploymentSpec,
@@ -252,6 +260,10 @@ pub enum Effect {
     EditDraft(String),
     /// The Set up list for the workspace (or before there is one).
     LoadSetup(Option<WorkspaceId>),
+    /// The Set up Ligus checklist for the workspace.
+    LoadChecklist(Option<WorkspaceId>),
+    /// Clean up: remove this key (`kind:id`) from view on this device.
+    SetupHide(String),
     /// A flow's form for the values so far.
     SetupForm(Option<WorkspaceId>, crate::setup::LtFlow, crate::setup::SetupInputs),
     /// Run a flow (as a person). The secrets go to the engine only.
@@ -688,6 +700,12 @@ fn update_inner(s: &mut State, msg: Msg) -> Vec<Effect> {
             }
             vec![]
         }
+        Msg::LinkCodeShown(r) => {
+            if let Some(Overlay::LinkCode { view }) = &mut s.overlay {
+                *view = Some(r.map_err(|e| e.0));
+            }
+            vec![]
+        }
         Msg::Approvals(w, r) => {
             if s.active.as_ref() == Some(&w)
                 && let Some(Overlay::Approvals { list }) = &mut s.overlay
@@ -735,7 +753,7 @@ fn update_inner(s: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Left(ws, Ok(())) => {
             let name = s.workspaces.iter().find(|w| w.id == ws).map(|w| w.name.clone()).unwrap_or_default();
             s.workspaces.retain(|w| w.id != ws);
-            s.toast(ToastKind::Ok, format!("Left \u{201c}{name}\u{201d}: others see you as asked to leave"));
+            s.toast(ToastKind::Ok, format!("Left \u{201c}{name}\u{201d}"));
             if s.active.as_ref() != Some(&ws) {
                 return vec![Effect::LoadWorkspaces];
             }
@@ -916,6 +934,23 @@ fn update_inner(s: &mut State, msg: Msg) -> Vec<Effect> {
             }
             vec![Effect::LoadPendingPresence]
         }
+        Msg::SetupChecklist(r) => {
+            // A checklist that can't be read leaves the flows as they are.
+            s.setup_checklist = r.ok().flatten();
+            if let Some(Overlay::Cleanup { sel, .. }) = &mut s.overlay {
+                let n = s.setup_checklist.as_ref().map_or(0, |c| c.cleanup.len());
+                *sel = (*sel).min(n.saturating_sub(1));
+            }
+            vec![]
+        }
+        Msg::SetupHidden(_, Ok(())) => {
+            s.toast(ToastKind::Ok, "Out of view on this terminal; nothing changed in the workspace".to_string());
+            vec![Effect::LoadChecklist(s.active.clone())]
+        }
+        Msg::SetupHidden(_, Err(e)) => {
+            s.toast(ToastKind::Error, format!("Couldn't remove it from view: {e}"));
+            vec![]
+        }
         Msg::SetupRows(Err(e)) => {
             s.toast(ToastKind::Error, format!("Couldn't list the setup flows: {e}"));
             vec![]
@@ -1057,6 +1092,13 @@ fn upsert_proposal(s: &mut State, ws: &WorkspaceId, p: Proposal) {
 fn event(s: &mut State, e: Event) -> Vec<Effect> {
     match e {
         Event::LiveLink { rid, update } => live_event(s, &rid, update),
+        Event::LinkCode(v) => {
+            if let Some(Overlay::LinkCode { view }) = &mut s.overlay {
+                // A notice stays only until the next change.
+                *view = Some(Ok(v));
+            }
+            vec![]
+        }
         Event::LinkWaiting { until, why } => {
             if let Some(f) = link_form(s)
                 && f.busy
@@ -1771,6 +1813,10 @@ fn live_event(s: &mut State, rid: &str, update: LiveLinkUpdate) -> Vec<Effect> {
         }
         LiveLinkUpdate::Checking => l.stage = LiveStage::Checking,
         LiveLinkUpdate::Retrying(why) => l.retrying = why,
+        LiveLinkUpdate::Reposted => {
+            l.stage = LiveStage::Waiting;
+            l.retrying = Some(crate::backend::model::RELAY_RESTARTED.into());
+        }
         LiveLinkUpdate::Verified { person, workspace } => l.stage = LiveStage::Confirm { person, workspace, yes: false, busy: false },
         LiveLinkUpdate::Ended(e) => {
             l.retrying = None;
@@ -1983,12 +2029,14 @@ fn submit_form(s: &mut State, your_name: Option<String>) -> Vec<Effect> {
     if form.mode == FormMode::Link {
         let typed = form.grant.text.trim().to_string();
         if typed.is_empty() {
-            form.error = Some("Paste the approval address your desktop shows".into());
+            form.error = Some("Type the code your desktop shows, or paste its approval address".into());
             return vec![];
         }
         let compact: String = typed.split_whitespace().collect();
-        // The approval address: the live path (code match).
-        if compact.starts_with("ligusaddr1:") {
+        // The approval address, or the short code that finds it: the live
+        // path (code match).
+        let short = crate::link_code::short_code_in(&typed).is_some();
+        if compact.starts_with("ligusaddr1:") || short {
             form.error = None;
             if live_in_flight(form).is_some() {
                 return vec![];
@@ -1996,7 +2044,7 @@ fn submit_form(s: &mut State, your_name: Option<String>) -> Vec<Effect> {
             form.live = Some(LiveLink { rid: None, stage: LiveStage::Sending, retrying: None });
             form.live_unavailable = false;
             form.link_checked = None;
-            return vec![Effect::LinkLive(compact)];
+            return vec![Effect::LinkLive(if short { typed } else { compact })];
         }
         let grant = match crate::link_code::grant_in(&typed) {
             crate::link_code::Pasted::Grant(g) => g,
@@ -2188,6 +2236,10 @@ fn overlay_key(s: &mut State, k: KeyEvent) -> Vec<Effect> {
             crate::app::setup::list_key(s, &k, sel)
         }
         Overlay::SetupFlow(_) => crate::app::setup::flow_key(s, &k),
+        Overlay::Cleanup { sel, confirming } => {
+            let (sel, confirming) = (*sel, *confirming);
+            crate::app::setup::cleanup_key(s, &k, sel, confirming)
+        }
         Overlay::Help { scroll, query, searching } => {
             let page = (s.term.1 as usize).saturating_sub(6).max(1);
             // Typing the search: arrows still scroll, enter keeps the
@@ -2396,6 +2448,18 @@ fn overlay_key(s: &mut State, k: KeyEvent) -> Vec<Effect> {
             FormOutcome::None => link_effects(f),
             out => link_code_outcome(s, out),
         },
+        Overlay::LinkCode { view } => match k.code {
+            KeyCode::Char('n') if matches!(view, Some(Ok(v)) if v.state == crate::backend::model::LinkCodeState::Expired) => {
+                let Some(w) = ws else { return vec![] };
+                s.overlay = Some(Overlay::LinkCode { view: None });
+                vec![Effect::ShowLinkCode(w)]
+            }
+            KeyCode::Esc | KeyCode::Enter | KeyCode::Char('q') => {
+                s.overlay = None;
+                vec![Effect::CloseLinkCode]
+            }
+            _ => vec![],
+        },
         Overlay::Approvals { .. } => match k.code {
             KeyCode::Char('r') => {
                 let Some(w) = ws else { return vec![] };
@@ -2510,33 +2574,6 @@ fn overlay_key(s: &mut State, k: KeyEvent) -> Vec<Effect> {
                             s.toast(ToastKind::Error, format!("Can't make them {}: {r}", role.label()));
                             vec![]
                         }
-                    }
-                }
-                _ => vec![],
-            }
-        }
-        Overlay::RuntimePicker { agent, sel } => {
-            let configured: Vec<RuntimeId> = s.runtimes.iter().filter(|r| r.configured).map(|r| r.id.clone()).collect();
-            let mut i = Sel { index: *sel };
-            if let Some(a) = nav
-                && a != Action::Select
-                && list_nav(&mut i, configured.len(), a)
-            {
-                *sel = i.index;
-                return vec![];
-            }
-            match k.code {
-                KeyCode::Esc => {
-                    s.overlay = None;
-                    vec![]
-                }
-                KeyCode::Enter => {
-                    let agent = agent.clone();
-                    let rt = configured.get(*sel).cloned();
-                    s.overlay = None;
-                    match (ws, rt) {
-                        (Some(w), Some(r)) => vec![Effect::SetAgentRuntime(w, agent, r)],
-                        _ => vec![],
                     }
                 }
                 _ => vec![],
@@ -3218,6 +3255,14 @@ fn main_action(s: &mut State, action: Action) -> Vec<Effect> {
             s.overlay = Some(Overlay::Approvals { list: None });
             vec![Effect::LoadApprovals(w)]
         }
+        ShowLinkCode => {
+            let Some(w) = ws else {
+                s.toast(ToastKind::Info, "Open a workspace first");
+                return vec![];
+            };
+            s.overlay = Some(Overlay::LinkCode { view: None });
+            vec![Effect::ShowLinkCode(w)]
+        }
         LeaveWorkspace => {
             let Some(w) = ws else {
                 s.toast(ToastKind::Info, "Open a workspace first");
@@ -3578,12 +3623,15 @@ fn main_action(s: &mut State, action: Action) -> Vec<Effect> {
             s.overlay = Some(Overlay::AddAgentPicker { sel: 0 });
             vec![]
         }
-        ChangeRuntime => {
-            let Some(a) = s.agents.get(s.agent_sel.index) else { return vec![] };
-            let configured: Vec<&Runtime> = s.runtimes.iter().filter(|r| r.configured).collect();
-            let sel = configured.iter().position(|r| r.id == a.runtime).unwrap_or(0);
-            s.overlay = Some(Overlay::RuntimePicker { agent: a.id.clone(), sel });
-            vec![]
+        ChangeRuntime | RunsOn => {
+            let Some(a) = s.agents.get(s.agent_sel.index).cloned() else { return vec![] };
+            if !a.can_manage {
+                let who = if a.shared { "an Admin" } else { "its owner" };
+                s.toast(ToastKind::Error, format!("Only {who} changes @{}", a.handle));
+                return vec![];
+            }
+            let change = if action == RunsOn { crate::app::setup::AgentChange::RunsOn } else { crate::app::setup::AgentChange::Model };
+            crate::app::setup::open_change(s, &a.id.0, &a.handle, change)
         }
         Toggle => {
             let Some(st) = &s.settings else { return vec![] };

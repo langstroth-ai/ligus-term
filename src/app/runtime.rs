@@ -59,7 +59,6 @@ pub async fn run_effect(b: Arc<dyn Backend>, fx: Effect) -> Msg {
         WithdrawApply(w, p) => Msg::ProposalUpdated(w.clone(), b.withdraw_apply(&w, &p).await),
         ArchiveProposal(w, p, on) => Msg::Shelved(w.clone(), b.archive_proposal(&w, &p, on).await),
         HideProposal(w, p, on) => Msg::Shelved(w.clone(), b.hide_proposal(&w, &p, on).await),
-        SetAgentRuntime(w, a, r) => done("Runtime changed", b.set_agent_runtime(&w, &a, &r).await),
         SetAgentAccess(w, a, everyone) => done(
             if everyone { "Everyone in the workspace can use it now" } else { "Only you can use it now" },
             b.set_agent_access(&w, &a, everyone).await,
@@ -89,6 +88,8 @@ pub async fn run_effect(b: Arc<dyn Backend>, fx: Effect) -> Msg {
         }
         ConfirmLink => Msg::LinkConfirmed(b.confirm_link().await),
         LoadApprovals(w) => Msg::Approvals(w.clone(), b.approvals(&w).await),
+        ShowLinkCode(w) => Msg::LinkCodeShown(b.link_code_show(&w).await),
+        CloseLinkCode => done("", b.link_code_close().await),
         ConnectDeployment { your_name, spec } => Msg::Created(b.connect_deployment(&your_name, spec).await),
         InspectJoinRequest(r) => Msg::JoinRequestChecked(r.clone(), b.inspect_join_request(&r).await),
         AdmitBox(w, r) => Msg::Admitted(b.admit_box(&w, r.as_deref()).await),
@@ -115,6 +116,11 @@ pub async fn run_effect(b: Arc<dyn Backend>, fx: Effect) -> Msg {
         // terminal); anywhere else there is no terminal to lend it.
         EditDraft(_) => Msg::Edited(Err(crate::backend::BackendError("the editor runs only in the full-screen app".into()))),
         LoadSetup(w) => Msg::SetupRows(b.setup_status(w.as_ref()).await),
+        LoadChecklist(w) => Msg::SetupChecklist(b.setup_checklist(w.as_ref()).await),
+        SetupHide(key) => {
+            let r = b.setup_hide(&key).await;
+            Msg::SetupHidden(key, r)
+        }
         SetupForm(w, flow, inputs) => Msg::SetupForm(flow, b.setup_form(w.as_ref(), flow, inputs).await),
         SetupRun { workspace, flow, inputs, secrets, dry_run, cancel } => {
             Msg::SetupRan(flow, b.setup_run(workspace.as_ref(), flow, inputs, secrets, dry_run, cancel).await)

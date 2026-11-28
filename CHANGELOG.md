@@ -12,7 +12,49 @@ workspaces), passkey steps confirmed on your desktop or phone, leaving a
 workspace, turns that say why they don't run with **Run here this time**,
 no silent stand-in runtimes, and secrets only from `host.toml`.
 
+### Added
+
+- **Add to my devices takes the desktop's short code.** Type the code
+  **Add a computer** shows (`K7Q-4MX`; with your own relay, its address after
+  the code) instead of pasting the approval address; `link-to K7Q-4MX` in
+  plain mode. A relay without short codes says to paste the address. If the
+  relay restarts while lt waits, it asks again (`link-reposted` in plain
+  mode). **Link a device: show a code** in the palette shows a code for a new
+  device of yours to type; its request goes to your desktop's Inbox. Needs
+  the matching Ligus and relay releases.
+
+- **Set up Ligus** leads the Set up list (`u`) and `lt setup`: one line
+  each for you, your passkey, this terminal's name, your devices, your
+  phone, a box, the agents, the workspace's rules and Clean up, the same
+  rows as the Ligus desktop, `ligus setup` and the phone's Health. Never
+  set up reads grey, never red. `x` opens Clean up, where **Remove from
+  view** hides a leftover on this terminal after a confirm; removing one
+  from the workspace is done on your desktop with your passkey. `lt setup
+  --json` carries the rows under `checklist`.
+
 ### Changed
+
+- On a rules-4 workspace **Leave workspace** says you'll be removed from it
+  (on rules 3 it still says others see you as asked to leave), and the toast
+  after leaving just says you left.
+- An agent's menu (`.` on it in Agents) has **Change model…** (`r`) and
+  **Runs on…** (`o`) in place of the runtime picker: the Add an agent form
+  for that agent with just that field, the models its source lists where it
+  runs, or your own devices and the hosts that offer its source with their
+  state. On a rules-4 workspace changing your own agent's model within its
+  source needs no passkey; moves and shared agents follow the workspace's
+  rules, with the passkey handed to your desktop or phone.
+- On a rules-4 workspace an agent's own run spec runs from what this
+  computer has (a CLI, a model server in `host.toml`), listed or not, and
+  **Run here this time** signs a one-turn delegation first, so the reply
+  counts on every device.
+- Read marks are kept per workspace (a chat's mark from before is still
+  used until you open that chat again), and the checkout this terminal
+  applies proposals in, per workspace, now lives in `ligus.db` beside the
+  desktop's and the CLI's folders. The first start copies it in once, after
+  a backup, and leaves `lt-state.json` as it was, so an older lt still finds
+  it. lt now also runs the database's other one-time upgrades at start, as
+  the desktop and the CLI do.
 
 - A turn that isn't this terminal's (an agent on another host, or someone
   else's agent while their devices are away) is never answered here after

@@ -67,7 +67,7 @@ fn subject(s: &State, a: Action) -> Option<Option<String>> {
     Some(match a {
         Approve | Reject | ApplyOnHost | WithdrawApply | ArchiveProposal | HideProposal => Some(s.selected_proposal()?.title.clone()),
         ChangeRole | RemoveMember => Some(s.selected_member()?.name.clone()),
-        ChangeRuntime | ToggleAccess => Some(format!("@{}", s.agents.get(s.agent_sel.index)?.handle)),
+        ChangeRuntime | RunsOn | ToggleAccess => Some(format!("@{}", s.agents.get(s.agent_sel.index)?.handle)),
         StartRun => match s.selected_workflow_item()? {
             WorkflowItem::Def(d) => Some(d.name.clone()),
             WorkflowItem::Run(r) => Some(s.workflows.iter().find(|d| d.id == r.workflow)?.name.clone()),
@@ -102,6 +102,7 @@ fn synonyms(a: Action) -> &'static str {
         Action::LinkDevice => "link add a computer device devices my devices desktop terminal lt same person second member invited myself",
         Action::AdmitBox => "box serve worker admission",
         Action::Approvals => "approve approval requests join box computer phone code match waiting",
+        Action::ShowLinkCode => "link a device short code new computer desktop add a computer my devices type",
         Action::Invite => "invite person people",
         Action::ChatRepo => "repo repository scratch folder code checkout new scratch repo",
         Action::KeepScratch => "keep scratch repo repository move save publish",

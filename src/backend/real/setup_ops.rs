@@ -29,7 +29,7 @@ use ligus_runtime::mcp::McpServerSpec;
 use ligus_runtime::model_catalog::ModelList;
 use ligus_runtime::setup::validate::{origin, same_origin};
 use ligus_runtime::setup::{
-    AgentFact, FolderFact, HarnessFact, HostFact, HostSourceFact, InviteFact, McpFact, OpsError, OpsResult, ProbeFact, RepoFact,
+    AgentEdit, AgentFact, FolderFact, HarnessFact, HostFact, HostSourceFact, InviteFact, McpFact, OpsError, OpsResult, ProbeFact, RepoFact,
     RuntimeFact, RuntimeSpec, SetupOps, Surface, TestTurn, service,
 };
 use uuid::Uuid;
@@ -359,6 +359,23 @@ impl SetupOps for RealOps {
         }
         Ok(id)
     }
+    fn change_agent(&mut self, agent_id: Uuid, edit: &AgentEdit) -> OpsResult<()> {
+        // A runtime "defined" during this run is lt's own `local:` id.
+        let mut edit = edit.clone();
+        if let Some(r) = edit.runtime_id.as_mut()
+            && let Some(local) = self.defined.get(r.as_str())
+        {
+            *r = local.clone();
+        }
+        self.write(|svc, ws| service::change_agent(svc, ws, agent_id, &edit))?;
+        if let Some(ws) = self.ws {
+            self.inner.emit(Event::AgentsChanged { workspace: WorkspaceId::new(ws.to_string()) });
+        }
+        Ok(())
+    }
+    fn rules(&self) -> u32 {
+        self.read(service::rules)
+    }
     fn local_servers(&self, agent_id: Uuid) -> bool {
         self.read(|svc, ws| service::local_servers(svc, ws, agent_id))
     }
@@ -435,7 +452,7 @@ impl SetupOps for RealOps {
         // lt applies proposals in one checkout per workspace: this one,
         // when none is set yet.
         let ws = WorkspaceId::new(self.ws()?.to_string());
-        let has = lock(&self.inner.local).checkouts.contains_key(ws.as_str());
+        let has = self.inner.workspace_folder(self.ws()?).is_some();
         if !has {
             self.inner.bind(&ws, Some(std::path::Path::new(&abs))).map_err(|e| failed(e.0))?;
         }
