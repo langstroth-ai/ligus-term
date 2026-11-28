@@ -4,7 +4,15 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
-## Unreleased
+## v0.5.0
+
+lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
+asks whether you already use Ligus, a short code links this terminal, and
+one link brings all your workspaces), passkey steps confirmed on your
+desktop or phone, Set up Ligus with Clean up, Change model and Runs on in an
+agent's menu, leaving a workspace, turns that say why they don't run with
+**Run here this time**, no silent stand-in runtimes, and secrets only from
+`host.toml`.
 
 ### Added
 
@@ -25,71 +33,6 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   view** hides a leftover on this terminal after a confirm; removing one
   from the workspace is done on your desktop with your passkey. `lt setup
   --json` carries the rows under `checklist`.
-
-### Changed
-
-- On a rules-4 workspace **Leave workspace** says you'll be removed from it
-  (on rules 3 it still says others see you as asked to leave), and the toast
-  after leaving just says you left.
-- An agent's menu (`.` on it in Agents) has **Change model…** (`r`) and
-  **Runs on…** (`o`) in place of the runtime picker: the Add an agent form
-  for that agent with just that field, the models its source lists where it
-  runs, or your own devices and the hosts that offer its source with their
-  state. On a rules-4 workspace changing your own agent's model within its
-  source needs no passkey; moves and shared agents follow the workspace's
-  rules, with the passkey handed to your desktop or phone.
-- On a rules-4 workspace an agent's own run spec runs from what this
-  computer has (a CLI, a model server in `host.toml`), listed or not, and
-  **Run here this time** signs a one-turn delegation first, so the reply
-  counts on every device.
-- Read marks are kept per workspace (a chat's mark from before is still
-  used until you open that chat again), and the checkout this terminal
-  applies proposals in, per workspace, now lives in `ligus.db` beside the
-  desktop's and the CLI's folders. The first start copies it in once, after
-  a backup, and leaves `lt-state.json` as it was, so an older lt still finds
-  it. lt now also runs the database's other one-time upgrades at start, as
-  the desktop and the CLI do.
-
-- A turn that isn't this terminal's (an agent on another host, or someone
-  else's agent while their devices are away) is never answered here after
-  a wait any more; its line says where it waits. Only **Run here this
-  time**, on the agent's owner's own device, runs it here.
-- This terminal runs only your own agents placed on it. An agent someone
-  else placed here doesn't run unless `run_others_agents = true` is in
-  `host.toml` in lt's data dir; its sender's chat says so (lt's beat now
-  carries the reason, signed by this device).
-- An agent whose runtime this terminal doesn't have, or has without its key,
-  no longer runs on Claude Code or the workspace's `*` runtime in its
-  place: its turn says it can't run here. The `*` runtime still stands in
-  for an older agent's runtime id, never for a run spec that names a source
-  and model. The chat's default agent keeps its fallback.
-- The first run asks one question before anything else: **Is this your
-  first device with Ligus?** **Yes, start here** asks your name, then makes
-  your workspace (left unnamed, it is "Your name's workspace"), or joins,
-  connects or opens the demo. **I already use Ligus on another device**
-  goes straight to linking this terminal as one of your devices: no name is
-  asked, and nothing on that path can create or join a workspace, so you
-  never end up as a second person with your name. `esc` goes back to the
-  question; `?` explains the two answers.
-- The recovery key screen after creating a workspace can't be closed by
-  accident: `esc` or ctrl-c asks **Finish later?** (Keep going / Finish
-  later), and finishing later leaves the key unconfirmed.
-- lt builds on a pre-release commit of the Ligus crates (the passkey
-  hand-off); the release pins the Ligus 0.5 tag.
-- A workspace runtime's `--secret-ref` resolves on this terminal only when
-  `host.toml` in lt's data dir declares that name for the workspace
-  (`[workspaces."<workspace id>"] secrets = ["<name>"]`), as on every Ligus
-  host now. Before, any name on the shared log picked
-  `LIGUS_WS_SECRET_<name>` from the environment. A runtime that names an
-  undeclared secret says which line to add.
-- The first start with no `host.toml` in lt's data dir writes one declaring
-  the secrets already provisioned in lt's environment
-  (`LIGUS_WS_SECRET_<name>`, names only) for each workspace this terminal is
-  in, as `ligus agent`, `ligus serve` and `ligus worker` do, so a terminal
-  that used those variables keeps working after the upgrade. It never
-  touches an existing `host.toml`; later secrets are declared by hand.
-
-### Added
 
 - **Leave workspace** in the palette (`:` then *leave*): lt says in one line
   what happens (the others see you as **asked to leave** until an Admin
@@ -147,6 +90,76 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   already use Ligus, or when the checked invite is for a workspace it
   already has; `ctrl-l` switches to linking. It is only a hint: joining
   still works.
+
+### Changed
+
+- On a rules-4 workspace **Leave workspace** says you'll be removed from it
+  (on rules 3 it still says others see you as asked to leave), and the toast
+  after leaving just says you left.
+- An agent's menu (`.` on it in Agents) has **Change model…** (`r`) and
+  **Runs on…** (`o`) in place of the runtime picker: the Add an agent form
+  for that agent with just that field, the models its source lists where it
+  runs, or your own devices and the hosts that offer its source with their
+  state. On a rules-4 workspace changing your own agent's model within its
+  source needs no passkey; moves and shared agents follow the workspace's
+  rules, with the passkey handed to your desktop or phone.
+- On a rules-4 workspace an agent's own run spec runs from what this
+  computer has (a CLI, a model server in `host.toml`), listed or not, and
+  **Run here this time** signs a one-turn delegation first, so the reply
+  counts on every device.
+- Read marks are kept per workspace (a chat's mark from before is still
+  used until you open that chat again), and the checkout this terminal
+  applies proposals in, per workspace, now lives in `ligus.db` beside the
+  desktop's and the CLI's folders. The first start copies it in once, after
+  a backup, and leaves `lt-state.json` as it was, so an older lt still finds
+  it. lt now also runs the database's other one-time upgrades at start, as
+  the desktop and the CLI do.
+
+- A turn that isn't this terminal's (an agent on another host, or someone
+  else's agent while their devices are away) is never answered here after
+  a wait any more; its line says where it waits. Only **Run here this
+  time**, on the agent's owner's own device, runs it here.
+- This terminal runs only your own agents placed on it. An agent someone
+  else placed here doesn't run unless `run_others_agents = true` is in
+  `host.toml` in lt's data dir; its sender's chat says so (lt's beat now
+  carries the reason, signed by this device).
+- An agent whose runtime this terminal doesn't have, or has without its key,
+  no longer runs on Claude Code or the workspace's `*` runtime in its
+  place: its turn says it can't run here. The `*` runtime still stands in
+  for an older agent's runtime id, never for a run spec that names a source
+  and model. The chat's default agent keeps its fallback.
+- The first run asks one question before anything else: **Is this your
+  first device with Ligus?** **Yes, start here** asks your name, then makes
+  your workspace (left unnamed, it is "Your name's workspace"), or joins,
+  connects or opens the demo. **I already use Ligus on another device**
+  goes straight to linking this terminal as one of your devices: no name is
+  asked, and nothing on that path can create or join a workspace, so you
+  never end up as a second person with your name. `esc` goes back to the
+  question; `?` explains the two answers.
+- The recovery key screen after creating a workspace can't be closed by
+  accident: `esc` or ctrl-c asks **Finish later?** (Keep going / Finish
+  later), and finishing later leaves the key unconfirmed.
+- A workspace runtime's `--secret-ref` resolves on this terminal only when
+  `host.toml` in lt's data dir declares that name for the workspace
+  (`[workspaces."<workspace id>"] secrets = ["<name>"]`), as on every Ligus
+  host now. Before, any name on the shared log picked
+  `LIGUS_WS_SECRET_<name>` from the environment. A runtime that names an
+  undeclared secret says which line to add.
+- The first start with no `host.toml` in lt's data dir writes one declaring
+  the secrets already provisioned in lt's environment
+  (`LIGUS_WS_SECRET_<name>`, names only) for each workspace this terminal is
+  in, as `ligus agent`, `ligus serve` and `ligus worker` do, so a terminal
+  that used those variables keeps working after the upgrade. It never
+  touches an existing `host.toml`; later secrets are declared by hand.
+
+### Dependencies
+
+- Built on the Ligus 0.5.0 crates (`ligus-core` and `ligus-runtime`,
+  previously 0.4.1): the passkey hand-off, short link codes, one link for
+  all your workspaces, the one-step Add an agent form and the agent menu,
+  workspace rules 4, the Set up Ligus checklist, the local tables in
+  `ligus.db`, leaving a workspace and synced renames, and where a turn waits
+  and how a reply ended.
 
 ## v0.4.1
 
