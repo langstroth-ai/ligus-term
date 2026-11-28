@@ -37,13 +37,14 @@ uuid = { version = "1.29.1", features = ["v4"] }
 serde_json = "1.0.154"
 zeroize = "1.9.1"
 # The Ligus crates (Ligus is short for ligustica), pinned to an exact
-# commit of the ligus repo (the branch of ligus#315, stacked on the rules-4
-# work; repin to main once both merge). It has the passkey hand-off: the
+# commit of the ligus repo (main with the 0.5 work merged). It has the passkey hand-off: the
 # terminal asks the person's desktop or phone to confirm; one link brings all
 # the person's workspaces; the one-step Add an agent form; member exits:
 # leaving a workspace, synced renames of this computer; and the dispatch
 # outcome: where a turn waits and how a reply ended; rules 4 and Change
-# model / Runs on for an agent through the same form. Move this to the ligus
+# model / Runs on for an agent through the same form; short link codes; the
+# Set up Ligus checklist; read marks and checkouts in ligus.db; the leave
+# line for the workspace's rules. Move this to the ligus
 # 0.5 release tag before lt is released.
 ligus-core = { version = "0.4.1", git = "https://github.com/langstroth-ai/ligus", rev = "2fe001adf5af977890bd0f5999daa7c96c1b0bde" }
 ligus-runtime = { version = "0.4.1", git = "https://github.com/langstroth-ai/ligus", rev = "2fe001adf5af977890bd0f5999daa7c96c1b0bde", default-features = false }

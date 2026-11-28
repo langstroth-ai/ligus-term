@@ -3,8 +3,9 @@
 //!
 //! - **Leave workspace.** lt writes its person's own `MemberLeft` (with
 //!   their passkey when the account holds one), pushes it, then stops
-//!   syncing the workspace and forgets it here. Others see the person as
-//!   "asked to leave" until an Admin removes them. Leaving revokes nothing.
+//!   syncing the workspace and forgets it here. Under rules 3 others see
+//!   the person as "asked to leave" until an Admin removes them; under
+//!   rules 4 the leave removes them. Leaving revokes nothing.
 //!   A linked computer can't make its person leave: Ligus refuses it, and
 //!   lt says so.
 //! - **Following a rename.** When the person renames this computer on their
@@ -15,26 +16,29 @@
 use std::sync::Arc;
 
 use ligus_core::ChatSession;
-use ligus_runtime::chat_service::{LEAVE_CONSEQUENCE, LeaveCheck, NOT_REVOKING};
+use ligus_runtime::chat_service::{LeaveCheck, NOT_REVOKING};
 use uuid::Uuid;
 
 use super::{Inner, SECRET_SCOPE, label, lock, one_line};
 use crate::backend::model::{LeaveState, LeaveView};
 use crate::backend::{Event, Result};
 
-pub(crate) fn view(check: LeaveCheck) -> LeaveView {
+/// What leaving would do, with `line` (the consequence on the workspace's
+/// rules, `ChatService::leave_line`).
+pub(crate) fn view(check: LeaveCheck, line: String) -> LeaveView {
     let (state, refusal) = match check {
         LeaveCheck::Ready => (LeaveState::Ready, None),
         LeaveCheck::NeedsPasskey => (LeaveState::Passkey, None),
         LeaveCheck::AlreadyLeft => (LeaveState::Left, None),
         LeaveCheck::Refused(why) => (LeaveState::Refused, Some(ligus_runtime::display::shown(&why))),
     };
-    LeaveView { state, refusal, line: LEAVE_CONSEQUENCE.into(), reminder: NOT_REVOKING.into() }
+    LeaveView { state, refusal, line, reminder: NOT_REVOKING.into() }
 }
 
 impl Inner {
     pub(crate) fn leave_check(&self, ws: Uuid) -> Result<LeaveView> {
-        self.write(ws, |svc| svc.leave_check(ws)).map(view)
+        let name = self.saved(ws).map(|w| w.name).unwrap_or_default();
+        self.write(ws, |svc| Ok((svc.leave_check(ws)?, svc.leave_line(ws, &name)?))).map(|(check, line)| view(check, line))
     }
 
     /// Write the leave (or nothing, when it was written before), then push

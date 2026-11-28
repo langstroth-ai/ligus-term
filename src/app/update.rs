@@ -753,7 +753,7 @@ fn update_inner(s: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Left(ws, Ok(())) => {
             let name = s.workspaces.iter().find(|w| w.id == ws).map(|w| w.name.clone()).unwrap_or_default();
             s.workspaces.retain(|w| w.id != ws);
-            s.toast(ToastKind::Ok, format!("Left \u{201c}{name}\u{201d}: others see you as asked to leave"));
+            s.toast(ToastKind::Ok, format!("Left \u{201c}{name}\u{201d}"));
             if s.active.as_ref() != Some(&ws) {
                 return vec![Effect::LoadWorkspaces];
             }

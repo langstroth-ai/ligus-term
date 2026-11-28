@@ -28,6 +28,9 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 
 ### Changed
 
+- On a rules-4 workspace **Leave workspace** says you'll be removed from it
+  (on rules 3 it still says others see you as asked to leave), and the toast
+  after leaving just says you left.
 - An agent's menu (`.` on it in Agents) has **Change model…** (`r`) and
   **Runs on…** (`o`) in place of the runtime picker: the Add an agent form
   for that agent with just that field, the models its source lists where it

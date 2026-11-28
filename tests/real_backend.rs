@@ -921,9 +921,9 @@ async fn set_up_lets_an_agy_agent_run_local_servers() {
 }
 
 /// Workspace model v3, 10.4: Ben leaves on his own. lt shows the one line
-/// and the reminder, writes his leave, forgets the workspace here, and Ana
-/// still has him as a member (rules 3: "asked to leave" until an Admin
-/// removes him). The founder can't leave.
+/// and the reminder, writes his leave and forgets the workspace here. A new
+/// workspace is on rules 4, so the line says he'll be removed, and Ana no
+/// longer has him as a member. The founder can't leave.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_member_leaves_and_the_founder_cant() {
     let tmp = tempfile::tempdir().unwrap();
@@ -954,7 +954,7 @@ async fn a_member_leaves_and_the_founder_cant() {
         (c.state != LeaveState::Refused).then_some(c)
     })
     .await;
-    assert!(check.line.contains("asked to leave"), "{check:?}");
+    assert_eq!(check.line, "You'll be removed from Acme Web, and this device stops syncing it.", "{check:?}");
     assert!(check.reminder.starts_with("Leaving isn't revoking"), "{check:?}");
     b.b.leave_workspace(&ws).await.unwrap();
     assert!(b.b.workspaces().await.unwrap().is_empty(), "forgotten here");
