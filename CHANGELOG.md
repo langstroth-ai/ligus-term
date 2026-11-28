@@ -7,10 +7,12 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 ## v0.5.0
 
 lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
-asks whether you already use Ligus, and one link brings all your
-workspaces), passkey steps confirmed on your desktop or phone, leaving a
-workspace, turns that say why they don't run with **Run here this time**,
-no silent stand-in runtimes, and secrets only from `host.toml`.
+asks whether you already use Ligus, a short code links this terminal, and
+one link brings all your workspaces), passkey steps confirmed on your
+desktop or phone, Set up Ligus with Clean up, Change model and Runs on in an
+agent's menu, leaving a workspace, turns that say why they don't run with
+**Run here this time**, no silent stand-in runtimes, and secrets only from
+`host.toml`.
 
 ### Added
 
@@ -31,6 +33,63 @@ no silent stand-in runtimes, and secrets only from `host.toml`.
   view** hides a leftover on this terminal after a confirm; removing one
   from the workspace is done on your desktop with your passkey. `lt setup
   --json` carries the rows under `checklist`.
+
+- **Leave workspace** in the palette (`:` then *leave*): lt says in one line
+  what happens (the others see you as **asked to leave** until an Admin
+  removes you, and this terminal stops syncing the workspace), and that
+  leaving isn't revoking: your other devices keep their keys. `y` leaves,
+  with your passkey when your account holds one; lt then forgets the
+  workspace here. The founder, the last Owner and a terminal linked as one
+  of your devices can't leave this way, and lt says why (leave from your
+  main desktop, or ask an Admin to remove you).
+- **lt follows a rename of itself.** When you rename this terminal's
+  computer in My devices on your desktop, lt takes that name live (a toast
+  says so), keeps it in its data dir and gives it to its other workspaces,
+  instead of reverting it the next time it starts. lt's own `lt
+  device-rename` still wins when it is the newer one.
+
+- A message of yours whose turn doesn't run gets one dim line under it:
+  "@coder runs on box-1, which is offline. It will answer when box-1 is
+  back.", or that the host was removed, or that it can't run there and why
+  ("it runs only Ben's agents", "it doesn't have 'codex-pro'"). When the
+  agent is yours and this terminal can run it, the line ends with **T Run
+  here this time**: `T` (or the chat's `.` menu) runs that one turn here,
+  once. A reply that was stopped or cut off reads **Canceled**, one that
+  failed **Failed**, with the model and host that ran it.
+- On the chat, a reply shows where and when it finished: after anything
+  posted while it was written, at its completion's time.
+
+- On a computer linked as one of your devices, a setup step whose change
+  the workspace's rules hold for your passkey asks your own desktop or
+  phone to confirm it: **Confirm on your desktop or phone:** with what the
+  step changes and a code both screens show, and a spinner while it waits.
+  Confirmed there with your passkey, the step goes on and writes it; **Not
+  me** there writes nothing (**Declined on your other device: nothing was
+  written**). `esc` cancels it on both sides; `o` (the browser) and `f` (the
+  recovery-words file) still confirm here instead. An expired request (15
+  minutes) or no answer in 10 minutes says so, and `enter` asks again. Only
+  answers signed by your own devices count. An older relay without the
+  approval mailbox keeps the usual passkey sheet.
+- A confirmation still waiting when lt quit is offered on the next start:
+  a notice, and the first row of the Set up list (`enter` waits for it
+  again and writes it once confirmed, `c` cancels it).
+- Plain mode prints `presence-handoff` and `presence-handoff-stopped`
+  records; `retry ID` asks your desktop or phone again. `lt setup FLOW`
+  says on stderr when it waits for your desktop or phone.
+- The approvals list names a device of yours asking for your passkey.
+- **Add to my devices** brings all your workspaces in one link: when your
+  desktop also adds this terminal to your other workspaces (one passkey
+  each there), lt checks each one on its own workspace log and asks once
+  whether to link as you, naming them all ("In “Acme Web, Beta and Gamma”,
+  it acts as “Ana” from then on"). Afterwards
+  each extra workspace shows a line saying it linked, or why not and how to
+  link it later. A desktop from before this release adds it to the one
+  workspace, as before. Needs the Ligus 0.5 crates.
+- The Join form says **Looks like you already use Ligus. Link this device
+  instead** when this terminal is linked to your account, when you said you
+  already use Ligus, or when the checked invite is for a workspace it
+  already has; `ctrl-l` switches to linking. It is only a hint: joining
+  still works.
 
 ### Changed
 
@@ -93,71 +152,14 @@ no silent stand-in runtimes, and secrets only from `host.toml`.
   that used those variables keeps working after the upgrade. It never
   touches an existing `host.toml`; later secrets are declared by hand.
 
-### Added
-
-- **Leave workspace** in the palette (`:` then *leave*): lt says in one line
-  what happens (the others see you as **asked to leave** until an Admin
-  removes you, and this terminal stops syncing the workspace), and that
-  leaving isn't revoking: your other devices keep their keys. `y` leaves,
-  with your passkey when your account holds one; lt then forgets the
-  workspace here. The founder, the last Owner and a terminal linked as one
-  of your devices can't leave this way, and lt says why (leave from your
-  main desktop, or ask an Admin to remove you).
-- **lt follows a rename of itself.** When you rename this terminal's
-  computer in My devices on your desktop, lt takes that name live (a toast
-  says so), keeps it in its data dir and gives it to its other workspaces,
-  instead of reverting it the next time it starts. lt's own `lt
-  device-rename` still wins when it is the newer one.
-
-- A message of yours whose turn doesn't run gets one dim line under it:
-  "@coder runs on box-1, which is offline. It will answer when box-1 is
-  back.", or that the host was removed, or that it can't run there and why
-  ("it runs only Ben's agents", "it doesn't have 'codex-pro'"). When the
-  agent is yours and this terminal can run it, the line ends with **T Run
-  here this time**: `T` (or the chat's `.` menu) runs that one turn here,
-  once. A reply that was stopped or cut off reads **Canceled**, one that
-  failed **Failed**, with the model and host that ran it.
-- On the chat, a reply shows where and when it finished: after anything
-  posted while it was written, at its completion's time.
-
-- On a computer linked as one of your devices, a setup step whose change
-  the workspace's rules hold for your passkey asks your own desktop or
-  phone to confirm it: **Confirm on your desktop or phone:** with what the
-  step changes and a code both screens show, and a spinner while it waits.
-  Confirmed there with your passkey, the step goes on and writes it; **Not
-  me** there writes nothing (**Declined on your other device: nothing was
-  written**). `esc` cancels it on both sides; `o` (the browser) and `f` (the
-  recovery-words file) still confirm here instead. An expired request (15
-  minutes) or no answer in 10 minutes says so, and `enter` asks again. Only
-  answers signed by your own devices count. An older relay without the
-  approval mailbox keeps the usual passkey sheet.
-- A confirmation still waiting when lt quit is offered on the next start:
-  a notice, and the first row of the Set up list (`enter` waits for it
-  again and writes it once confirmed, `c` cancels it).
-- Plain mode prints `presence-handoff` and `presence-handoff-stopped`
-  records; `retry ID` asks your desktop or phone again. `lt setup FLOW`
-  says on stderr when it waits for your desktop or phone.
-- The approvals list names a device of yours asking for your passkey.
-- **Add to my devices** brings all your workspaces in one link: when your
-  desktop also adds this terminal to your other workspaces (one passkey
-  each there), lt checks each one on its own workspace log and asks once
-  whether to link as you, naming them all ("In “Acme Web, Beta and Gamma”,
-  it acts as “Ana” from then on"). Afterwards
-  each extra workspace shows a line saying it linked, or why not and how to
-  link it later. A desktop from before this release adds it to the one
-  workspace, as before. Needs the Ligus 0.5 crates.
-- The Join form says **Looks like you already use Ligus. Link this device
-  instead** when this terminal is linked to your account, when you said you
-  already use Ligus, or when the checked invite is for a workspace it
-  already has; `ctrl-l` switches to linking. It is only a hint: joining
-  still works.
-
 ### Dependencies
 
 - Built on the Ligus 0.5.0 crates (`ligus-core` and `ligus-runtime`,
-  previously 0.4.1): the passkey hand-off, one link for all your
-  workspaces, the one-step Add an agent form, leaving a workspace and
-  synced renames, and where a turn waits and how a reply ended.
+  previously 0.4.1): the passkey hand-off, short link codes, one link for
+  all your workspaces, the one-step Add an agent form and the agent menu,
+  workspace rules 4, the Set up Ligus checklist, the local tables in
+  `ligus.db`, leaving a workspace and synced renames, and where a turn waits
+  and how a reply ended.
 
 ## v0.4.1
 
