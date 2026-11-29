@@ -6,7 +6,7 @@ Rendered by `tests/screens.rs` (80×24, the in-memory demo backend).
 [NA]+1• │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup  Northwin…
 ┏ Workflows 2 · Runs 2 ━━━━━━━━━━━━┓╭ Detail ──────────────────────────────────╮
 ┃▸ Implement, review, ship         ┃│Implement, review, ship  awaiting-gate    │
-┃▸ Weekly security digest  Migra…  ┃│started by Mara 30m ago · driven by This  │
+┃▸ Weekly security digest  Migra…  ┃│started by Mike 30m ago · driven by This  │
 ┃  Implemen… ●●◆ awaiting-gate 4m  ┃│device                                    │
 ┃  Weekly securit… ● completed 1d  ┃│input inject a fake clock                 │
 ┃                                  ┃│                                          │

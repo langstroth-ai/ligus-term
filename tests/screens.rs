@@ -89,13 +89,13 @@ async fn onboarding_existing_account_links_only() {
 #[tokio::test]
 async fn recovery_key_finish_later() {
     let mut h = Harness::first_device().await;
-    h.chars("Mara").await;
+    h.chars("Mike").await;
     h.key(KeyCode::Tab).await;
     h.key(KeyCode::Tab).await;
     h.key(KeyCode::Enter).await;
     h.key(KeyCode::Enter).await; // the (simulated) browser
     let screen = h.screen(W, H);
-    assert!(screen.contains("“Mara's workspace” is ready") && screen.contains("esc finish later"), "{screen}");
+    assert!(screen.contains("“Mike's workspace” is ready") && screen.contains("esc finish later"), "{screen}");
     h.key(KeyCode::Esc).await;
     let screen = h.screen(W, H);
     assert!(screen.contains("Finish later?") && screen.contains("Keep going") && screen.contains("shown only now"), "{screen}");
@@ -111,7 +111,7 @@ async fn join_hints_link_instead() {
     h.key(KeyCode::Esc).await; // back to the question
     h.key(KeyCode::Up).await;
     h.key(KeyCode::Enter).await;
-    h.chars("Mara").await;
+    h.chars("Mike").await;
     h.key(KeyCode::Tab).await;
     h.key(KeyCode::Char('j')).await;
     let screen = h.screen(W, H);
@@ -164,7 +164,7 @@ async fn onboarding_splash_mono() {
 #[tokio::test]
 async fn onboarding_join_with_invite() {
     let mut h = Harness::first_device().await;
-    h.chars("Mara").await;
+    h.chars("Mike").await;
     h.key(KeyCode::Tab).await;
     h.key(KeyCode::Right).await;
     h.key(KeyCode::Tab).await;
@@ -312,7 +312,7 @@ async fn onboarding_demo_choice() {
 #[tokio::test]
 async fn onboarding_connect_a_deployment() {
     let mut h = Harness::first_device().await;
-    h.chars("Mara").await;
+    h.chars("Mike").await;
     h.key(KeyCode::Tab).await;
     h.key(KeyCode::Char('d')).await;
     h.key(KeyCode::Tab).await;
@@ -400,7 +400,7 @@ async fn onboarding_error_without_a_name() {
 #[tokio::test]
 async fn passkey_create_then_recovery_key() {
     let mut h = Harness::first_device().await;
-    h.chars("Mara").await;
+    h.chars("Mike").await;
     h.key(KeyCode::Tab).await;
     h.key(KeyCode::Tab).await;
     h.chars("Acme Web").await;
@@ -582,7 +582,7 @@ async fn agents_usage_and_who_can_use() {
     h.key(KeyCode::Char('a')).await;
     h.key(KeyCode::Down).await;
     let screen = h.screen(W, H);
-    assert!(screen.contains("Mara: 3 turns, ~$0.0120"), "{screen}");
+    assert!(screen.contains("Mike: 3 turns, ~$0.0120"), "{screen}");
     assert!(screen.contains("Ben: 2 turns (no usage reported)"), "{screen}");
     h.key(KeyCode::Char('E')).await;
     let screen = h.screen(W, H);
@@ -1093,7 +1093,7 @@ async fn chat_layout_by_width() {
 #[tokio::test]
 async fn empty_chat_splash() {
     let mut h = Harness::first_device().await;
-    h.chars("Mara").await;
+    h.chars("Mike").await;
     h.key(KeyCode::Tab).await;
     h.key(KeyCode::Tab).await;
     h.chars("Acme Web").await;
@@ -1524,7 +1524,7 @@ async fn ask_cards() {
     snap(&h, "chat_ask", "An agent's question and a grant card in the transcript");
     h.key(KeyCode::Char('2')).await;
     let screen = h.screen(W, H);
-    assert!(screen.contains("Mara answered SQLite"), "{screen}");
+    assert!(screen.contains("Mike answered SQLite"), "{screen}");
     // Now the grant takes the keys; a number doesn't allow it.
     h.key(KeyCode::Char('1')).await;
     assert!(h.state.overlay.is_none());
@@ -1532,7 +1532,7 @@ async fn ask_cards() {
     snap(&h, "chat_ask_allow", "Allow once asks first");
     h.key(KeyCode::Char('y')).await;
     let screen = h.screen(W, H);
-    assert!(screen.contains("Mara answered Allow once"), "{screen}");
+    assert!(screen.contains("Mike answered Allow once"), "{screen}");
 }
 
 /// An ask someone else posted under an agent's name leads with its poster.

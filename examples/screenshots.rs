@@ -455,7 +455,7 @@ async fn link_live_gallery(dir: &Path, t: &Theme) {
     let code = MatchCodeView {
         shown: ligus_term::backend::fake::DEMO_MATCH_CODE.into(),
         spelled: "K, 7, Q, 4. M, 9, X, 2.".into(),
-        claimed: "Mara's desktop".into(),
+        claimed: "Mike's desktop".into(),
         expires_at: DEMO_NOW + 5 * 60_000 - 13_000,
     };
     h.send(ev(LiveLinkUpdate::Opened(code))).await;
@@ -463,7 +463,7 @@ async fn link_live_gallery(dir: &Path, t: &Theme) {
     h.key(KeyCode::Char('y')).await;
     h.send(ev(LiveLinkUpdate::Acknowledged)).await;
     h.send(ev(LiveLinkUpdate::Checking)).await;
-    h.send(ev(LiveLinkUpdate::Verified { person: "Mara".into(), workspace: "Northwind API".into() })).await;
+    h.send(ev(LiveLinkUpdate::Verified { person: "Mike".into(), workspace: "Northwind API".into() })).await;
     shot(&h, "link-live-confirm");
 
     let mut h = Harness::new(true).await;

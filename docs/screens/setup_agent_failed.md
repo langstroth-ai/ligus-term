@@ -1,4 +1,4 @@
-# Set up an agent: a failed check and its fix
+# Add an agent: a failed check and its fix
 
 Rendered by `tests/setup.rs` (110×32, the in-memory demo backend).
 
@@ -14,7 +14,7 @@ Rendered by `tests/setup.rs` (110×32, the in-memory demo backend).
 ┃                              ┃│                                                                            │
 ┃                              ┃│  ✓ Ada answered Fake clock · 37m                                           │
 ┃                              ┃│  ◆ proposal “Inject the clock into checkout t…” · open 1/2 · p to review   │
-┃                ┏ Set up an agent ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                │
+┃                ┏ Add an agent ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                │
 ┃                ┃Stopped                                                                   ┃                │
 ┃                ┃                                                                          ┃rovider uses.   │
 ┃                ┃✓ agent sandbox  seatbelt                                                 ┃                │

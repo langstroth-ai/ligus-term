@@ -6,7 +6,7 @@ Rendered by `tests/screens.rs` (110×32, the in-memory demo backend).
 [NA] [DS] docs-site · viewer │ Chats Workflows Proposals Agents Hosts Memory People Notifications 1 Settings
 ┏ People ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Jo          owner · founder                                                                                 ┃
-┃Mara (you)  viewer                                                                                          ┃
+┃Mike (you)  viewer                                                                                          ┃
 ┃                                                                                                            ┃
 ┃                                                                                                            ┃
 ┃                                                                                                            ┃

@@ -14,7 +14,7 @@ expression: screen
 ┃                              ┃│               ◆ proposal “Inject the clock into checkout tests” · open 1/2 · p to review                                     ││                                      │
 ┃                              ┃│                                                                                                                              ││                                      │
 ┃                              ┃│             Ada  12m                                                                                                         ││                                      │
-┃                              ┃│               @Mara can you review the timeout? 30 seconds is what the provider uses.                                        ││                                      │
+┃                              ┃│               @Mike can you review the timeout? 30 seconds is what the provider uses.                                        ││                                      │
 ┃                              ┃│                                                                                                                              ││                                      │
 ┃                              ┃│             ▸ coder asks you: “Use Postgres or SQLite for the test fixtures?”                                                ││                                      │
 ┃                              ┃│                 1 Postgres   2 SQLite   r reply   n not now   (tab to the chat first)                                        ││                                      │
@@ -27,7 +27,7 @@ expression: screen
 ┃                              ┃│                 coder describes it┃  3m ago · “Ada's desktop” is checking it                     ┃                           ││                                      │
 ┃                              ┃│                 Next, after the qu┃A computer asks to be your device: “lt on ada-mbp”            ┃                           ││                                      │
 ┃                              ┃│               ◆ proposal “Sign-off┃  1m ago · waiting                                            ┃                           ││                                      │
-┃                              ┃│                                   ┃A phone asks to be your device: “Mara's iPhone”               ┃                           ││                                      │
+┃                              ┃│                                   ┃A phone asks to be your device: “Mike's iPhone”               ┃                           ││                                      │
 ┃                              ┃│                                   ┃  2m ago · claimed by “Ben's desktop”                         ┃                           ││                                      │
 ┃                              ┃│                                   ┃  Opened by a device that can't approve this. It may be an    ┃                           ││                                      │
 ┃                              ┃│                                   ┃  attempt to intercept it.                                    ┃                           ││                                      │

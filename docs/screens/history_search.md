@@ -11,7 +11,7 @@ Rendered by `tests/screens.rs` (110×32, the in-memory demo backend).
 │                              ││    Next, after the question above                                          │
 │                              ││  ◆ proposal “Sign-off: inject a fake clock” · open 0/1 · p to review       │
 │                              ││                                                                            │
-│                              ││Mara  now                                                                   │
+│                              ││Mike  now                                                                   │
 │                              ││  @coder can you rerun the flaky test?                                      │
 │                              ││                                                                            │
 │                              ││@coder  via claude-code · on build-box  now                                 │
@@ -19,7 +19,7 @@ Rendered by `tests/screens.rs` (110×32, the in-memory demo backend).
 │                              ││  Here's what I found: the checkout test reads the wall clock, so it fails  │
 │                              ││  when CI is slow. Want me to propose a change?                             │
 │                              ││                                                                            │
-│                              ││Mara  now                                                                   │
+│                              ││Mike  now                                                                   │
 │                              ││  Thanks, that fixed it                                                     │
 │                              ││                                                                            │
 │                              ││@ligus  via claude-code · on this device  now                               │

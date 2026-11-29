@@ -9,9 +9,9 @@ expression: screen
 ┃  ◆ proposal “Inject the clock into checkout tes…” · open 1/2 · p to review   ┃
 ┃                                                                              ┃
 ┃Ada  12m                                                                      ┃
-┃  @Mara can you review the timeout? 30 seconds is what the provider uses.     ┃
+┃  @Mike can you review the timeout? 30 seconds is what the provider uses.     ┃
 ┃                                                                              ┃
-┃  ✓ Mar┏ Allow ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓       ┃
+┃  ✓ Mik┏ Allow ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓       ┃
 ┃       ┃Let coder run this once on build-box?                         ┃       ┃
 ┃▸ coder┃                                                              ┃       ┃
 ┃    All┃y allow · any other key backs out                             ┃       ┃

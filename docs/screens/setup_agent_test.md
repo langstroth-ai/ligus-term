@@ -1,4 +1,4 @@
-# Set up an agent: a test turn (a toggle)
+# Add an agent: a test turn (a toggle)
 
 Rendered by `tests/setup.rs` (110×32, the in-memory demo backend).
 
@@ -15,7 +15,7 @@ Rendered by `tests/setup.rs` (110×32, the in-memory demo backend).
 ┃                              ┃│  ✓ Ada answered Fake clock · 37m                                           │
 ┃                              ┃│  ◆ proposal “Inject the clock into checkout t…” · open 1/2 · p to review   │
 ┃                              ┃│                                                                            │
-┃                ┏ Set up an agent · 4 of 4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                │
+┃                ┏ Add an agent · 5 of 5 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                │
 ┃                ┃Test                                                                      ┃rovider uses.   │
 ┃                ┃Run a test turn                                                           ┃                │
 ┃                ┃› [x] space switches                                                      ┃res?”           │

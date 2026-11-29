@@ -1542,8 +1542,8 @@ mod tests {
         // Counts are numbers, a missing one is null, a setting is a bool.
         assert_eq!(record_json("file\tsrc/a.rs\t+9\t-3"), r#"{"record":"file","path":"src/a.rs","added":9,"removed":3}"#);
         assert_eq!(
-            record_json("usage\t@coder\tmonth\tMara\t41\t0\t0.1800"),
-            r#"{"record":"usage","agent":"@coder","period":"month","member":"Mara","turns":41,"uncosted":0,"cost_usd":0.1800}"#
+            record_json("usage\t@coder\tmonth\tMike\t41\t0\t0.1800"),
+            r#"{"record":"usage","agent":"@coder","period":"month","member":"Mike","turns":41,"uncosted":0,"cost_usd":0.1800}"#
         );
         assert_eq!(
             record_json("task\tc-1\t@coder\tworking\t\tactive\tx"),

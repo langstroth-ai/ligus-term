@@ -273,8 +273,8 @@ impl FakeBackend {
         let b = Self::new(cfg);
         {
             let mut w = b.world.lock().unwrap();
-            w.your_name = Some("Mara".into());
-            w.settings.your_name = "Mara".into();
+            w.your_name = Some("Mike".into());
+            w.settings.your_name = "Mike".into();
             seed_northwind(&mut w);
             seed_docs(&mut w);
             for ws in w.ws.values_mut() {
@@ -980,7 +980,7 @@ fn seed_northwind(w: &mut World) {
         ..Ws::default()
     };
     ws.members = vec![
-        member("m-you", "Mara", Role::Owner, true, false),
+        member("m-you", "Mike", Role::Owner, true, false),
         member("m-ada", "Ada", Role::Admin, false, false),
         member("m-lin", "Lin", Role::Contributor, false, false),
         member("m-sam", "Sam", Role::Viewer, false, false),
@@ -1001,9 +1001,9 @@ fn seed_northwind(w: &mut World) {
             can_manage: true,
             usage: Some(AgentUsage {
                 day: "2026-11-20".into(),
-                today: vec![UsageRow { member: "Mara".into(), turns: 3, uncosted: 0, cost_micro_usd: Some(12_000) }],
+                today: vec![UsageRow { member: "Mike".into(), turns: 3, uncosted: 0, cost_micro_usd: Some(12_000) }],
                 month: vec![
-                    UsageRow { member: "Mara".into(), turns: 41, uncosted: 0, cost_micro_usd: Some(180_000) },
+                    UsageRow { member: "Mike".into(), turns: 41, uncosted: 0, cost_micro_usd: Some(180_000) },
                     UsageRow { member: "Ben".into(), turns: 2, uncosted: 2, cost_micro_usd: None },
                 ],
             }),
@@ -1104,7 +1104,7 @@ fn seed_northwind(w: &mut World) {
                 "m3",
                 "c-checkout",
                 human("m-ada", "Ada"),
-                "@Mara can you review the timeout? 30 seconds is what the provider uses.",
+                "@Mike can you review the timeout? 30 seconds is what the provider uses.",
                 DEMO_NOW - 12 * MIN,
             ),
         ],
@@ -1133,7 +1133,7 @@ fn seed_northwind(w: &mut World) {
     );
     ws.messages.insert(
         ChatId::new("c-notes"),
-        vec![msg("m6", "c-notes", human("m-you", "Mara"), "Draft notes for 0.4: order history, export to CSV.", DEMO_NOW - 26 * 60 * MIN)],
+        vec![msg("m6", "c-notes", human("m-you", "Mike"), "Draft notes for 0.4: order history, export to CSV.", DEMO_NOW - 26 * 60 * MIN)],
     );
     let p1 = ProposalId::new("p-1");
     ws.proposals = vec![
@@ -1167,7 +1167,7 @@ fn seed_northwind(w: &mut World) {
             approvals: 2,
             quorum: 2,
             votes: vec![
-                Vote { member: "Mara".into(), role: Role::Owner, approve: true },
+                Vote { member: "Mike".into(), role: Role::Owner, approve: true },
                 Vote { member: "Ada".into(), role: Role::Admin, approve: true },
             ],
             created_at: DEMO_NOW - 25 * 60 * MIN,
@@ -1308,7 +1308,7 @@ fn seed_orchestration(ws: &mut Ws) {
                     ..stage_run("signoff", "Sign-off", "gate (1 approval)", StageStatus::AwaitingApproval, "")
                 },
             ],
-            started_by: "Mara".into(),
+            started_by: "Mike".into(),
             started_at: DEMO_NOW - 30 * MIN,
             updated_at: DEMO_NOW - 4 * MIN,
             driver: Some("This device".into()),
@@ -1372,7 +1372,7 @@ fn seed_orchestration(ws: &mut Ws) {
         entries: vec![
             memory_entry("mem-1", "Session timeout", "30 seconds at checkout; 15 minutes in the admin console.", &["checkout"], "Ada", 3),
             memory_entry("mem-2", "Test clock", "Tests use the fake clock; never sleep in a test.", &["testing"], "@coder", 1),
-            memory_entry("mem-3", "Release cadence", "Tag a release every second Tuesday.", &["process"], "Mara", 2),
+            memory_entry("mem-3", "Release cadence", "Tag a release every second Tuesday.", &["process"], "Mike", 2),
         ],
         open_proposals: 1,
     };
@@ -1471,7 +1471,7 @@ fn seed_docs(w: &mut World) {
         }),
         ..Ws::default()
     };
-    ws.members = vec![member("m-jo", "Jo", Role::Owner, true, false), member("m-you", "Mara", Role::Viewer, false, false)];
+    ws.members = vec![member("m-jo", "Jo", Role::Owner, true, false), member("m-you", "Mike", Role::Viewer, false, false)];
     ws.runtimes = vec![runtime("claude-code", RuntimeKind::ClaudeCode, None, true, true)];
     ws.agents = vec![agent("a-ligus", "ligus", "claude-code", None, None)];
     ws.hosts = vec![Host {
@@ -1490,7 +1490,7 @@ fn seed_docs(w: &mut World) {
         Some(Lockdown { reasons: vec!["locked by a member".into()], clear: Allowed::No("a member can clear it".into()) });
     ws.messages.insert(
         ChatId::new("c-launch"),
-        vec![msg("g1", "c-launch", human("m-jo", "Jo"), "@Mara the docs freeze moves to Friday.", DEMO_NOW - 5 * MIN)],
+        vec![msg("g1", "c-launch", human("m-jo", "Jo"), "@Mike the docs freeze moves to Friday.", DEMO_NOW - 5 * MIN)],
     );
     w.order.push(id.clone());
     w.ws.insert(id, ws);
@@ -1822,7 +1822,7 @@ impl Backend for FakeBackend {
             // A claim by a device that can't approve it.
             ApprovalRequest {
                 kind: ApprovalKind::Phone,
-                label: "Mara's iPhone".into(),
+                label: "Mike's iPhone".into(),
                 at: now - 2 * MIN,
                 checking: Some("Ben's desktop".into()),
                 mine: false,

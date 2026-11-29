@@ -103,7 +103,7 @@ fn main_state() -> State {
     let mut s = state();
     let fx = update(
         &mut s,
-        Msg::Startup(Ok(StartupState { your_name: Some("Mara".into()), workspaces: vec![ws("a", Role::Owner), ws("b", Role::Viewer)] })),
+        Msg::Startup(Ok(StartupState { your_name: Some("Mike".into()), workspaces: vec![ws("a", Role::Owner), ws("b", Role::Viewer)] })),
     );
     assert!(fx.contains(&Effect::LoadChats(WorkspaceId::new("a"))));
     let fx = update(&mut s, Msg::Chats(WorkspaceId::new("a"), Ok(vec![chat("c1"), chat("c2")])));
@@ -162,12 +162,12 @@ fn create_then_recovery_then_main() {
     let mut s = state();
     update(&mut s, Msg::Startup(Ok(StartupState { your_name: None, workspaces: vec![] })));
     key(&mut s, KeyCode::Enter); // "Yes, start here"
-    typed(&mut s, "Mara");
+    typed(&mut s, "Mike");
     key(&mut s, KeyCode::Tab);
     key(&mut s, KeyCode::Tab);
     typed(&mut s, "Acme Web");
     let fx = key(&mut s, KeyCode::Enter);
-    assert_eq!(fx, vec![Effect::CreateWorkspace { your_name: "Mara".into(), name: "Acme Web".into() }]);
+    assert_eq!(fx, vec![Effect::CreateWorkspace { your_name: "Mike".into(), name: "Acme Web".into() }]);
     // Busy: keys are ignored while the passkey is created.
     assert!(key(&mut s, KeyCode::Enter).is_empty());
     let created = Created { workspace: ws("new", Role::Owner), recovery_words: vec!["amber".into(); 24], invite: None };
@@ -836,7 +836,7 @@ fn run_waiting(id: &str) -> Run {
         input: "v1".into(),
         status: RunStatus::AwaitingGate,
         stages: vec![stage("build", StageStatus::Succeeded, None), stage("signoff", StageStatus::AwaitingApproval, Some("p-g"))],
-        started_by: "Mara".into(),
+        started_by: "Mike".into(),
         started_at: NOW,
         updated_at: NOW,
         driver: Some("This device".into()),
@@ -1523,7 +1523,7 @@ fn theme_switches_in_the_app() {
     update(
         &mut s,
         Msg::Settings(Ok(Settings {
-            your_name: "Mara".into(),
+            your_name: "Mike".into(),
             device_name: "lt".into(),
             notify_mentions: true,
             agents_may_edit: false,
@@ -2119,9 +2119,9 @@ fn keeping_a_scratch_repo() {
     typed(&mut s, "-kept");
     assert_eq!(key(&mut s, KeyCode::Enter), vec![Effect::KeepScratch(w.clone(), c1, "~/projects/spike-kept".into())]);
     // Kept: it says where, and the chat list reloads (the tag goes).
-    let fx = update(&mut s, Msg::ScratchKept(w.clone(), Ok("/Users/mara/projects/spike-kept".into())));
+    let fx = update(&mut s, Msg::ScratchKept(w.clone(), Ok("/Users/mike/projects/spike-kept".into())));
     assert_eq!(fx, vec![Effect::LoadChats(w)]);
-    assert!(s.toasts.iter().any(|t| t.text.contains("Kept at /Users/mara/projects/spike-kept")));
+    assert!(s.toasts.iter().any(|t| t.text.contains("Kept at /Users/mike/projects/spike-kept")));
 }
 
 /// Archived and hidden proposals leave the list and every count; the menu
@@ -2255,7 +2255,7 @@ fn ask_cards_keys_and_confirm() {
     assert_eq!(fx, vec![Effect::AnswerAsk(w.clone(), c.clone(), AskId::new("q1"), AskReply::Text("keep the dev db".into()))]);
     // The question settles; the grant takes the keys.
     let mut settled = ask("q1", None, Allowed::Yes);
-    settled.status = AskStatus::Answered { by: "Mara".into(), answer: "SQLite".into(), text: None, at: NOW };
+    settled.status = AskStatus::Answered { by: "Mike".into(), answer: "SQLite".into(), text: None, at: NOW };
     update(&mut s, Msg::Asks(w.clone(), c.clone(), Ok(vec![settled, ask("g1", Some(grant()), Allowed::Yes)])));
     assert_eq!(s.ask_target().map(|a| a.id.as_str()), Some("g1"));
     assert!(key(&mut s, KeyCode::Char('1')).is_empty(), "a number never allows a call");
@@ -2660,7 +2660,7 @@ fn first_device_asks_a_name_and_makes_their_workspace() {
     assert!(key(&mut s, KeyCode::Enter).is_empty());
     let Phase::Onboarding(f) = &s.phase else { panic!() };
     assert_eq!((f.route, f.mode, f.field), (FormRoute::FirstDevice, FormMode::Create, FormField::Name));
-    typed(&mut s, "Mara");
+    typed(&mut s, "Mike");
     key(&mut s, KeyCode::Tab);
     // The mode row cycles past Add to my devices, both ways.
     for _ in 0..6 {
@@ -2675,7 +2675,7 @@ fn first_device_asks_a_name_and_makes_their_workspace() {
     assert!(matches!(&s.phase, Phase::Onboarding(f) if f.mode != FormMode::Link));
     key(&mut s, KeyCode::Char('c'));
     key(&mut s, KeyCode::Tab);
-    assert_eq!(key(&mut s, KeyCode::Enter), vec![Effect::CreateWorkspace { your_name: "Mara".into(), name: "Mara's workspace".into() }]);
+    assert_eq!(key(&mut s, KeyCode::Enter), vec![Effect::CreateWorkspace { your_name: "Mike".into(), name: "Mike's workspace".into() }]);
 }
 
 /// Esc on either path goes back to the question, with the same answer

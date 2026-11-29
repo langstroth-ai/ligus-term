@@ -10,7 +10,7 @@ expression: screen
 │  Here's what I found: the checkout test reads the wall clock, so it fails    │
 │  when CI is slow. Want me to propose a change?                               │
 │                                                                              │
-│Mara  now                                                                     │
+│Mike  now                                                                     │
 │  Thanks, that fixed it                                                       │
 │                                                                              │
 │@ligus  via claude-code · on this device  now                                 │

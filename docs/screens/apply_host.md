@@ -6,7 +6,7 @@ Rendered by `tests/screens.rs` (110×32, the in-memory demo backend).
 [NA] [DS]• Northwind API · owner │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Settings
 ┏ Proposals ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭ Export orders to CSV ──────────────────────────────────────────╮
 ┃Inject the clock into c…  open 1/2 · 37m  ┃│approved  by @coder · 1 file changed · 2/2 approvals            │
-┃Export orders to CSV   approved 2/2 · 1d  ┃│✓ Mara approved · owner                                         │
+┃Export orders to CSV   approved 2/2 · 1d  ┃│✓ Mike approved · owner                                         │
 ┃Bump the order schema…  applied 2/2 · 2d  ┃│✓ Ada approved · admin                                          │
 ┃Sign-off: inject a fake …  open 0/1 · 4m  ┃╰────────────────────────────────────────────────────────────────╯
 ┃Workflow: Dependency au…  open 0/1 · 20m  ┃╭ Diff · 1 file · hunk 1/1 ──────────────────────────────────────╮
