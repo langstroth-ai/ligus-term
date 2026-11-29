@@ -135,3 +135,7 @@ views off; the status bar keeps the help key and drops hints from the right.
 | Add a code folder: start with a scratch repo (`tests/setup.rs`) | [setup_folder_scratch.md](setup_folder_scratch.md) |
 | Invite a person: the hand-off (`tests/setup.rs`) | [setup_invite_handoff.md](setup_invite_handoff.md) |
 | Add a phone: pairing in your own terminal (`tests/setup.rs`) | [setup_phone_handoff.md](setup_phone_handoff.md) |
+| Add an agent: what answers (`tests/setup.rs`) | [setup_agent_source.md](setup_agent_source.md) |
+| Add an agent: where it runs (`tests/setup.rs`) | [setup_agent_runs_on.md](setup_agent_runs_on.md) |
+| Set up Ligus: the checklist above the guided flows (`tests/setup.rs`) | [setup_checklist.md](setup_checklist.md) |
+| Set up Ligus: Clean up asks before removing a leftover from view (`tests/setup.rs`) | [setup_cleanup_confirm.md](setup_cleanup_confirm.md) |

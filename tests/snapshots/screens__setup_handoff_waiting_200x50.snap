@@ -14,7 +14,7 @@ expression: screen
 ┃                              ┃│               ◆ proposal “Inject the clock into checkout tests” · open 1/2 · p to review                                     ││                                      │
 ┃                              ┃│                                                                                                                              ││                                      │
 ┃                              ┃│             Ada  12m                                                                                                         ││                                      │
-┃                              ┃│               @Mara can you review the timeout? 30 seconds is what the provider uses.                                        ││                                      │
+┃                              ┃│               @Mike can you review the timeout? 30 seconds is what the provider uses.                                        ││                                      │
 ┃                              ┃│                             ┏ Set up ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                     ││                                      │
 ┃                              ┃│             ▸ coder asks you┃› ⧗ Waiting for your desktop or phone (code K7Q4 M9X2): Add repository “a…┃                     ││                                      │
 ┃                              ┃│                 1 Postgres  ┃                                                                          ┃                     ││                                      │

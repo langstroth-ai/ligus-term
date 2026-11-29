@@ -19,7 +19,7 @@ Rendered by `tests/screens.rs` (110×32, the in-memory demo backend).
 ┃                      ┃  3m ago · “Ada's desktop” is checking it                     ┃ the provider uses.   │
 ┃                      ┃A computer asks to be your device: “lt on ada-mbp”            ┃                      │
 ┃                      ┃  1m ago · waiting                                            ┃ fixtures?”           │
-┃                      ┃A phone asks to be your device: “Mara's iPhone”               ┃ to the chat first)   │
+┃                      ┃A phone asks to be your device: “Mike's iPhone”               ┃ to the chat first)   │
 ┃                      ┃  2m ago · claimed by “Ben's desktop”                         ┃                      │
 ┃                      ┃  Opened by a device that can't approve this. It may be an    ┃                      │
 ┃                      ┃  attempt to intercept it.                                    ┃                      │

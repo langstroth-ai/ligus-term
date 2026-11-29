@@ -6,7 +6,7 @@ Rendered by `tests/screens.rs` (110×32, the in-memory demo backend).
 [NA] [DS]• Northwind API · owner │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Settings
 ┏ Settings ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃You                                                                                                         ┃
-┃  Name            Mara                                                                                      ┃
+┃  Name            Mike                                                                                      ┃
 ┃  Safety code     4821 0937 5512                                                                            ┃
 ┃  This terminal is its own member · D link to my devices                                                    ┃
 ┃                                                                                                            ┃

@@ -13,7 +13,7 @@ expression: screen
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Detail ──────────────────────────────────────────────────╮
 │Implement, review, ship  awaiting-gate                    │
-│started by Mara 30m ago · driven by This device           │
+│started by Mike 30m ago · driven by This device           │
 │input inject a fake clock                                 │
 │                                                          │
 │  ● Implement @coder  succeeded                           │

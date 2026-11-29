@@ -125,7 +125,7 @@ mod tests {
     fn session() -> ChatSession {
         let mut s = ChatSession::new("t", Uuid::nil(), "rt");
         for (id, name, role) in
-            [("me", "Mara", WorkspaceRole::Owner), ("ada", "Ada", WorkspaceRole::Admin), ("lin", "Lin", WorkspaceRole::Contributor)]
+            [("me", "Mike", WorkspaceRole::Owner), ("ada", "Ada", WorkspaceRole::Admin), ("lin", "Lin", WorkspaceRole::Contributor)]
         {
             s.members.push(ligus_core::identity::WorkspaceMember {
                 id: id.into(),
@@ -170,7 +170,7 @@ mod tests {
         assert_eq!((c.audience.as_str(), c.can_answer.clone()), ("you", Allowed::Yes));
         assert_eq!(c.status, AskStatus::Open);
         let c = of(&s, &mine, "lin", 0);
-        assert_eq!(c.can_answer, Allowed::No("Waiting on Mara".into()));
+        assert_eq!(c.can_answer, Allowed::No("Waiting on Mike".into()));
         let mut admins = st(AskAudience::room(WorkspaceRole::Admin), Some(2));
         admins.counted = vec![AskVote { member_id: "ada".into(), option_index: Some(0), ..Default::default() }];
         let c = of(&s, &admins, "lin", 0);

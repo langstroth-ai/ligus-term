@@ -13,7 +13,7 @@ Italian honeybee.)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/lt-chats-dark.png">
-  <img alt="lt showing a chat: the chat list on the left; on the right Ada asks for a fix, the agent @coder replies and files a proposal, open with 1 of 2 approvals (demo data)" src="assets/readme/lt-chats-light.png" width="952">
+  <img alt="lt showing a chat: the chat list on the left; on the right @coder replies and files a proposal, Ada asks Mike to review the timeout, and @coder asks a question and asks to run a command (demo data)" src="assets/readme/lt-chats-light.png" width="952">
 </picture>
 
 ```sh

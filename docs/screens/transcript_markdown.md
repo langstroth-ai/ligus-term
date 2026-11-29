@@ -10,7 +10,7 @@ Rendered by `tests/screens.rs` (110×44, the in-memory demo backend).
 ┃  Weekly release notes    1d  ┃│  ◆ proposal “Inject the clock into checkout t…” · open 1/2 · p to review   │
 ┃                              ┃│                                                                            │
 ┃                              ┃│Ada  12m                                                                    │
-┃                              ┃│  @Mara can you review the timeout? 30 seconds is what the provider uses.   │
+┃                              ┃│  @Mike can you review the timeout? 30 seconds is what the provider uses.   │
 ┃                              ┃│                                                                            │
 ┃                              ┃│▸ coder asks you: “Use Postgres or SQLite for the test fixtures?”           │
 ┃                              ┃│    1 Postgres   2 SQLite   r reply   n not now   (tab to the chat first)   │

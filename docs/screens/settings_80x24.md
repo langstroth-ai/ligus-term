@@ -6,7 +6,7 @@ Rendered by `tests/screens.rs` (80×24, the in-memory demo backend).
 [NA]+1• │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup  Northwin…
 ┏ Settings ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃You                                                                           ┃
-┃  Name            Mara                                                        ┃
+┃  Name            Mike                                                        ┃
 ┃  Safety code     4821 0937 5512                                              ┃
 ┃  This terminal is its own member · D link to my devices                      ┃
 ┃                                                                              ┃

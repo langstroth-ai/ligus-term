@@ -12,7 +12,7 @@ Rendered by `tests/screens.rs` (110×32, the in-memory demo backend).
                                  ┃Safety code    4821 0937 5512  (compare it with people you invite)    ┃
                                  ┃Once in: : opens every command, ? shows every key.                    ┃
                                  ┃                                                                      ┃
-                                 ┃  Your name      Mara                                                 ┃
+                                 ┃  Your name      Mike                                                 ┃
           ▄▀▀▄▄   ▄▄▀▀▄          ┃                                                                      ┃
         ▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀        ┃  ( ) Create   ( ) Join with an invite   (•) Connect a deployment     ┃
         ▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀        ┃  ( ) Look around first (the demo)                                    ┃

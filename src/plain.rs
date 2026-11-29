@@ -1978,7 +1978,7 @@ mod tests {
     #[tokio::test]
     async fn first_run_create_prints_recovery_words() {
         let out =
-            run_script(FakeBackend::new(FakeConfig::instant()), "workspaces\nname Mara\ncreate Acme Web\nwait 1\nconfirm 101\nwait 2\n")
+            run_script(FakeBackend::new(FakeConfig::instant()), "workspaces\nname Mike\ncreate Acme Web\nwait 1\nconfirm 101\nwait 2\n")
                 .await;
         assert!(out.contains("first-run"), "{out}");
         assert!(out.contains("presence\t101\tpasskeyRegistered"), "{out}");
@@ -2051,7 +2051,7 @@ mod tests {
         let coder = out.lines().find(|l| l.contains("\t@coder\t")).unwrap();
         assert!(coder.ends_with("\towner\tavailable"), "{coder}");
         assert!(out.lines().any(|l| l.ends_with("\teveryone\tavailable") && l.contains("@scout")), "{out}");
-        assert!(out.contains("usage\t@coder\t2026-11-20\tMara\t3\t0\t0.0120\n"), "{out}");
+        assert!(out.contains("usage\t@coder\t2026-11-20\tMike\t3\t0\t0.0120\n"), "{out}");
         assert!(out.contains("usage\t@coder\tmonth\tBen\t2\t2\t-\n"), "{out}");
         let (code, out) = one_shot(FakeBackend::demo(FakeConfig::instant()), "access coder everyone").await;
         assert_eq!((code, out.as_str()), (0, "ok\taccess\t@coder\teveryone\n"));

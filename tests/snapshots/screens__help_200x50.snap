@@ -14,7 +14,7 @@ expression: screen
 ┃                              ┃│               ◆ proposal “In┃  N                        New chat                                       ┃                     ││                                      │
 ┃                              ┃│                             ┃  D                        The whole transcript in $PAGER (or your termina┃                     ││                                      │
 ┃                              ┃│             Ada  12m        ┃  o                        Show or hide what tool calls returned          ┃                     ││                                      │
-┃                              ┃│               @Mara can you ┃  r                        Choose this chat's repo (or a new scratch repo)┃                     ││                                      │
+┃                              ┃│               @Mike can you ┃  r                        Choose this chat's repo (or a new scratch repo)┃                     ││                                      │
 ┃                              ┃│                             ┃  K                        Keep this chat's scratch repo as a repo        ┃                     ││                                      │
 ┃                              ┃│             ▸ coder asks you┃  L                        Lock this chat down                            ┃                     ││                                      │
 ┃                              ┃│                 1 Postgres  ┃  T                        Run here this time: your waiting turn, on this ┃                     ││                                      │
