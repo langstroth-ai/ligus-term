@@ -21,8 +21,9 @@ brew install langstroth-ai/ligus/lt
 lt --demo        # the whole UI on sample data, nothing to set up
 ```
 
-- **A Ligus device of its own.** It has its own keys, signs what it does
-  and syncs end-to-end encrypted through the workspace's relay.
+- **One of your devices.** Type the short code your desktop shows and `lt`
+  acts as you, in all your workspaces at once. It has its own keys, signs
+  what it does and syncs end-to-end encrypted through the workspace's relay.
 - **Agents propose, you decide.** Review, vote on and apply proposals from
   one queue; approve workflow gates; see what every agent and host is doing.
 - **Scriptable.** A plain line mode with exit codes, for other agents and CI.
@@ -47,14 +48,14 @@ local setup (`ligus-local`) or a Kubernetes deployment (`ligus-k8s` and the
 
 ![lt --demo: starting a run of the "Implement, review, ship" workflow, its agent stages finishing one by one, then approving its sign-off gate](assets/lt-demo.gif)
 
-> **Status: early (0.3.0).** `lt` runs on the Ligus crates, pinned to a
-> release tag of the [ligus](https://github.com/langstroth-ai/ligus) repo
-> (until 0.4.0 is cut, a commit of its code-match approval branch).
-> `lt --demo` runs the same UI on an in-memory sample. What isn't wired yet
+> **Status: early (0.5.0).** `lt` runs on the Ligus crates, pinned to the
+> matching release tag of the [ligus](https://github.com/langstroth-ai/ligus)
+> repo (`v0.5.0`). `lt --demo` runs the same UI on an in-memory sample. What isn't wired yet
 > is listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#what-is-wired).
 
 **Deliberately not in `lt`:** direct messages, people's online status and
-typing indicators, adding another device of your own, and rotating the
+typing indicators, approving another device of your own (`lt` can show a
+link code, but your desktop approves the device), and rotating the
 workspace key. Use the Ligus desktop or phone app for those. `lt` ignores
 DM invites and presence beats it receives from other devices.
 
@@ -85,7 +86,7 @@ one binary per target, `lt-<target>`, with a `lt-<target>.sha256` next to
 it. Check the checksum before you run it:
 
 ```sh
-version=v0.3.0
+version=v0.5.0
 target=aarch64-apple-darwin   # or x86_64-apple-darwin, aarch64-unknown-linux-musl, x86_64-unknown-linux-musl
 base=https://github.com/langstroth-ai/ligus-term/releases/download/$version
 curl -fLO "$base/lt-$target" -O "$base/lt-$target.sha256"
@@ -115,7 +116,7 @@ the secret store). `lt help completions` has the same.
 Rust 1.91 or newer:
 
 ```sh
-cargo install --locked --git https://github.com/langstroth-ai/ligus-term --tag v0.3.0
+cargo install --locked --git https://github.com/langstroth-ai/ligus-term --tag v0.5.0
 ```
 
 Or from a checkout:
@@ -595,7 +596,7 @@ Clean up).
   matching flow on `enter`.
 - The list's last row, **Add a computer**, says whether this computer is
   one of your devices; `enter` opens Add to my devices (your desktop's
-  approval address, the code to compare, the person to confirm). `lt setup device` says the same
+  short code, the code to compare, the person to confirm). `lt setup device` says the same
   and hands the steps to those screens (exit 4 until it is linked).
 - Add an agent is one form: its name, what answers (a coding CLI here or on
   a host, a model gateway or hosted API a host offers, a model server), the
