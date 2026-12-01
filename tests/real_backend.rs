@@ -767,7 +767,9 @@ async fn the_antigravity_sign_in_is_checked_in_the_background() {
     };
     let inputs = |kv: &[(&str, &str)]| -> SetupInputs { kv.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect() };
     // Without an agent sandbox the run stops before the harness checks.
-    let confined = ligus_runtime::setup::SandboxFact::here().confined();
+    // agy runs here only on the bubblewrap tier; elsewhere (a Mac, a
+    // Landlock-only Linux host) setup refuses to place it here instead.
+    let confined = agy_runs_here();
     let sign_in = |o: &ligus_term::setup::SetupOutcome| {
         o.checks.iter().find(|c| c.id == "agent.harness.signed-in").map(|c| (c.status, c.detail.clone()))
     };
@@ -812,6 +814,9 @@ async fn the_antigravity_sign_in_is_checked_in_the_background() {
         let (status, detail) = sign_in(&o).unwrap_or_else(|| panic!("{:#?}", o.checks));
         assert_eq!(status, CheckStatus::Ok, "{o:?}");
         assert!(detail.contains("2 models"), "{detail}");
+    } else {
+        let c = o.checks.iter().find(|c| c.id == "agent.input.runs-on").unwrap_or_else(|| panic!("{:#?}", o.checks));
+        assert!(c.fix.as_deref().is_some_and(|f| f.contains("bubblewrap")), "{c:?}");
     }
     d.b.shutdown();
 
@@ -883,8 +888,8 @@ async fn set_up_lets_an_agy_agent_run_local_servers() {
     use ligus_runtime::setup::FlowId;
     use ligus_term::setup::{CancelFlag, CheckStatus, LtFlow, SetupInputs, SetupSecrets};
 
-    // Without an agent sandbox the run stops before the agent is written.
-    if !ligus_runtime::setup::SandboxFact::here().confined() {
+    // Without the bubblewrap tier, setup won't place agy here at all.
+    if !agy_runs_here() {
         return;
     }
     let tmp = tempfile::tempdir().unwrap();
@@ -972,4 +977,10 @@ async fn a_member_leaves_and_the_founder_cant() {
     })
     .await;
     assert_eq!(a.b.members(&ws).await.unwrap().len(), 1, "a removal under rules 4");
+}
+
+/// Whether this machine's sandbox can run agy (Linux with bubblewrap).
+fn agy_runs_here() -> bool {
+    let tier = ligus_runtime::setup::SandboxFact::here().tier;
+    !ligus_core::host_fit::can_host_runtime(ligus_core::ModelProviderKind::Antigravity, "", &tier).is_unsupported()
 }
