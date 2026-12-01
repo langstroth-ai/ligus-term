@@ -8,6 +8,12 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 
 ### Fixed
 
+- **Agents placed on this computer answer messages from your other
+  devices.** A message you wrote on the desktop (or another of your
+  devices) for an agent placed on `lt` was never run: `lt` only answered
+  messages typed in `lt` itself. It now runs them too, once, and still
+  leaves messages it posted itself to the turn it started when you sent
+  them.
 - **The palette's Leave this workspace no longer says you'll be listed as
   asked to leave.** On a workspace on rules 4, leaving removes you instead.
   The palette now says it asks first and tells you what leaving does there;

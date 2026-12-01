@@ -6,10 +6,11 @@
 
 mod support;
 
+use ligus_core::workspace_config_session_id;
 use ligus_runtime::computer_link::LinkRequest;
 use ligus_runtime::workspace_invite::{decode_workspace_invite, encode_workspace_invite};
-use ligus_term::backend::Backend;
 use ligus_term::backend::model::*;
+use ligus_term::backend::{Backend, Event};
 use support::*;
 use uuid::Uuid;
 
@@ -120,6 +121,69 @@ async fn a_fresh_install_links_as_the_persons_device() {
     let again = device(&tmp.path().join("laptop"), "lt on laptop", &relay);
     assert_eq!(again.b.startup().await.unwrap().your_name.as_deref(), Some("Ana"));
     assert_eq!(again.b.linked_person().as_deref(), Some("Ana"));
+}
+
+/// An agent placed on this computer answers a message the person wrote on
+/// their other device (the desktop), not only one typed here: both devices
+/// post as the same person, and the relay-sync gate still offers it.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn an_agent_placed_here_answers_the_persons_other_device() {
+    let _watchdog = watchdog("an_agent_placed_here_answers_the_persons_other_device", 420);
+    let tmp = tempfile::tempdir().unwrap();
+    let relay = serve(ligus_runtime::test_relay::router()).await;
+    let (model, calls) = fake_model_counted().await;
+    let a = device(&tmp.path().join("ana"), "Ana's desktop", &relay);
+    let (ws, wsu, conn) = founded(&a, tmp.path()).await;
+    let chat = a.b.create_chat(&ws, "Plans").await.unwrap();
+    let laptop = device(&tmp.path().join("laptop"), "lt on laptop", &relay);
+    let req = laptop.b.link_request().await.unwrap();
+    let grant = approve(&a, wsu, &req.code, &conn).await;
+    redeem(&laptop, &grant).await;
+    until("the laptop to see the chat", || async { laptop.b.chats(&ws).await.unwrap().iter().any(|c| c.id == chat.id).then_some(()) })
+        .await;
+
+    // Ana's agent, placed on the laptop (once the desktop sees it as a host).
+    let laptop_host = laptop.b.service().unwrap().lock().unwrap().device_id().to_string();
+    until("the desktop to see the laptop's host", || async {
+        a.b.hosts(&ws).await.unwrap().iter().any(|h| h.id.as_str() == laptop_host).then_some(())
+    })
+    .await;
+    let source = local_model(&model);
+    let svc = a.b.service().unwrap();
+    tokio::task::spawn_blocking(move || {
+        let mut svc = svc.lock().unwrap();
+        let mut agent = run_agent("agy", &source);
+        agent.owner_actor_id = svc.author().id.clone();
+        agent.place(&laptop_host);
+        svc.add_agent(workspace_config_session_id(wsu), wsu, agent).unwrap();
+    })
+    .await
+    .unwrap();
+    until("the laptop to see agy", || async { laptop.b.agents(&ws).await.unwrap().into_iter().find(|x| x.handle == "agy") }).await;
+
+    // Written on the desktop: the desktop doesn't run it (placed elsewhere);
+    // the laptop does, once.
+    a.b.send_message(&ws, &chat.id, "@agy you there").await.unwrap();
+    until("the laptop's answer on the desktop", || async {
+        let t = a.b.transcript(&ws, &chat.id).await.unwrap();
+        t.into_iter().find(|m| {
+            matches!(&m.author, Author::Agent { handle, .. } if handle == "agy") && !m.streaming && m.text == "Hello from the agent."
+        })
+    })
+    .await;
+    assert!(laptop.saw(|e| matches!(e, Event::MessageDelta { .. })), "the laptop streamed it");
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 1, "answered once");
+
+    // Typed on the laptop: answered there too, still once each.
+    laptop.b.send_message(&ws, &chat.id, "@agy hello from lt").await.unwrap();
+    until("the second answer", || async {
+        let t = laptop.b.transcript(&ws, &chat.id).await.unwrap();
+        (t.iter().filter(|m| matches!(&m.author, Author::Agent { .. }) && !m.streaming && m.text == "Hello from the agent.").count() == 2)
+            .then_some(())
+    })
+    .await;
+    tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 2, "no turn ran twice");
 }
 
 /// The desktop's approval is slow to reach this computer: redeeming waits
