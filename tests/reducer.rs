@@ -2903,9 +2903,6 @@ fn ctrl_o_opens_the_docs_behind_an_explanation() {
         detail: String::new(),
     }]);
     s.overlay = Some(Overlay::Setup { sel: 0 });
-    assert_eq!(
-        mods(&mut s, KeyCode::Char('o'), KeyModifiers::CONTROL),
-        vec![Effect::OpenUrl(ligus_term::help_links::SETUP_RELAY)]
-    );
+    assert_eq!(mods(&mut s, KeyCode::Char('o'), KeyModifiers::CONTROL), vec![Effect::OpenUrl(ligus_term::help_links::SETUP_RELAY)]);
     assert!(ligus_term::help_links::SETUP_RELAY.ends_with("/ligus/getting-started/set-up/#set-up-a-relay"));
 }
