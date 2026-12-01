@@ -1704,7 +1704,7 @@ dependencies = [
 [[package]]
 name = "ligus-core"
 version = "0.5.0"
-source = "git+https://github.com/langstroth-ai/ligus?tag=v0.5.0#9c0756419d057fdbdb8669e8aeefbf711acb8e11"
+source = "git+https://github.com/langstroth-ai/ligus?rev=6d327b913ed47891812cc73cef5f733cb58494fd#6d327b913ed47891812cc73cef5f733cb58494fd"
 dependencies = [
  "argon2",
  "base64",
@@ -1730,7 +1730,7 @@ dependencies = [
 [[package]]
 name = "ligus-forge"
 version = "0.5.0"
-source = "git+https://github.com/langstroth-ai/ligus?tag=v0.5.0#9c0756419d057fdbdb8669e8aeefbf711acb8e11"
+source = "git+https://github.com/langstroth-ai/ligus?rev=6d327b913ed47891812cc73cef5f733cb58494fd#6d327b913ed47891812cc73cef5f733cb58494fd"
 dependencies = [
  "async-trait",
  "http",
@@ -1754,7 +1754,7 @@ dependencies = [
 [[package]]
 name = "ligus-proto"
 version = "0.5.0"
-source = "git+https://github.com/langstroth-ai/ligus?tag=v0.5.0#9c0756419d057fdbdb8669e8aeefbf711acb8e11"
+source = "git+https://github.com/langstroth-ai/ligus?rev=6d327b913ed47891812cc73cef5f733cb58494fd#6d327b913ed47891812cc73cef5f733cb58494fd"
 dependencies = [
  "serde",
  "ts-rs",
@@ -1763,7 +1763,7 @@ dependencies = [
 [[package]]
 name = "ligus-runtime"
 version = "0.5.0"
-source = "git+https://github.com/langstroth-ai/ligus?tag=v0.5.0#9c0756419d057fdbdb8669e8aeefbf711acb8e11"
+source = "git+https://github.com/langstroth-ai/ligus?rev=6d327b913ed47891812cc73cef5f733cb58494fd#6d327b913ed47891812cc73cef5f733cb58494fd"
 dependencies = [
  "aho-corasick",
  "anyhow",

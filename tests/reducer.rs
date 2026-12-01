@@ -1013,6 +1013,7 @@ fn agent(handle: &str) -> Agent {
         unavailable: None,
         can_manage: true,
         usage: None,
+        placement_note: None,
     }
 }
 
