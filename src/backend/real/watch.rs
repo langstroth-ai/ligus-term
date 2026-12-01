@@ -123,13 +123,17 @@ pub fn prime(inner: &Inner, core: &Core) {
 pub fn spawn_translator(inner: Arc<Inner>, mut rx: broadcast::Receiver<ChatChange>) {
     tokio::spawn(async move {
         loop {
-            let mut batch: HashMap<Uuid, (Uuid, bool)> = HashMap::new();
-            let add = |c: ChatChange, batch: &mut HashMap<Uuid, (Uuid, bool)>| {
+            let mut batch: Batch = HashMap::new();
+            let mut posted_here: HashSet<Uuid> = HashSet::new();
+            let add = |c: ChatChange, batch: &mut Batch, posted_here: &mut HashSet<Uuid>| {
+                if let Some(id) = local_post(&c) {
+                    posted_here.insert(id);
+                }
                 let e = batch.entry(c.session_id).or_insert((c.workspace_id, false));
                 e.1 |= c.origin == ChangeOrigin::Synced;
             };
             match rx.recv().await {
-                Ok(c) => add(c, &mut batch),
+                Ok(c) => add(c, &mut batch, &mut posted_here),
                 Err(broadcast::error::RecvError::Lagged(_)) => {
                     inner.emit(Event::WorkspacesChanged);
                     continue;
@@ -139,10 +143,10 @@ pub fn spawn_translator(inner: Arc<Inner>, mut rx: broadcast::Receiver<ChatChang
             // Coalesce a burst (a streamed reply appends many chunks).
             tokio::time::sleep(Duration::from_millis(30)).await;
             while let Ok(c) = rx.try_recv() {
-                add(c, &mut batch);
+                add(c, &mut batch, &mut posted_here);
             }
             let i = inner.clone();
-            let triggers = tokio::task::spawn_blocking(move || diff(&i, batch)).await.unwrap_or_default();
+            let triggers = tokio::task::spawn_blocking(move || diff(&i, batch, &posted_here)).await.unwrap_or_default();
             for (ws, sid, trigger) in triggers {
                 let i = inner.clone();
                 tokio::spawn(async move {
@@ -160,9 +164,34 @@ pub fn spawn_translator(inner: Arc<Inner>, mut rx: broadcast::Receiver<ChatChang
     });
 }
 
+/// Changed sessions in one batch: session to (workspace, whether any of the
+/// change came through sync).
+type Batch = HashMap<Uuid, (Uuid, bool)>;
+
+/// The message this device itself appended, when `c` is one of its posts.
+fn local_post(c: &ChatChange) -> Option<Uuid> {
+    if c.origin != ChangeOrigin::Local {
+        return None;
+    }
+    match &c.event.as_ref()?.payload {
+        ligus_core::SessionEvent::MessageAppended { message } => Some(message.id),
+        _ => None,
+    }
+}
+
+/// Whether a user message that is new to the translator goes to the
+/// relay-sync gate: it came through sync and this device didn't post it
+/// (`posted_here`: this device's own posts in the batch; earlier ones are
+/// already in the snapshot). The person's *other* devices post as the same
+/// person, so authorship can't tell them apart: a message written on the
+/// desktop for an agent placed on this computer runs here.
+fn offered_to_sync_gate(synced: bool, m: &ligus_core::ChatMessage, posted_here: &HashSet<Uuid>) -> bool {
+    synced && m.role == MessageRole::User && !posted_here.contains(&m.id)
+}
+
 /// Emit what changed in `batch`; return the synced user messages to offer
 /// the relay-sync gate.
-fn diff(inner: &Inner, batch: HashMap<Uuid, (Uuid, bool)>) -> Vec<(Uuid, Uuid, Uuid)> {
+fn diff(inner: &Inner, batch: Batch, posted_here: &HashSet<Uuid>) -> Vec<(Uuid, Uuid, Uuid)> {
     let mut triggers = Vec::new();
     let Ok(core) = inner.core() else { return triggers };
     let me = core.author.id.clone();
@@ -224,7 +253,7 @@ fn diff(inner: &Inner, batch: HashMap<Uuid, (Uuid, bool)>) -> Vec<(Uuid, Uuid, U
                     }
                     inner.emit(Event::MessageAdded { workspace: wsid.clone(), message: views::message(&s, m) });
                     let mine = m.origin_device_id == Some(my_device) || m.actor_identity.as_ref().is_some_and(|a| a.id == me);
-                    if synced && m.role == MessageRole::User && !mine {
+                    if offered_to_sync_gate(synced, m, posted_here) {
                         triggers.push((ws, sid, m.id));
                     }
                     if synced && !mine && m.role != MessageRole::System && !m.is_streaming {
@@ -594,5 +623,27 @@ fn scratch_tick(inner: &Inner, ws: Uuid) {
             }
         }
         Err(e) => inner.emit(Event::Sync { workspace: wsid, status: format!("scratch cleanup: {}", e.0) }),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ligus_core::{ActorIdentity, ActorKind, ChatMessage};
+
+    /// A message the person wrote on their other device (the desktop) is
+    /// signed as the same person as this computer: it still goes to the
+    /// relay-sync gate. Only this device's own posts don't.
+    #[test]
+    fn the_persons_other_device_is_offered_to_the_sync_gate() {
+        let mut m = ChatMessage::new(MessageRole::User, "Ana", "@agy you there");
+        m.actor_identity = Some(ActorIdentity::new("ana".to_string(), "Ana".to_string(), ActorKind::Human));
+        let none = HashSet::new();
+        assert!(offered_to_sync_gate(true, &m, &none), "written on the desktop by the same person");
+        assert!(!offered_to_sync_gate(false, &m, &none), "a local change is the local-send gate's");
+        let posted: HashSet<Uuid> = [m.id].into_iter().collect();
+        assert!(!offered_to_sync_gate(true, &m, &posted), "this device's own post");
+        let reply = ChatMessage::new(MessageRole::Assistant, "agy", "hi");
+        assert!(!offered_to_sync_gate(true, &reply, &none));
     }
 }

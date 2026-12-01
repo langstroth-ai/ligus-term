@@ -4,6 +4,17 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## Unreleased
+
+### Fixed
+
+- **Agents placed on this computer answer messages from your other
+  devices.** A message you wrote on the desktop (or another of your
+  devices) for an agent placed on `lt` was never run: `lt` only answered
+  messages typed in `lt` itself. It now runs them too, once, and still
+  leaves messages it posted itself to the turn it started when you sent
+  them.
+
 ## v0.5.0
 
 lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
