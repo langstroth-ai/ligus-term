@@ -6,6 +6,13 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 
 ## Unreleased
 
+### Added
+
+- **Learn more under every `?` explanation.** The first-run question's
+  `?`, Add to my devices' `?` and every Set up flow's explanation end with
+  the docs page and section they come from; **ctrl-o** opens it in your
+  browser.
+
 ### Fixed
 
 - **Agents placed on this computer answer messages from your other

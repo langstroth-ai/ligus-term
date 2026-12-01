@@ -129,6 +129,7 @@ pub async fn run_effect(b: Arc<dyn Backend>, fx: Effect) -> Msg {
             c.cancel();
             Msg::Done { ok: String::new(), result: Ok(()) }
         }
+        OpenUrl(url) => Msg::Copied(open_docs(url).await),
         // No terminal here: only the platform's tool.
         Copy(c) => {
             let text = c.text.clone();
@@ -391,6 +392,13 @@ async fn event_loop(
                     let _ = t.send(Msg::Copied(crate::clipboard::outcome(native, sent, c.fallback)));
                 });
             }
+            // A "Learn more" link: the system browser, off the input loop.
+            Effect::OpenUrl(url) => {
+                let t = tx.clone();
+                tasks.spawn(async move {
+                    let _ = t.send(Msg::Copied(open_docs(url).await));
+                });
+            }
             fx => spawn(tasks, fx),
         };
         for fx in update(state, msg) {
@@ -457,4 +465,23 @@ async fn event_loop(
     }
     tasks.abort_all();
     Ok(())
+}
+
+/// Open a docs page in the browser (`open` on macOS, `xdg-open`
+/// elsewhere). With no browser (SSH, a headless box) the address is on the
+/// screen already, under the explanation.
+async fn open_docs(url: &'static str) -> Result<String, String> {
+    let opened = tokio::task::spawn_blocking(move || {
+        let cmd = if cfg!(target_os = "macos") { "open" } else { "xdg-open" };
+        std::process::Command::new(cmd)
+            .arg(url)
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status()
+            .is_ok_and(|s| s.success())
+    })
+    .await
+    .unwrap_or(false);
+    if opened { Ok("Opened the docs in your browser".into()) } else { Err("No browser here: the address is on screen".into()) }
 }

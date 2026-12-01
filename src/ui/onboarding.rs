@@ -77,8 +77,9 @@ pub fn draw_start(f: &mut Frame, area: Rect, fork: &StartFork, t: &Theme) {
         "acts as you. You aren't asked for a name and nothing new is made.",
         "An invite would add a second you to the workspace instead.",
     ];
-    let h = if fork.about { 12 + about.len() as u16 } else { 11 };
-    let r = with_splash(f, area, 72, h, true, t);
+    // With the explanation, room for its docs address on one line.
+    let (w, h) = if fork.about { (76, 14 + about.len() as u16) } else { (72, 11) };
+    let r = with_splash(f, area, w, h, true, t);
     f.render_widget(Clear, r);
     let block = pane("Welcome to Ligus", true, t);
     let inner = block.inner(r);
@@ -100,9 +101,12 @@ pub fn draw_start(f: &mut Frame, area: Rect, fork: &StartFork, t: &Theme) {
         for l in about {
             lines.push(Line::styled(*l, t.dim()));
         }
+        super::learn_more(&mut lines, crate::help_links::ONBOARDING_FIRST_QUESTION, "", inner.width as usize, t);
         lines.push(Line::raw(""));
+        lines.push(Line::styled("↑↓ choose · enter continue · ctrl-o docs · esc quit", t.dim()));
+    } else {
+        lines.push(Line::styled("↑↓ choose · enter continue · ? more · esc quit", t.dim()));
     }
-    lines.push(Line::styled("↑↓ choose · enter continue · ? more · esc quit", t.dim()));
     f.render_widget(Paragraph::new(lines).wrap(Wrap { trim: false }), inner);
 }
 
@@ -329,6 +333,7 @@ fn draw_link<'a>(lines: &mut Vec<Line<'a>>, form: &'a WorkspaceForm, focused: bo
                     lines.push(Line::styled("  In use already: it asks with a new device key, and the desktop", t.dim()));
                     lines.push(Line::styled("  can then remove the old member (their messages keep their name).", t.dim()));
                 }
+                super::learn_more(lines, crate::help_links::DEVICES_LINK, "  ", w + 20, t);
             }
             lines.push(Line::raw(""));
             for (n, l) in [
@@ -481,14 +486,15 @@ fn link_hints(form: &WorkspaceForm, esc: &str) -> String {
         None => {}
     }
     let checked = form.link_checked.as_ref().is_some_and(|(g, _)| *g == form.grant.text.trim());
+    let more = if form.link_about { "ctrl-o docs" } else { "? more" };
     if checked {
         "enter link · esc no".into()
     } else if form.link.is_some() && form.grant.text.is_empty() {
-        format!("c copy · o full screen · enter continue · ? more · esc {esc}")
+        format!("c copy · o full screen · enter continue · {more} · esc {esc}")
     } else if form.link.is_some() {
-        format!("ctrl-y copy · enter continue · ? more · esc {esc}")
+        format!("ctrl-y copy · enter continue · {more} · esc {esc}")
     } else {
-        format!("enter continue · ? more · esc {esc}")
+        format!("enter continue · {more} · esc {esc}")
     }
 }
 
