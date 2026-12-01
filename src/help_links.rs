@@ -52,6 +52,8 @@ pub const DEVICES_PASSKEY_HANDOFF: &str = "https://docs.langstroth.ai/ligus/feat
 pub const DEVICES_REQUEST_CODE: &str = "https://docs.langstroth.ai/ligus/features/linked-devices/#paste";
 /// `flow.ask-reviewers`
 pub const FLOW_ASK_REVIEWERS: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
+/// `flow.careers`
+pub const FLOW_CAREERS: &str = "https://docs.langstroth.ai/ligus/features/flow/#careers";
 /// `flow.cooldown`
 pub const FLOW_COOLDOWN: &str = "https://docs.langstroth.ai/ligus/features/flow/#cool-down-after-failures";
 /// `flow.exploration`
@@ -76,6 +78,8 @@ pub const FLOW_REUSE_WORKTREES: &str = "https://docs.langstroth.ai/ligus/feature
 pub const FLOW_REVIEW_QUEUE: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
 /// `flow.routing`
 pub const FLOW_ROUTING: &str = "https://docs.langstroth.ai/ligus/features/flow/#routing-un-addressed-work";
+/// `flow.scores`
+pub const FLOW_SCORES: &str = "https://docs.langstroth.ai/ligus/features/flow/#routing-un-addressed-work";
 /// `flow.stop-upstream`
 pub const FLOW_STOP_UPSTREAM: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
 /// `flow.task-board`
@@ -164,6 +168,10 @@ pub const PHONE_ADD_TO_MY_DEVICES: &str = "https://docs.langstroth.ai/ligus/feat
 pub const PHONE_PUSH: &str = "https://docs.langstroth.ai/ligus/features/phone-app/#push-notifications";
 /// `phone.rename`
 pub const PHONE_RENAME: &str = "https://docs.langstroth.ai/ligus/features/phone-app/#rename-phone";
+/// `privacy.ligus-for-members`
+pub const PRIVACY_LIGUS_FOR_MEMBERS: &str = "https://docs.langstroth.ai/ligus/features/agent-access/#ligus-the-built-in-assistant";
+/// `privacy.share-typing`
+pub const PRIVACY_SHARE_TYPING: &str = "https://docs.langstroth.ai/ligus/features/settings/#privacy";
 /// `relay.membership`
 pub const RELAY_MEMBERSHIP: &str = "https://docs.langstroth.ai/operate/ops/server-side-membership/#how-it-works";
 /// `repos.aliases`
@@ -255,6 +263,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("devices.passkey-handoff", DEVICES_PASSKEY_HANDOFF),
     ("devices.request-code", DEVICES_REQUEST_CODE),
     ("flow.ask-reviewers", FLOW_ASK_REVIEWERS),
+    ("flow.careers", FLOW_CAREERS),
     ("flow.cooldown", FLOW_COOLDOWN),
     ("flow.exploration", FLOW_EXPLORATION),
     ("flow.half-life", FLOW_HALF_LIFE),
@@ -267,6 +276,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("flow.reuse-worktrees", FLOW_REUSE_WORKTREES),
     ("flow.review-queue", FLOW_REVIEW_QUEUE),
     ("flow.routing", FLOW_ROUTING),
+    ("flow.scores", FLOW_SCORES),
     ("flow.stop-upstream", FLOW_STOP_UPSTREAM),
     ("flow.task-board", FLOW_TASK_BOARD),
     ("flow.zones", FLOW_ZONES),
@@ -311,6 +321,8 @@ pub const ALL: &[(&str, &str)] = &[
     ("phone.add-to-my-devices", PHONE_ADD_TO_MY_DEVICES),
     ("phone.push", PHONE_PUSH),
     ("phone.rename", PHONE_RENAME),
+    ("privacy.ligus-for-members", PRIVACY_LIGUS_FOR_MEMBERS),
+    ("privacy.share-typing", PRIVACY_SHARE_TYPING),
     ("relay.membership", RELAY_MEMBERSHIP),
     ("repos.aliases", REPOS_ALIASES),
     ("repos.checkouts", REPOS_CHECKOUTS),
