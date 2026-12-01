@@ -2883,3 +2883,29 @@ fn a_rename_on_the_desktop_shows_here() {
     assert_eq!(s.device.device_name, "Ana's work laptop");
     assert_eq!(fx, vec![Effect::LoadSettings]);
 }
+
+/// Under the `?` explanation, ctrl-o opens its docs page and section.
+#[test]
+fn ctrl_o_opens_the_docs_behind_an_explanation() {
+    let mut s = first_run();
+    key(&mut s, KeyCode::Char('?'));
+    assert_eq!(
+        mods(&mut s, KeyCode::Char('o'), KeyModifiers::CONTROL),
+        vec![Effect::OpenUrl(ligus_term::help_links::ONBOARDING_FIRST_QUESTION)]
+    );
+    assert!(matches!(&s.phase, Phase::Start(f) if f.about), "nothing else changes");
+
+    // The Set up list: the selected flow's page.
+    let mut s = main_state();
+    s.setup_rows = Some(vec![ligus_term::setup::FlowRow {
+        flow: ligus_term::setup::LtFlow::Engine(ligus_runtime::setup::FlowId::Relay),
+        progress: ligus_term::setup::Progress::Todo,
+        detail: String::new(),
+    }]);
+    s.overlay = Some(Overlay::Setup { sel: 0 });
+    assert_eq!(
+        mods(&mut s, KeyCode::Char('o'), KeyModifiers::CONTROL),
+        vec![Effect::OpenUrl(ligus_term::help_links::SETUP_RELAY)]
+    );
+    assert!(ligus_term::help_links::SETUP_RELAY.ends_with("/ligus/getting-started/set-up/#set-up-a-relay"));
+}

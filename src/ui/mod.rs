@@ -768,6 +768,12 @@ pub(crate) fn trunc(s: &str, width: usize) -> String {
     out
 }
 
+/// The "Learn more" line under a `?` explanation: the docs page and
+/// section, muted, opened with ctrl-o (over SSH, copied instead).
+pub fn learn_more(url: &str, indent: &str, t: &Theme) -> Line<'static> {
+    Line::styled(format!("{indent}Learn more: {url}"), t.dim())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -779,10 +785,4 @@ mod tests {
         assert_eq!(wrap("a\n\nb", 10), vec!["a", "", "b"]);
         assert_eq!(trunc("hello world", 6), "hello…");
     }
-}
-
-/// The "Learn more" line under a `?` explanation: the docs page and
-/// section, muted, opened with ctrl-o (over SSH, copied instead).
-pub fn learn_more(url: &str, indent: &str, t: &Theme) -> Line<'static> {
-    Line::styled(format!("{indent}Learn more: {url}"), t.dim())
 }

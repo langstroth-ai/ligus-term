@@ -158,6 +158,12 @@ pub const PERMISSIONS_CLAUDE_MODE: &str = "https://docs.langstroth.ai/ligus/feat
 pub const PERMISSIONS_LOCAL_MODEL_TOOLS: &str = "https://docs.langstroth.ai/ligus/getting-started/offline-local-models/#tools-and-mcp";
 /// `permissions.macos-file-access`
 pub const PERMISSIONS_MACOS_FILE_ACCESS: &str = "https://docs.langstroth.ai/ligus/features/settings/#macos-file-access";
+/// `phone.add-to-my-devices`
+pub const PHONE_ADD_TO_MY_DEVICES: &str = "https://docs.langstroth.ai/ligus/features/phone-app/#add-this-phone";
+/// `phone.push`
+pub const PHONE_PUSH: &str = "https://docs.langstroth.ai/ligus/features/phone-app/#push-notifications";
+/// `phone.rename`
+pub const PHONE_RENAME: &str = "https://docs.langstroth.ai/ligus/features/phone-app/#rename-phone";
 /// `relay.membership`
 pub const RELAY_MEMBERSHIP: &str = "https://docs.langstroth.ai/operate/ops/server-side-membership/#how-it-works";
 /// `repos.aliases`
@@ -302,6 +308,9 @@ pub const ALL: &[(&str, &str)] = &[
     ("permissions.claude-mode", PERMISSIONS_CLAUDE_MODE),
     ("permissions.local-model-tools", PERMISSIONS_LOCAL_MODEL_TOOLS),
     ("permissions.macos-file-access", PERMISSIONS_MACOS_FILE_ACCESS),
+    ("phone.add-to-my-devices", PHONE_ADD_TO_MY_DEVICES),
+    ("phone.push", PHONE_PUSH),
+    ("phone.rename", PHONE_RENAME),
     ("relay.membership", RELAY_MEMBERSHIP),
     ("repos.aliases", REPOS_ALIASES),
     ("repos.checkouts", REPOS_CHECKOUTS),

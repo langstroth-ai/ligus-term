@@ -1685,7 +1685,9 @@ fn start_key(s: &mut State, k: &KeyEvent) -> Vec<Effect> {
             fork.about = !fork.about;
             vec![]
         }
-        KeyCode::Char('o') if k.modifiers.contains(KeyModifiers::CONTROL) => vec![Effect::OpenUrl(crate::help_links::ONBOARDING_FIRST_QUESTION)],
+        KeyCode::Char('o') if k.modifiers.contains(KeyModifiers::CONTROL) => {
+            vec![Effect::OpenUrl(crate::help_links::ONBOARDING_FIRST_QUESTION)]
+        }
         KeyCode::Esc | KeyCode::Char('q') => {
             s.quit = true;
             vec![]

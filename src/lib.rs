@@ -13,6 +13,8 @@ pub mod completions;
 pub mod config;
 pub mod doctor;
 pub mod help;
+// Generated from the ligus repo's help-link map: kept as generated.
+#[rustfmt::skip]
 pub mod help_links;
 pub mod keymap;
 pub mod link_cli;

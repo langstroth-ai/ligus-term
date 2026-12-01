@@ -4,6 +4,15 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## Unreleased (0.6.0)
+
+### Added
+
+- **Learn more under every `?` explanation.** The first-run question's
+  `?`, Add to my devices' `?` and every Set up flow's explanation end with
+  the docs page and section they come from; **ctrl-o** opens it in your
+  browser (over SSH it copies the address instead).
+
 ## v0.5.0
 
 lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
