@@ -4,6 +4,19 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## Unreleased
+
+### Changed
+
+- **Workflows are called Workflows everywhere.** The top bar no longer
+  shortens the tab to "Flows" in a narrow terminal.
+- **Hand-offs read in plain words.** An agent's detail shows each hand-off
+  as one quiet line, the same as the desktop: `→ @reviewer · review the
+  fake-clock change · 3 files · tests passed · notes` (work handed to the
+  agent reads `← @coder · …`; a narrow pane puts the facts on a second
+  line). The task's kind stands in when the task is blank; `notes` means the
+  sender left hand-off notes.
+
 ## v0.5.0
 
 lt on the Ligus 0.5.0 crates: one person on all your devices (the first run

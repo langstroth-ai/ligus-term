@@ -2,7 +2,7 @@
 source: tests/screens.rs
 expression: screen
 ---
-[NA]┏ Add a workspace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓win…
+[NA]┏ Add a workspace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┏ Ch┃  ( ) Create   ( ) Join with an invite   ( ) Connect a deployment     ┃───╮
 ┃  ◆┃  (•) Add to my devices                                               ┃   │
 ┃  ◆┃                                                                      ┃   │

@@ -539,6 +539,27 @@ async fn agents_and_runtimes() {
     snap(&h, "agents", "Agents and runtimes");
 }
 
+/// An agent's hand-offs in plain words, one quiet line each: who, what,
+/// how many files, whether tests passed, and whether it left notes.
+#[tokio::test]
+async fn agents_handoffs() {
+    let mut h = demo().await;
+    h.key(KeyCode::Char('a')).await;
+    h.key(KeyCode::Down).await;
+    let screen = h.screen(W, H);
+    assert!(screen.contains("Hand-offs"), "{screen}");
+    assert!(screen.contains("→ @reviewer · review the fake-clock change"), "{screen}");
+    assert!(screen.contains("3 files · tests passed · notes"), "{screen}");
+    snap(&h, "agents_handoffs", "Agents: an agent's hand-offs in plain words");
+    // Wide enough, it is one line.
+    let wide = h.screen(160, H);
+    assert!(wide.contains("→ @reviewer · review the fake-clock change · 3 files · tests passed · notes"), "{wide}");
+    // From the receiving side the arrow points back at the sender.
+    h.key(KeyCode::Down).await;
+    let screen = h.screen(W, H);
+    assert!(screen.contains("← @coder · review the fake-clock change"), "{screen}");
+}
+
 /// Adding an agent from what this device has: the selected runtime under
 /// "Available on this device", its name prompt, and the agent in the list.
 #[tokio::test]

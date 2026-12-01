@@ -3,7 +3,7 @@
 Rendered by `tests/screens.rs` (80×24, the in-memory demo backend).
 
 ```text
-[NA]+1• │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup  Northwin…
+[NA]+1• │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Setup
 ╭ Fix flaky checkout test · 1/3 ───────────────────────────────────────────────╮
 │  ◆ proposal “Inject the clock into checkout tes…” · open 1/2 · p to review   │
 │                                                                              │

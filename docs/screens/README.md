@@ -51,6 +51,7 @@ INSTA_UPDATE=always LT_WRITE_SCREENS=1 cargo test --test screens --test setup
 | An archived proposal's row menu: Restore | [archived_proposal_menu.md](archived_proposal_menu.md) |
 | Apply on ‹host› | [apply_host.md](apply_host.md) |
 | Agents (status, what they're doing), runtimes, hand-offs | [agents.md](agents.md) |
+| Agents: an agent's hand-offs in plain words | [agents_handoffs.md](agents_handoffs.md) |
 | Agents: what this device could add, in a popup | [agents_add_pick.md](agents_add_pick.md) |
 | Hosts and workers | [hosts.md](hosts.md) |
 | Binding this device's checkout for apply on host | [bind_checkout.md](bind_checkout.md) |

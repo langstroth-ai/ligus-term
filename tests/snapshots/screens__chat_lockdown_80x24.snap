@@ -2,7 +2,7 @@
 source: tests/screens.rs
 expression: screen
 ---
-[NA]+1• │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup  Northwin…
+[NA]+1• │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Setup
 ┏ Chats ━━━━━━━━━━━━━━━━━━━┓ Locked down  prompt-injection marker in a tool res…
 ┃  ◆ Fix flaky check… 12m  ┃ U clear lockdown · no network for agents
 ┃  ◆ Migrate auth to… 50m  ┃╭ Migrate auth to passkeys · 2/3 ──────────────────╮

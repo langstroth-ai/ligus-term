@@ -374,7 +374,9 @@ Anyone can approve or reject a gate, from `lt`, the desktop or the phone.
 Agents (`a`) lists each agent on one line with its status (busy, idle,
 offline) and its host when that isn't this device; the selected agent's
 detail shows its runtime, host, who can use it, what it says it's doing,
-its usage and its recent hand-offs. Its row menu (`.`) changes its runtime
+its usage and its recent hand-offs, one line each: who it went to (`→`)
+or came from (`←`), the task, how many files, whether tests passed, and
+`notes` when the sender left hand-off notes. Its row menu (`.`) changes its runtime
 or who can use it. "Who can use" shows each agent's access: a personal agent is "Only me" (its owner's) until its owner
 opens it to everyone with `E` (`lt --plain access N everyone|owner`); one
 you can't use is greyed out with the reason, and the @mention list shows it
