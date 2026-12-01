@@ -79,7 +79,7 @@ pub fn list(f: &mut Frame, area: Rect, s: &State, sel: usize, t: &Theme) {
             if let Some(r) = sel.checked_sub(waiting).and_then(|i| rows.get(i)).filter(|_| !tight || s.setup_checklist.is_none()) {
                 lines.push(Line::raw(""));
                 wrapped(&mut lines, r.flow.why(), inner, t.dim(), "");
-                lines.push(super::learn_more(r.flow.help(), "", t));
+                super::learn_more(&mut lines, r.flow.help(), "", inner, t);
             }
         }
     }
@@ -255,7 +255,7 @@ pub fn flow(f: &mut Frame, area: Rect, s: &State, w: &Wizard, t: &Theme) {
                 }
                 if lines.is_empty() {
                     wrapped(&mut lines, w.flow.why(), width, t.dim(), "");
-                    lines.push(super::learn_more(w.flow.help(), "", t));
+                    super::learn_more(&mut lines, w.flow.help(), "", width, t);
                 }
                 lines.push(Line::raw(""));
             }
