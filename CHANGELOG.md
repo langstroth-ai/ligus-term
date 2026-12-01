@@ -4,6 +4,16 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## v0.6.0 (unreleased)
+
+### Changed
+
+- **Guarded mode, not "lockdown", when a device can't be added.** With the
+  Ligus 0.6.0 crates, linking this terminal while an Admin has Guarded mode
+  on (it used to be called dearth mode) says "Guarded mode is on: no device
+  can be added until an Admin turns it off", so it no longer reads like a
+  chat lockdown. Clearing a chat's lockdown is unchanged.
+
 ## v0.5.0
 
 lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
