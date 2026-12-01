@@ -368,9 +368,10 @@ pub trait Backend: Send + Sync {
     async fn remove_member(&self, workspace: &WorkspaceId, member: &MemberId) -> Result<()>;
     /// What leaving `workspace` would do; nothing is written.
     async fn leave_check(&self, workspace: &WorkspaceId) -> Result<LeaveView>;
-    /// Leave `workspace` on your own: others see you as asked to leave
-    /// until an Admin removes you, then lt stops syncing it and forgets it
-    /// here. Revokes nothing. A refused leave changes nothing.
+    /// Leave `workspace` on your own: under rules 3 others see you as asked
+    /// to leave until an Admin removes you, under rules 4 it removes you;
+    /// then lt stops syncing it and forgets it here. Revokes nothing. A
+    /// refused leave changes nothing.
     async fn leave_workspace(&self, workspace: &WorkspaceId) -> Result<()>;
 
     // ── Notifications and settings ─────────────────────────────────────
