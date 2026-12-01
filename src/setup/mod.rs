@@ -424,7 +424,13 @@ pub fn rows(ops: &dyn SetupOps, device: Option<FlowRow>) -> Vec<FlowRow> {
 
 fn choices(o: &[engine::Choice]) -> Vec<SetupChoice> {
     o.iter()
-        .map(|c| SetupChoice { value: c.value.clone(), label: shown(&c.label), hint: c.hint.as_deref().map(shown), disabled: c.disabled, fix: c.fix.as_deref().map(shown) })
+        .map(|c| SetupChoice {
+            value: c.value.clone(),
+            label: shown(&c.label),
+            hint: c.hint.as_deref().map(shown),
+            disabled: c.disabled,
+            fix: c.fix.as_deref().map(shown),
+        })
         .collect()
 }
 

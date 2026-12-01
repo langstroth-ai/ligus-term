@@ -2221,7 +2221,7 @@ impl Inner {
     /// this device's own OS and sandbox, or a host's signed beat. `host` is
     /// where it runs ([`Self::agent_host`]; empty: someone else's devices).
     fn placement_note(&self, ws: Uuid, a: &ligus_core::WorkspaceAgent, host: &str, device: &str) -> Option<String> {
-        use ligus_core::host_fit::{can_host_runtime, HostFit};
+        use ligus_core::host_fit::{HostFit, can_host_runtime};
         if host.is_empty() {
             return None;
         }
