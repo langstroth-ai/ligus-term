@@ -282,9 +282,8 @@ pub enum Effect {
     /// Copy a code to the clipboard (only ever on a key press); the
     /// runtime answers [`Msg::Copied`].
     Copy(crate::clipboard::Clip),
-    /// Open a docs page (a "Learn more" link) in the browser, or copy its
-    /// address when there's no browser here (an SSH session). The runtime
-    /// answers [`Msg::Copied`].
+    /// Open a docs page (a "Learn more" link) in the browser. The runtime
+    /// answers [`Msg::Copied`] (a notice either way).
     OpenUrl(&'static str),
 }
 

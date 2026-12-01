@@ -11,7 +11,7 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 - **Learn more under every `?` explanation.** The first-run question's
   `?`, Add to my devices' `?` and every Set up flow's explanation end with
   the docs page and section they come from; **ctrl-o** opens it in your
-  browser (over SSH it copies the address instead).
+  browser.
 
 ## v0.5.0
 
