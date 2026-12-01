@@ -61,7 +61,8 @@ DM invites and presence beats it receives from other devices.
 
 The screenshots here come from `lt --demo`;
 `scripts/capture-screenshots.sh` regenerates them (and the ones on
-langstroth.ai and docs.langstroth.ai) for a release.
+langstroth.ai and docs.langstroth.ai) for a release, and
+`scripts/record-tapes.sh` re-records the animated clips.
 
 ## Install
 
@@ -524,6 +525,11 @@ asked:
 - In plain mode, `asks` lists the open chat's cards; answering is a person's
   step, in the full-screen app.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lt-chat-dark.gif">
+  <img alt="lt --demo: you ask @coder to make the checkout timeout configurable; its reply streams in after it reads src/checkout.rs; then esc, tab and 2 answer its Postgres or SQLite card, which settles as Mike answered SQLite" src="assets/lt-chat-light.gif" width="760">
+</picture>
+
 ### Agent tools
 
 Agent turns that run on this device use the same turn engine as the
@@ -724,6 +730,11 @@ images of a few (also [agents](assets/screens/agents.svg),
 [help](assets/screens/help.svg) and [first run](assets/screens/onboarding.svg))
 are in [assets/screens](assets/screens), rendered from the demo by
 `cargo run --example screenshots`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lt-palette-dark.gif">
+  <img alt="lt --demo: ctrl-k opens the command palette, typing inject narrows it to two proposals, and enter opens Inject the clock into checkout tests with its diff" src="assets/lt-palette-light.gif" width="760">
+</picture>
 
 The default keys (all can be rebound, see [Configure](#configure)):
 
