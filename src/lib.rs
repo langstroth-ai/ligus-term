@@ -13,6 +13,7 @@ pub mod completions;
 pub mod config;
 pub mod doctor;
 pub mod help;
+pub mod help_links;
 pub mod keymap;
 pub mod link_cli;
 pub mod link_code;

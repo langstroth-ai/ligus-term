@@ -780,3 +780,9 @@ mod tests {
         assert_eq!(trunc("hello world", 6), "hello…");
     }
 }
+
+/// The "Learn more" line under a `?` explanation: the docs page and
+/// section, muted, opened with ctrl-o (over SSH, copied instead).
+pub fn learn_more(url: &str, indent: &str, t: &Theme) -> Line<'static> {
+    Line::styled(format!("{indent}Learn more: {url}"), t.dim())
+}

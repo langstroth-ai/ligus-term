@@ -129,6 +129,8 @@ pub async fn run_effect(b: Arc<dyn Backend>, fx: Effect) -> Msg {
             c.cancel();
             Msg::Done { ok: String::new(), result: Ok(()) }
         }
+        // No terminal here: the browser, else the platform's clipboard tool.
+        OpenUrl(url) => Msg::Copied(open_docs(url, false).await),
         // No terminal here: only the platform's tool.
         Copy(c) => {
             let text = c.text.clone();
@@ -391,6 +393,19 @@ async fn event_loop(
                     let _ = t.send(Msg::Copied(crate::clipboard::outcome(native, sent, c.fallback)));
                 });
             }
+            // A "Learn more" link: the browser here, or (over SSH, or when
+            // no browser opens) its address on the clipboard.
+            Effect::OpenUrl(url) => {
+                use std::io::Write;
+                let mut out = std::io::stdout();
+                let sent = !browser_here()
+                    && out.write_all(&crate::clipboard::osc52(url, std::env::var_os("TMUX").is_some())).is_ok()
+                    && out.flush().is_ok();
+                let t = tx.clone();
+                tasks.spawn(async move {
+                    let _ = t.send(Msg::Copied(open_docs(url, sent).await));
+                });
+            }
             fx => spawn(tasks, fx),
         };
         for fx in update(state, msg) {
@@ -457,4 +472,36 @@ async fn event_loop(
     }
     tasks.abort_all();
     Ok(())
+}
+
+/// Whether a browser opened here would be in front of the person: not in an
+/// SSH session, where `open` would start one on the far machine.
+fn browser_here() -> bool {
+    std::env::var_os("SSH_CONNECTION").is_none() && std::env::var_os("SSH_TTY").is_none()
+}
+
+/// Open a docs page in the browser (`open` on macOS, `xdg-open`
+/// elsewhere); over SSH, or when that fails, copy its address instead.
+/// `sent_osc52`: the address already went to the terminal's clipboard.
+async fn open_docs(url: &'static str, sent_osc52: bool) -> Result<String, String> {
+    if browser_here() {
+        let opened = tokio::task::spawn_blocking(move || {
+            let cmd = if cfg!(target_os = "macos") { "open" } else { "xdg-open" };
+            std::process::Command::new(cmd)
+                .arg(url)
+                .stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .status()
+                .is_ok_and(|s| s.success())
+        })
+        .await
+        .unwrap_or(false);
+        if opened {
+            return Ok("Opened the docs in your browser".into());
+        }
+    }
+    let native = tokio::task::spawn_blocking(move || crate::clipboard::copy_native(url)).await.ok().flatten();
+    crate::clipboard::outcome(native, sent_osc52, "select the address on screen")
+        .map(|_| "Copied the docs address (no browser here)".into())
 }
