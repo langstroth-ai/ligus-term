@@ -98,11 +98,11 @@ python3 assets/tools/lockup.py Inter-Bold.ttf Inter-Medium.ttf   # lockups + soc
 npx svgo@3.3.2 --config assets/tools/svgo.config.mjs assets/*.svg assets/screens/*.svg
 rsvg-convert assets/social-preview.svg -o assets/social-preview.png
 pngquant --quality 80-95 --strip -f --ext .png assets/social-preview.png && oxipng -o 4 assets/social-preview.png
-cargo build --locked && vhs assets/tools/demo.tape && gifsicle -O3 --lossy=30 -b assets/lt-demo.gif
+scripts/record-tapes.sh                  # the README clips: every assets/tools/*.tape, light and dark
 ```
 
 `examples/screenshots.rs` is dev-only: an example, never part of the `lt`
-binary. The tape runs `lt --demo` only, with a throwaway `LT_DATA_DIR` and
+binary. The tapes run `lt --demo` only, with a throwaway `LT_DATA_DIR` and
 `LIGUS_SECRET_BACKEND=file`. The terminal mark (`src/ui/splash.rs`) shows on
 the first-run and empty-chat screens, hides when it doesn't fit, is a
 colourless silhouette in mono, and never appears in plain mode.
