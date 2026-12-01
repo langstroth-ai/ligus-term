@@ -103,7 +103,7 @@ pub fn draw_start(f: &mut Frame, area: Rect, fork: &StartFork, t: &Theme) {
         }
         super::learn_more(&mut lines, crate::help_links::ONBOARDING_FIRST_QUESTION, "", inner.width as usize, t);
         lines.push(Line::raw(""));
-        lines.push(Line::styled("↑↓ choose · enter continue · ? less · ctrl-o docs · esc quit", t.dim()));
+        lines.push(Line::styled("↑↓ choose · enter continue · ctrl-o docs · esc quit", t.dim()));
     } else {
         lines.push(Line::styled("↑↓ choose · enter continue · ? more · esc quit", t.dim()));
     }
@@ -486,7 +486,7 @@ fn link_hints(form: &WorkspaceForm, esc: &str) -> String {
         None => {}
     }
     let checked = form.link_checked.as_ref().is_some_and(|(g, _)| *g == form.grant.text.trim());
-    let more = if form.link_about { "? less · ctrl-o docs" } else { "? more" };
+    let more = if form.link_about { "ctrl-o docs" } else { "? more" };
     if checked {
         "enter link · esc no".into()
     } else if form.link.is_some() && form.grant.text.is_empty() {
