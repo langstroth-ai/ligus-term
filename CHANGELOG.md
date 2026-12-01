@@ -4,6 +4,15 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## Unreleased
+
+### Fixed
+
+- **The palette's Leave this workspace no longer says you'll be listed as
+  asked to leave.** On a workspace on rules 4, leaving removes you instead.
+  The palette now says it asks first and tells you what leaving does there;
+  the leave sheet already showed the right line for the workspace's rules.
+
 ## v0.5.0
 
 lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
