@@ -185,6 +185,9 @@ pub struct SetupChoice {
     pub label: String,
     pub hint: Option<String>,
     pub disabled: bool,
+    /// What to do instead, on a disabled choice that stays shown (dimmed):
+    /// a place the agent's harness can't run at all (agy on a Mac).
+    pub fix: Option<String>,
 }
 
 /// How a field is entered.
@@ -421,7 +424,7 @@ pub fn rows(ops: &dyn SetupOps, device: Option<FlowRow>) -> Vec<FlowRow> {
 
 fn choices(o: &[engine::Choice]) -> Vec<SetupChoice> {
     o.iter()
-        .map(|c| SetupChoice { value: c.value.clone(), label: shown(&c.label), hint: c.hint.as_deref().map(shown), disabled: c.disabled })
+        .map(|c| SetupChoice { value: c.value.clone(), label: shown(&c.label), hint: c.hint.as_deref().map(shown), disabled: c.disabled, fix: c.fix.as_deref().map(shown) })
         .collect()
 }
 
@@ -527,8 +530,9 @@ pub fn form(flow: FlowId, ops: &dyn SetupOps, inputs: &SetupInputs) -> SetupForm
                     }
                 }
                 ("runs-on", FieldType::Choice(opts)) => {
-                    // Only where it can run: the engine marks the rest.
-                    opts.retain(|o| !o.disabled && !(o.value == HERE && cli_not_here(&picked)));
+                    // Where it can run, and (dimmed, with why) where its
+                    // harness can't run at all; the engine marks the rest.
+                    opts.retain(|o| (!o.disabled || o.fix.is_some()) && !(o.value == HERE && cli_not_here(&picked)));
                     if fd.default.as_deref() == Some(HERE) && cli_not_here(&picked) {
                         fd.default = None;
                     }
@@ -820,6 +824,66 @@ mod tests {
         assert_ne!(a, CancelFlag::default());
         b.cancel();
         assert!(a.is_cancelled());
+    }
+
+    /// This Mac with agy signed in, a Mac box and a Linux box with
+    /// bubblewrap that both list agy.
+    struct AgyOnAMac;
+
+    impl SetupOps for AgyOnAMac {
+        fn surface(&self) -> engine::Surface {
+            engine::Surface::Term
+        }
+        fn sandbox(&self) -> engine::SandboxFact {
+            engine::SandboxFact { tier: "seatbelt".into(), summary: String::new() }
+        }
+        fn harnesses(&self) -> Vec<engine::HarnessFact> {
+            vec![engine::HarnessFact {
+                id: "antigravity".into(),
+                label: "Google Antigravity CLI".into(),
+                installed: true,
+                login: ligus_runtime::cli_detect::LoginState::LoggedIn,
+                login_detail: "signed in".into(),
+                login_command: "agy".into(),
+                install_command: String::new(),
+                version: None,
+            }]
+        }
+        fn host_sources(&self) -> Vec<engine::HostSourceFact> {
+            let host = |id: &str, os: &str, tier: &str| engine::HostSourceFact {
+                host_id: id.into(),
+                host_label: id.into(),
+                host_kind: "worker".into(),
+                online: true,
+                name: "antigravity".into(),
+                kind: "cli".into(),
+                ready: Some(true),
+                os: os.into(),
+                sandbox: tier.into(),
+                ..Default::default()
+            };
+            vec![host("mac-mini", "macos", "seatbelt"), host("build-1", "linux", "bwrap")]
+        }
+    }
+
+    #[test]
+    fn runs_on_keeps_where_agy_cant_run_dimmed_with_why_and_the_fix() {
+        let inputs = SetupInputs::from([("source".to_string(), "antigravity".to_string())]);
+        let f = form(FlowId::Agent, &AgyOnAMac, &inputs);
+        let opts = f
+            .steps
+            .iter()
+            .flat_map(|s| s.fields.iter())
+            .find_map(|fd| match (&fd.id[..], &fd.kind) {
+                ("runs-on", FieldType::Choice(o)) => Some(o.clone()),
+                _ => None,
+            })
+            .unwrap();
+        let get = |v: &str| opts.iter().find(|o| o.value == v).cloned().unwrap_or_else(|| panic!("{v}: {opts:?}"));
+        let here = get(HERE);
+        assert!(here.disabled && here.hint.as_deref() == Some("agy can't run on macOS") && here.fix.is_some(), "{here:?}");
+        assert!(get("mac-mini").disabled && get("mac-mini").fix.as_deref().is_some_and(|f| f.contains("bubblewrap")));
+        assert!(!get("build-1").disabled);
     }
 
     #[test]

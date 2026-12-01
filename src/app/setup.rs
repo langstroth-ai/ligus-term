@@ -348,7 +348,11 @@ impl Wizard {
                 && let Some(o) = self.cursor.get(&f.id).and_then(|i| opts.get(*i))
                 && o.disabled
             {
-                return Some(format!("{}: {}", o.label, o.hint.clone().unwrap_or_else(|| "not available here".into())));
+                let why = o.hint.clone().unwrap_or_else(|| "not available here".into());
+                return Some(match &o.fix {
+                    Some(fix) => format!("{}: {why}. {fix}", o.label),
+                    None => format!("{}: {why}", o.label),
+                });
             }
             if f.required && f.kind != FieldType::Secret && self.value(f).is_none() {
                 return Some(format!("{} is needed", f.label));

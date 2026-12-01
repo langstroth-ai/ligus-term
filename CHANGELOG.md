@@ -4,6 +4,18 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## Unreleased
+
+### Changed
+
+- **agy is never placed where it can't run.** Google Antigravity (`agy`)
+  runs only on a Linux host with the bubblewrap sandbox. In Add an agent and
+  an agent's **Runs on…**, this Mac, other Macs and Landlock-only Linux
+  hosts are shown dimmed for an agy agent with the reason, and picking one
+  shows the fix: place it on a Linux host with bubblewrap, or pick another
+  harness. An agy agent already placed on such a host says so in its
+  details. Uses the shared check in the Ligus crates.
+
 ## v0.5.0
 
 lt on the Ligus 0.5.0 crates: one person on all your devices (the first run
