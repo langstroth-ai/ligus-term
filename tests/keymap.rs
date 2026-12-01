@@ -169,3 +169,13 @@ fn no_default_shadows_a_global_key() {
         }
     }
 }
+
+/// The palette can't know a workspace's rules, and on rules 4 leaving
+/// removes you instead of listing you as asked to leave: its help says
+/// neither, and the leave sheet says which.
+#[test]
+fn the_leave_entry_doesnt_promise_asked_to_leave() {
+    let leave = BINDINGS.iter().find(|b| b.name == "leave_workspace").expect("a leave entry");
+    assert!(!leave.help.contains("asked to leave"), "{}", leave.help);
+    assert!(leave.help.contains("nothing is revoked"), "{}", leave.help);
+}

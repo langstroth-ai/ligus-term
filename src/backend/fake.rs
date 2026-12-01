@@ -2450,7 +2450,7 @@ impl Backend for FakeBackend {
         if let Some(why) = check.refusal {
             return err(why);
         }
-        self.presence("memberLeft", "Leave this workspace (you're listed as asked to leave)".into(), PresenceOp::Get).await?;
+        self.presence("memberLeft", "Leave this workspace".into(), PresenceOp::Get).await?;
         {
             let mut w = self.lock();
             w.ws.remove(workspace);

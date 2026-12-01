@@ -14,6 +14,10 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   messages typed in `lt` itself. It now runs them too, once, and still
   leaves messages it posted itself to the turn it started when you sent
   them.
+- **The palette's Leave this workspace no longer says you'll be listed as
+  asked to leave.** On a workspace on rules 4, leaving removes you instead.
+  The palette now says it asks first and tells you what leaving does there;
+  the leave sheet already showed the right line for the workspace's rules.
 
 ## v0.5.0
 
