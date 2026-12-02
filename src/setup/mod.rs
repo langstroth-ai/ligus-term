@@ -761,6 +761,8 @@ pub fn lt_how(action: &str) -> Option<&'static str> {
         "addBox" => "Add a box, below",
         "upgradeBox" => "on the box, ligus-local upgrade",
         "addAgent" | "agents" => "Add an agent, below",
+        "sandboxFix" => "ligus doctor --sandbox prints the fix for this host",
+        "home" => "on your desktop, Settings > Folder & Git",
         "cleanup" => "x",
         _ => return None,
     })
@@ -778,6 +780,8 @@ pub fn lt_short_how(action: &str) -> Option<&'static str> {
         "addBox" => "Add a box ↓",
         "upgradeBox" => "ligus-local upgrade on the box",
         "addAgent" | "agents" => "Add an agent ↓",
+        "sandboxFix" => "ligus doctor --sandbox",
+        "home" => "on your desktop",
         "cleanup" => "x",
         _ => return None,
     })

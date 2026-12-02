@@ -662,6 +662,8 @@ pub(crate) fn route_notes(i: &Inner, ws: Uuid, s: &ChatSession, messages: &mut [
         let owner =
             s.members.iter().find(|x| x.id == owner_id || x.actor.id == owner_id).map(|x| x.actor.display_name.clone()).unwrap_or_default();
         let kind = match p.route.state() {
+            // Queued for an offline host, or NotPickedUp: online but not
+            // taking it yet (both read "queued").
             Some("queued") => NoteKind::Waiting,
             Some("hostGone") => NoteKind::HostGone,
             Some(_) => NoteKind::CantRun,

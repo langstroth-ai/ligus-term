@@ -6,6 +6,16 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 
 ## Unreleased
 
+### Changed
+
+- **Built on the Ligus 0.6.0 crates.** `lt` opens and writes to rules-5
+  workspaces (a 0.5 `lt` goes read-only there), says Guarded mode where it
+  said dearth mode, and shows the line "@agent runs on *host*, which is
+  online but hasn't picked this up yet" for a turn an online device hasn't
+  taken. Set up Ligus shows the new **Sandbox** row (with the AppArmor fix
+  from `ligus doctor --sandbox`) and the **Workspace home** row when this
+  device's relay or base branch differs from the workspace home.
+
 ### Added
 
 - **Learn more under every `?` explanation.** The first-run question's
