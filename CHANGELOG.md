@@ -23,6 +23,11 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   agent reads `← @coder · …`; a narrow pane puts the facts on a second
   line). The task's kind stands in when the task is blank; `notes` means the
   sender left hand-off notes.
+- **Guarded mode, not "lockdown", when a device can't be added.** With the
+  Ligus 0.6.0 crates, linking this terminal while an Admin has Guarded mode
+  on (it used to be called dearth mode) says "Guarded mode is on: no device
+  can be added until an Admin turns it off", so it no longer reads like a
+  chat lockdown. Clearing a chat's lockdown is unchanged.
 
 ### Fixed
 

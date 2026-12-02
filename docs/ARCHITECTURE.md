@@ -366,8 +366,8 @@ A turn runs as on every Ligus host. `turns::guard_turn`
 posted), the shell rule (the shell is the workspace Owner's, from
 `trigger_shell_role`, or an Owner's grant to the agent; the signed path
 grants apply per `LIGUS_SANDBOX_GRANTS`), the chat's sandbox envelope
-(`sandbox::envelope_for_session` and `sandbox::enforce`: a lockdown or dearth
-mode narrows egress or refuses a runtime it can't confine) and this host's
+(`sandbox::envelope_for_session` and `sandbox::enforce`: a chat lockdown or
+Guarded mode, `dearth` in code, narrows egress or refuses a runtime it can't confine) and this host's
 OS sandbox (`executor::turn_allowed`). The repo gate is
 `turn_engine::repo_checkout`: a chat with a workspace repo runs only in this
 device's checkout of it, any other chat in the checkout bound for the

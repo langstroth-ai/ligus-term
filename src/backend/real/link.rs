@@ -693,7 +693,7 @@ mod tests {
         assert!(not_yet(&format!("Refused: {}", ligus_runtime::computer_link::NOT_ON_RELAY_YET)));
         assert!(not_yet("the workspace hasn't synced to this computer yet: check the relay and try again"));
         assert!(!not_yet("the person who approved isn't a member of this workspace"));
-        assert!(!not_yet("the workspace is in lockdown: no device can be added until an Admin turns it off"));
+        assert!(!not_yet("Guarded mode is on: no device can be added until an Admin turns it off"));
         assert!(offline("the relay couldn't be reached (connection refused)"));
         assert!(!offline("Refused: the grant names no account"));
     }
