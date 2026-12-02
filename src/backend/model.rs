@@ -333,6 +333,9 @@ pub struct Agent {
     pub can_manage: bool,
     /// Its usage as this device counted it (only for an agent you manage).
     pub usage: Option<AgentUsage>,
+    /// One calm line when it is placed where its harness can't run (agy on
+    /// a Mac or a Landlock-only Linux host), with the fix.
+    pub placement_note: Option<String>,
 }
 
 /// One agent's usage on this device: today and this month (UTC days).

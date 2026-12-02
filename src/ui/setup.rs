@@ -361,6 +361,10 @@ pub fn flow(f: &mut Frame, area: Rect, s: &State, w: &Wizard, t: &Theme) {
                                         Span::styled(format!("  {}", trunc(&hint, room)), hint_style),
                                     ]));
                                 }
+                                // A place the harness can't run at all: what to do instead.
+                                if on && let Some(fix) = opts.get(at).filter(|o| o.disabled).and_then(|o| o.fix.as_ref()) {
+                                    wrapped(&mut lines, fix, width, t.dim(), "  ");
+                                }
                             }
                             FieldType::Toggle => {
                                 let x = if w.toggles.contains(&fd.id) { "[x] " } else { "[ ] " };

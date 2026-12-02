@@ -4,16 +4,28 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
-## Unreleased
+## v0.6.0
 
-### Added
-
-- **Learn more under every `?` explanation.** The first-run question's
-  `?`, Add to my devices' `?` and every Set up flow's explanation end with
-  the docs page and section they come from; **ctrl-o** opens it in your
-  browser.
+lt on the Ligus 0.6.0 crates: it opens rules-5 workspaces, says Guarded mode,
+never places agy where it can't run, shows the docs behind every `?`, and runs
+turns for messages you wrote on your other devices.
 
 ### Changed
+
+- **Built on the Ligus 0.6.0 crates.** `lt` opens and writes to rules-5
+  workspaces (a 0.5 `lt` goes read-only there), says Guarded mode where it
+  said dearth mode, and shows the line "@agent runs on *host*, which is
+  online but hasn't picked this up yet" for a turn an online device hasn't
+  taken. Set up Ligus shows the new **Sandbox** row (with the AppArmor fix
+  from `ligus doctor --sandbox`) and the **Workspace home** row when this
+  device's relay or base branch differs from the workspace home.
+- **agy is never placed where it can't run.** Google Antigravity (`agy`)
+  runs only on a Linux host with the bubblewrap sandbox. In Add an agent and
+  an agent's **Runs on…**, this Mac, other Macs and Landlock-only Linux
+  hosts are shown dimmed for an agy agent with the reason, and picking one
+  shows the fix: place it on a Linux host with bubblewrap, or pick another
+  harness. An agy agent already placed on such a host says so in its
+  details. Uses the shared check in the Ligus crates.
 
 - **Workflows are called Workflows everywhere.** The top bar no longer
   shortens the tab to "Flows" in a narrow terminal.
@@ -28,6 +40,13 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   on (it used to be called dearth mode) says "Guarded mode is on: no device
   can be added until an Admin turns it off", so it no longer reads like a
   chat lockdown. Clearing a chat's lockdown is unchanged.
+
+### Added
+
+- **Learn more under every `?` explanation.** The first-run question's
+  `?`, Add to my devices' `?` and every Set up flow's explanation end with
+  the docs page and section they come from; **ctrl-o** opens it in your
+  browser.
 
 ### Fixed
 

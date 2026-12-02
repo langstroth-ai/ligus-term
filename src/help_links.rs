@@ -20,6 +20,8 @@ pub const ACCOUNT_SAFETY_CODE: &str = "https://docs.langstroth.ai/ligus/concepts
 pub const AGENT_ACCESS: &str = "https://docs.langstroth.ai/ligus/features/agent-access/#who-can-use-an-agent";
 /// `agent.daily-cap`
 pub const AGENT_DAILY_CAP: &str = "https://docs.langstroth.ai/ligus/features/agent-access/#daily-limits-and-a-spending-cap";
+/// `agent.placement`
+pub const AGENT_PLACEMENT: &str = "https://docs.langstroth.ai/ligus/addons/byo-agents/#where-agy-runs";
 /// `appearance.custom-themes`
 pub const APPEARANCE_CUSTOM_THEMES: &str = "https://docs.langstroth.ai/ligus/features/themes/#custom-themes";
 /// `appearance.density`
@@ -50,46 +52,50 @@ pub const DEVICES_LINK_TROUBLESHOOTING: &str = "https://docs.langstroth.ai/ligus
 pub const DEVICES_PASSKEY_HANDOFF: &str = "https://docs.langstroth.ai/ligus/features/linked-devices/#passkey-hand-off";
 /// `devices.request-code`
 pub const DEVICES_REQUEST_CODE: &str = "https://docs.langstroth.ai/ligus/features/linked-devices/#paste";
+/// `experimental.assignment`
+pub const EXPERIMENTAL_ASSIGNMENT: &str = "https://docs.langstroth.ai/ligus/features/experimental-assignment/";
 /// `flow.ask-reviewers`
-pub const FLOW_ASK_REVIEWERS: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
+pub const FLOW_ASK_REVIEWERS: &str = "https://docs.langstroth.ai/ligus/features/approvals/#when-reviews-back-up";
 /// `flow.careers`
-pub const FLOW_CAREERS: &str = "https://docs.langstroth.ai/ligus/features/flow/#careers";
+pub const FLOW_CAREERS: &str = "https://docs.langstroth.ai/ligus/features/experimental-assignment/#new-agents-and-low-risk-work";
 /// `flow.cooldown`
-pub const FLOW_COOLDOWN: &str = "https://docs.langstroth.ai/ligus/features/flow/#cool-down-after-failures";
+pub const FLOW_COOLDOWN: &str = "https://docs.langstroth.ai/ligus/features/experimental-assignment/#paused-after-errors";
 /// `flow.exploration`
-pub const FLOW_EXPLORATION: &str = "https://docs.langstroth.ai/ligus/features/flow/#exploration";
+pub const FLOW_EXPLORATION: &str = "https://docs.langstroth.ai/ligus/features/experimental-assignment/#trying-other-agents";
 /// `flow.half-life`
-pub const FLOW_HALF_LIFE: &str = "https://docs.langstroth.ai/ligus/features/flow/#routing-un-addressed-work";
+pub const FLOW_HALF_LIFE: &str = "https://docs.langstroth.ai/ligus/features/experimental-assignment/";
 /// `flow.handoffs`
-pub const FLOW_HANDOFFS: &str = "https://docs.langstroth.ai/ligus/features/flow/#hand-off-cards-and-context-parcels";
+pub const FLOW_HANDOFFS: &str = "https://docs.langstroth.ai/ligus/features/multi-agent/#hand-offs-and-hand-off-notes";
 /// `flow.home`
-pub const FLOW_HOME: &str = "https://docs.langstroth.ai/ligus/features/flow/#home-beacon";
+pub const FLOW_HOME: &str = "https://docs.langstroth.ai/ligus/features/settings/#folder-git";
 /// `flow.idle-host`
 pub const FLOW_IDLE_HOST: &str = "https://docs.langstroth.ai/ligus/features/workflows/#which-device-drives-a-run";
 /// `flow.long-wait`
-pub const FLOW_LONG_WAIT: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
+pub const FLOW_LONG_WAIT: &str = "https://docs.langstroth.ai/ligus/features/approvals/#when-reviews-back-up";
 /// `flow.marks`
-pub const FLOW_MARKS: &str = "https://docs.langstroth.ai/ligus/features/flow/#workspace-marks";
+pub const FLOW_MARKS: &str = "https://docs.langstroth.ai/ligus/features/working-notes/";
 /// `flow.queue-limit`
-pub const FLOW_QUEUE_LIMIT: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
+pub const FLOW_QUEUE_LIMIT: &str = "https://docs.langstroth.ai/ligus/features/approvals/#when-reviews-back-up";
 /// `flow.reuse-worktrees`
-pub const FLOW_REUSE_WORKTREES: &str = "https://docs.langstroth.ai/ligus/features/flow/#reusing-worktrees";
+pub const FLOW_REUSE_WORKTREES: &str = "https://docs.langstroth.ai/ligus/features/repositories/#worktree-reuse";
 /// `flow.review-queue`
-pub const FLOW_REVIEW_QUEUE: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
+pub const FLOW_REVIEW_QUEUE: &str = "https://docs.langstroth.ai/ligus/features/approvals/#when-reviews-back-up";
 /// `flow.routing`
-pub const FLOW_ROUTING: &str = "https://docs.langstroth.ai/ligus/features/flow/#routing-un-addressed-work";
+pub const FLOW_ROUTING: &str = "https://docs.langstroth.ai/ligus/features/experimental-assignment/";
 /// `flow.scores`
-pub const FLOW_SCORES: &str = "https://docs.langstroth.ai/ligus/features/flow/#routing-un-addressed-work";
+pub const FLOW_SCORES: &str = "https://docs.langstroth.ai/ligus/features/experimental-assignment/";
 /// `flow.stop-upstream`
-pub const FLOW_STOP_UPSTREAM: &str = "https://docs.langstroth.ai/ligus/features/flow/#backpressure-the-review-queue";
+pub const FLOW_STOP_UPSTREAM: &str = "https://docs.langstroth.ai/ligus/features/approvals/#when-reviews-back-up";
 /// `flow.task-board`
-pub const FLOW_TASK_BOARD: &str = "https://docs.langstroth.ai/ligus/features/flow/#the-task-board";
+pub const FLOW_TASK_BOARD: &str = "https://docs.langstroth.ai/ligus/features/approvals/#unassigned-work";
 /// `flow.zones`
-pub const FLOW_ZONES: &str = "https://docs.langstroth.ai/ligus/features/flow/#path-zones";
+pub const FLOW_ZONES: &str = "https://docs.langstroth.ai/ligus/features/workspace-rules/#review-rules-by-path";
+/// `guards.access-grants`
+pub const GUARDS_ACCESS_GRANTS: &str = "https://docs.langstroth.ai/ligus/features/guards/#access-grants";
 /// `guards.cli-user-config`
 pub const GUARDS_CLI_USER_CONFIG: &str = "https://docs.langstroth.ai/ligus/concepts/security/#claude-code-turn";
 /// `guards.dearth-mode`
-pub const GUARDS_DEARTH_MODE: &str = "https://docs.langstroth.ai/ligus/features/guards/#dearth-mode";
+pub const GUARDS_DEARTH_MODE: &str = "https://docs.langstroth.ai/ligus/features/guards/#guarded-mode";
 /// `guards.egress-presets`
 pub const GUARDS_EGRESS_PRESETS: &str = "https://docs.langstroth.ai/ligus/concepts/security/#egress-presets";
 /// `guards.hygiene`
@@ -126,6 +132,8 @@ pub const MODELS_QUICK_TASKS: &str = "https://docs.langstroth.ai/ligus/getting-s
 pub const MODELS_RETRIEVAL: &str = "https://docs.langstroth.ai/ligus/getting-started/offline-local-models/#retrieval";
 /// `models.subscription-clis`
 pub const MODELS_SUBSCRIPTION_CLIS: &str = "https://docs.langstroth.ai/ligus/features/settings/#subscription-clis";
+/// `notes.for-agents`
+pub const NOTES_FOR_AGENTS: &str = "https://docs.langstroth.ai/ligus/features/working-notes/#for-agents";
 /// `onboarding.account`
 pub const ONBOARDING_ACCOUNT: &str = "https://docs.langstroth.ai/ligus/getting-started/first-launch/#your-account-and-safety-code";
 /// `onboarding.edit-files`
@@ -137,7 +145,7 @@ pub const PANE_ACTIVITY: &str = "https://docs.langstroth.ai/ligus/features/right
 /// `pane.context`
 pub const PANE_CONTEXT: &str = "https://docs.langstroth.ai/ligus/features/right-rail/#context";
 /// `pane.flow`
-pub const PANE_FLOW: &str = "https://docs.langstroth.ai/ligus/features/flow/";
+pub const PANE_FLOW: &str = "https://docs.langstroth.ai/ligus/features/approvals/";
 /// `pane.memory`
 pub const PANE_MEMORY: &str = "https://docs.langstroth.ai/ligus/features/memory/";
 /// `pane.people`
@@ -168,6 +176,8 @@ pub const PHONE_ADD_TO_MY_DEVICES: &str = "https://docs.langstroth.ai/ligus/feat
 pub const PHONE_PUSH: &str = "https://docs.langstroth.ai/ligus/features/phone-app/#push-notifications";
 /// `phone.rename`
 pub const PHONE_RENAME: &str = "https://docs.langstroth.ai/ligus/features/phone-app/#rename-phone";
+/// `privacy.device-names`
+pub const PRIVACY_DEVICE_NAMES: &str = "https://docs.langstroth.ai/ligus/features/linked-devices/#device-names";
 /// `privacy.ligus-for-members`
 pub const PRIVACY_LIGUS_FOR_MEMBERS: &str = "https://docs.langstroth.ai/ligus/features/agent-access/#ligus-the-built-in-assistant";
 /// `privacy.share-typing`
@@ -247,6 +257,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("account.safety-code", ACCOUNT_SAFETY_CODE),
     ("agent.access", AGENT_ACCESS),
     ("agent.daily-cap", AGENT_DAILY_CAP),
+    ("agent.placement", AGENT_PLACEMENT),
     ("appearance.custom-themes", APPEARANCE_CUSTOM_THEMES),
     ("appearance.density", APPEARANCE_DENSITY),
     ("appearance.mode", APPEARANCE_MODE),
@@ -262,6 +273,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("devices.link-troubleshooting", DEVICES_LINK_TROUBLESHOOTING),
     ("devices.passkey-handoff", DEVICES_PASSKEY_HANDOFF),
     ("devices.request-code", DEVICES_REQUEST_CODE),
+    ("experimental.assignment", EXPERIMENTAL_ASSIGNMENT),
     ("flow.ask-reviewers", FLOW_ASK_REVIEWERS),
     ("flow.careers", FLOW_CAREERS),
     ("flow.cooldown", FLOW_COOLDOWN),
@@ -280,6 +292,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("flow.stop-upstream", FLOW_STOP_UPSTREAM),
     ("flow.task-board", FLOW_TASK_BOARD),
     ("flow.zones", FLOW_ZONES),
+    ("guards.access-grants", GUARDS_ACCESS_GRANTS),
     ("guards.cli-user-config", GUARDS_CLI_USER_CONFIG),
     ("guards.dearth-mode", GUARDS_DEARTH_MODE),
     ("guards.egress-presets", GUARDS_EGRESS_PRESETS),
@@ -300,6 +313,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("models.quick-tasks", MODELS_QUICK_TASKS),
     ("models.retrieval", MODELS_RETRIEVAL),
     ("models.subscription-clis", MODELS_SUBSCRIPTION_CLIS),
+    ("notes.for-agents", NOTES_FOR_AGENTS),
     ("onboarding.account", ONBOARDING_ACCOUNT),
     ("onboarding.edit-files", ONBOARDING_EDIT_FILES),
     ("onboarding.first-question", ONBOARDING_FIRST_QUESTION),
@@ -321,6 +335,7 @@ pub const ALL: &[(&str, &str)] = &[
     ("phone.add-to-my-devices", PHONE_ADD_TO_MY_DEVICES),
     ("phone.push", PHONE_PUSH),
     ("phone.rename", PHONE_RENAME),
+    ("privacy.device-names", PRIVACY_DEVICE_NAMES),
     ("privacy.ligus-for-members", PRIVACY_LIGUS_FOR_MEMBERS),
     ("privacy.share-typing", PRIVACY_SHARE_TYPING),
     ("relay.membership", RELAY_MEMBERSHIP),
