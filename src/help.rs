@@ -22,7 +22,8 @@ pub const EXIT_CODES: &str = concat!(
     "     open, no workspace yet, no chat open\n",
     "  4  a person must decide or act (a passkey, a cancelled prompt)\n",
     "  5  not found (a workspace, chat, proposal, run, member, agent)\n",
-    "  6  refused by the workspace's rules (a role, a lockdown, an agent's access)\n",
+    "  6  refused by the workspace's rules (a role, Guarded mode or a chat\n",
+    "     lockdown, an agent's access)\n",
     "  7  offline: the relay can't be reached or timed out\n",
     "  The same table as ligus, the relay and the deploy scripts.",
 );
