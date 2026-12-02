@@ -12,20 +12,20 @@ Rendered by `tests/setup.rs` (110×32, the in-memory demo backend).
 ┃                              ┃│  Yes. The payment tests already use a fake clock, so it's a small change.  │
 ┃                              ┃│  I'll propose it.                                                          │
 ┃                              ┃│                                                                            │
-┃                              ┃│  ✓ Ada answered Fake clock · 37m                                           │
-┃                ┏ Add an agent · 1 of 5 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓· p to review   │
-┃                ┃An agent answers when you @mention it. It runs a coding CLI (Claude Code, ┃                │
+┃                ┏ Add an agent · 1 of 5 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                │
+┃                ┃An agent answers when you @mention it. It runs a coding CLI (Claude Code, ┃· p to review   │
 ┃                ┃Codex, Copilot, Antigravity, Aider, Pi), a model gateway or hosted API a  ┃                │
-┃                ┃host offers, or a model server, on this device or on a host you choose.   ┃rovider uses.   │
-┃                ┃                                                                          ┃                │
-┃                ┃Name                                                                      ┃res?”           │
-┃                ┃› helper                                                                  ┃e chat first)   │
+┃                ┃host offers, or a model server, on this device or on a host you choose.   ┃                │
+┃                ┃Learn more:                                                               ┃rovider uses.   │
+┃                ┃https://docs.langstroth.ai/ligus/getting-started/set-up/#add-an-agent     ┃                │
+┃                ┃                                                                          ┃res?”           │
+┃                ┃Name                                                                      ┃e chat first)   │
+┃                ┃› helper                                                                  ┃                │
 ┃                ┃  You @mention it by this name. One word, not taken by another agent or a ┃                │
 ┃                ┃  member.                                                                 ┃                │
 ┃                ┃                                                                          ┃                │
-┃                ┃enter next · tab next field · shift-tab back · esc cancel                 ┃                │
+┃                ┃enter next · tab next field · shift-tab back · ctrl-o docs · esc cancel   ┃                │
 ┃                ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                │
-┃                              ┃│    in /srv/northwind                                                       │
 ┃                              ┃│    coder describes it as: Run the checkout tests                           │
 ┃                              ┃│    Next, after the question above                                          │
 ┃                              ┃│  ◆ proposal “Sign-off: inject a fake clock” · open 0/1 · p to review       │

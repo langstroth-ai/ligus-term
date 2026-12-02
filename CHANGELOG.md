@@ -4,7 +4,14 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
-## v0.6.0 (unreleased)
+## Unreleased
+
+### Added
+
+- **Learn more under every `?` explanation.** The first-run question's
+  `?`, Add to my devices' `?` and every Set up flow's explanation end with
+  the docs page and section they come from; **ctrl-o** opens it in your
+  browser.
 
 ### Changed
 
@@ -13,6 +20,19 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   on (it used to be called dearth mode) says "Guarded mode is on: no device
   can be added until an Admin turns it off", so it no longer reads like a
   chat lockdown. Clearing a chat's lockdown is unchanged.
+
+### Fixed
+
+- **Agents placed on this computer answer messages from your other
+  devices.** A message you wrote on the desktop (or another of your
+  devices) for an agent placed on `lt` was never run: `lt` only answered
+  messages typed in `lt` itself. It now runs them too, once, and still
+  leaves messages it posted itself to the turn it started when you sent
+  them.
+- **The palette's Leave this workspace no longer says you'll be listed as
+  asked to leave.** On a workspace on rules 4, leaving removes you instead.
+  The palette now says it asks first and tells you what leaving does there;
+  the leave sheet already showed the right line for the workspace's rules.
 
 ## v0.5.0
 

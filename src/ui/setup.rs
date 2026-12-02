@@ -79,6 +79,7 @@ pub fn list(f: &mut Frame, area: Rect, s: &State, sel: usize, t: &Theme) {
             if let Some(r) = sel.checked_sub(waiting).and_then(|i| rows.get(i)).filter(|_| !tight || s.setup_checklist.is_none()) {
                 lines.push(Line::raw(""));
                 wrapped(&mut lines, r.flow.why(), inner, t.dim(), "");
+                super::learn_more(&mut lines, r.flow.help(), "", inner, t);
             }
         }
     }
@@ -87,8 +88,11 @@ pub fn list(f: &mut Frame, area: Rect, s: &State, sel: usize, t: &Theme) {
         lines.push(Line::styled("enter wait · c cancel (nothing is written) · esc close", t.dim()));
     } else {
         let cleanup = s.setup_checklist.as_ref().is_some_and(|c| !c.cleanup.is_empty());
-        let keys =
-            if cleanup { "enter start · x clean up · esc close" } else { "enter start · esc close · every flow is safe to run again" };
+        let keys = if cleanup {
+            "enter start · ctrl-o docs · x clean up · esc close"
+        } else {
+            "enter start · ctrl-o docs · esc close · every flow is safe to run again"
+        };
         lines.push(Line::styled(keys, t.dim()));
     }
     popup(f, area, "Set up", lines, t);
@@ -251,6 +255,7 @@ pub fn flow(f: &mut Frame, area: Rect, s: &State, w: &Wizard, t: &Theme) {
                 }
                 if lines.is_empty() {
                     wrapped(&mut lines, w.flow.why(), width, t.dim(), "");
+                    super::learn_more(&mut lines, w.flow.help(), "", width, t);
                 }
                 lines.push(Line::raw(""));
             }
@@ -382,7 +387,8 @@ pub fn flow(f: &mut Frame, area: Rect, s: &State, w: &Wizard, t: &Theme) {
             }
             lines.push(Line::raw(""));
             let tab = if path { "tab complete" } else { "tab next field" };
-            format!("enter next · {tab} · shift-tab back · esc cancel")
+            let docs = if w.screen == 0 { " · ctrl-o docs" } else { "" };
+            format!("enter next · {tab} · shift-tab back{docs} · esc cancel")
         }
         Stage::Review => {
             lines.push(Line::styled("Ready to run", t.text().add_modifier(Modifier::BOLD)));

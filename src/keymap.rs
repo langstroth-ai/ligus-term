@@ -226,7 +226,7 @@ pub const BINDINGS: &[Binding] = &[
         Global,
         LeaveWorkspace,
         "leave_workspace",
-        "Leave this workspace (asks first; others see you as asked to leave, nothing is revoked)",
+        "Leave this workspace (asks first and says what leaving does here; nothing is revoked)",
         []
     ),
     b!(Global, GoChats, "go_chats", "Chats", ["c", "1"]),

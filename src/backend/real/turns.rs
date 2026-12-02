@@ -155,6 +155,12 @@ pub fn plan_synced(i: &Inner, ws: Uuid, sid: Uuid, trigger: Uuid) -> Result<Opti
     if synced_user_triggers(&s, &[trigger]).is_empty() {
         return Ok(None);
     }
+    // This device already took it (its own post's local-send gate): the
+    // claim would answer "ours" again and run it twice.
+    let device = i.core()?.identity.device.id;
+    if s.turn_claims.get(&trigger) == Some(&device) {
+        return Ok(None);
+    }
     let Some(m) = s.messages.iter().find(|m| m.id == trigger) else { return Ok(None) };
     Ok(match gate(i, ws, sid, trigger, &m.body.clone())? {
         Gate::Run(plan) => Some(*plan),

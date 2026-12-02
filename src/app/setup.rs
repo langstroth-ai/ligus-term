@@ -507,6 +507,11 @@ pub fn list_key(s: &mut State, k: &KeyEvent, sel: usize) -> Vec<Effect> {
             None => vec![],
         },
         KeyCode::Char('x') if s.setup_checklist.as_ref().is_some_and(|c| !c.cleanup.is_empty()) => open_cleanup(s),
+        // The selected flow's docs ("Learn more" under its explanation).
+        KeyCode::Char('o') if k.modifiers.contains(KeyModifiers::CONTROL) => match flow_at(sel) {
+            Some(f) => vec![Effect::OpenUrl(f.help())],
+            None => vec![],
+        },
         _ => vec![],
     }
 }
@@ -545,6 +550,11 @@ pub fn flow_key(s: &mut State, k: &KeyEvent) -> Vec<Effect> {
     let wsid = ws(s);
     let Some(Overlay::SetupFlow(w)) = s.overlay.as_mut() else { return vec![] };
     let ctrl = k.modifiers.contains(KeyModifiers::CONTROL);
+    // The flow's docs while filling it in ("Learn more" under its
+    // explanation).
+    if ctrl && k.code == KeyCode::Char('o') && matches!(w.stage, Stage::Fill) {
+        return vec![Effect::OpenUrl(w.flow.help())];
+    }
     match w.stage.clone() {
         Stage::Loading | Stage::Failed(_) => {
             if k.code == KeyCode::Esc || matches!(w.stage, Stage::Failed(_)) {

@@ -768,6 +768,20 @@ pub(crate) fn trunc(s: &str, width: usize) -> String {
     out
 }
 
+/// The "Learn more" lines under a `?` explanation: the docs page and
+/// section, muted, opened with ctrl-o. The address stays whole (a
+/// terminal can follow it): on its own line when the label doesn't fit
+/// beside it, and without the indent when that doesn't fit either.
+pub fn learn_more<'a>(lines: &mut Vec<Line<'a>>, url: &str, indent: &str, width: usize, t: &Theme) {
+    if indent.width() + 12 + url.width() <= width {
+        lines.push(Line::styled(format!("{indent}Learn more: {url}"), t.dim()));
+        return;
+    }
+    lines.push(Line::styled(format!("{indent}Learn more:"), t.dim()));
+    let indent = if indent.width() + url.width() <= width { indent } else { "" };
+    lines.push(Line::styled(format!("{indent}{url}"), t.dim()));
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
