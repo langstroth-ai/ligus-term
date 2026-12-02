@@ -103,6 +103,23 @@ impl LtFlow {
         }
     }
 
+    /// The docs page and section behind the flow's explanation
+    /// ([`Self::why`]): "Learn more", opened with ctrl-o.
+    pub fn help(self) -> &'static str {
+        use crate::help_links as h;
+        use ligus_runtime::setup::FlowId;
+        match self {
+            LtFlow::Engine(FlowId::Agent) => h::SETUP_AGENT,
+            LtFlow::Engine(FlowId::Tool) => h::SETUP_TOOL,
+            LtFlow::Engine(FlowId::Folder) => h::SETUP_FOLDER,
+            LtFlow::Engine(FlowId::Box) => h::SETUP_BOX,
+            LtFlow::Engine(FlowId::Phone) => h::SETUP_PHONE,
+            LtFlow::Engine(FlowId::Invite) => h::SETUP_INVITE,
+            LtFlow::Engine(FlowId::Relay) => h::SETUP_RELAY,
+            LtFlow::Device => h::DEVICES_LINK,
+        }
+    }
+
     /// Words the palette also matches.
     pub fn keywords(self) -> &'static str {
         match self {

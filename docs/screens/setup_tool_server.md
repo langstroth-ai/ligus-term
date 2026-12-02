@@ -9,25 +9,25 @@ Rendered by `tests/setup.rs` (110×32, the in-memory demo backend).
 ┃  ◆ Migrate auth to pas… 50m  ┃│  wall clock?                                                               │
 ┃  Weekly release notes    1d  ┃│                                                                            │
 ┃                              ┃│@coder  via claude-code · on build-box  38m                                 │
-┃                              ┃│  Yes. The payment tests already use a fake clock, so it's a small change.  │
-┃                ┏ Connect a tool · 1 of 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                │
+┃                ┏ Connect a tool · 1 of 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ small change.  │
 ┃                ┃A tool is an MCP server: a command on this device or an https URL. Its    ┃                │
 ┃                ┃token stays in this device's secret store, and you choose which agents may┃                │
-┃                ┃reach it.                                                                 ┃· p to review   │
+┃                ┃reach it.                                                                 ┃                │
+┃                ┃Learn more:                                                               ┃· p to review   │
+┃                ┃https://docs.langstroth.ai/ligus/getting-started/set-up/#connect-a-tool   ┃                │
 ┃                ┃                                                                          ┃                │
-┃                ┃Server                                                                    ┃                │
-┃                ┃Name                                                                      ┃rovider uses.   │
-┃                ┃› issues                                                                  ┃                │
-┃                ┃Kind                                                                      ┃res?”           │
-┃                ┃  ○ A command on this device                                              ┃e chat first)   │
+┃                ┃Server                                                                    ┃rovider uses.   │
+┃                ┃Name                                                                      ┃                │
+┃                ┃› issues                                                                  ┃res?”           │
+┃                ┃Kind                                                                      ┃e chat first)   │
+┃                ┃  ○ A command on this device                                              ┃                │
 ┃                ┃  ● A URL (https)                                                         ┃                │
 ┃                ┃URL                                                                       ┃                │
 ┃                ┃› https://mcp.example.com/v1                                              ┃                │
 ┃                ┃  https://, or http:// on this machine.                                   ┃                │
 ┃                ┃                                                                          ┃                │
-┃                ┃enter next · tab next field · shift-tab back · esc cancel                 ┃                │
+┃                ┃enter next · tab next field · shift-tab back · ctrl-o docs · esc cancel   ┃                │
 ┃                ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                │
-┃                              ┃│    Next, after the question above                                          │
 ┃                              ┃│  ◆ proposal “Sign-off: inject a fake clock” · open 0/1 · p to review       │
 ┃                              ┃╰────────────────────────────────────────────────────────────────────────────╯
 ┃                              ┃

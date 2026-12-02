@@ -282,6 +282,9 @@ pub enum Effect {
     /// Copy a code to the clipboard (only ever on a key press); the
     /// runtime answers [`Msg::Copied`].
     Copy(crate::clipboard::Clip),
+    /// Open a docs page (a "Learn more" link) in the browser. The runtime
+    /// answers [`Msg::Copied`] (a notice either way).
+    OpenUrl(&'static str),
 }
 
 /// How long the proposal selection rests before its diff loads.
@@ -1641,6 +1644,8 @@ enum FormOutcome {
     Cancel,
     /// Copy this computer's link request (`c`, or ctrl-y).
     CopyLink,
+    /// The link explanation's docs page (ctrl-o).
+    OpenDocs,
     /// Show the link request alone, full screen (`o`).
     ShowLink,
     /// Answer a live request's question (the code, or the verified person).
@@ -1678,6 +1683,9 @@ fn start_key(s: &mut State, k: &KeyEvent) -> Vec<Effect> {
         KeyCode::Char('?') => {
             fork.about = !fork.about;
             vec![]
+        }
+        KeyCode::Char('o') if k.modifiers.contains(KeyModifiers::CONTROL) => {
+            vec![Effect::OpenUrl(crate::help_links::ONBOARDING_FIRST_QUESTION)]
         }
         KeyCode::Esc | KeyCode::Char('q') => {
             s.quit = true;
@@ -1733,6 +1741,9 @@ fn link_code_outcome(s: &mut State, out: FormOutcome) -> Vec<Effect> {
     }
     if out == FormOutcome::StopWaiting {
         return vec![Effect::CancelRedeem];
+    }
+    if out == FormOutcome::OpenDocs {
+        return vec![Effect::OpenUrl(crate::help_links::DEVICES_LINK)];
     }
     let form = match (&s.overlay, &s.phase) {
         (Some(Overlay::AddWorkspace(f)), _) | (None, Phase::Onboarding(f)) => f,
@@ -1946,6 +1957,7 @@ fn form_key(f: &mut WorkspaceForm, k: &KeyEvent) -> FormOutcome {
         // A link code never holds a `?` (base64url): it opens the longer
         // explanation instead.
         KeyCode::Char('?') if f.mode == FormMode::Link => f.link_about = !f.link_about,
+        KeyCode::Char('o') if f.mode == FormMode::Link && k.modifiers.contains(KeyModifiers::CONTROL) => return FormOutcome::OpenDocs,
         // The request is pasted on the desktop: ctrl-y copies it anywhere
         // on the form; c and o work while the desktop's code is empty (a
         // grant is pasted, never typed, and starts with "ligusgrant1:").

@@ -12,21 +12,22 @@ expression: screen
 ┃                              ┃│                                                                                                                              ││· Implement, review, sh… awaiting-gate│
 ┃                              ┃│               ✓ Ada answered Fake clock · 37m                                                                                ││                                      │
 ┃                              ┃│               ◆ proposal “Inject the clock into checkout tests” · open 1/2 · p to review                                     ││                                      │
-┃                              ┃│                                                                                                                              ││                                      │
-┃                              ┃│             Ada  12m          ┏ Add a workspace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                       ││                                      │
-┃                              ┃│               @Mike can you re┃  ( ) Create   ( ) Join with an invite   ( ) Connect a deployment     ┃                       ││                                      │
-┃                              ┃│                               ┃  (•) Add to my devices                                               ┃                       ││                                      │
-┃                              ┃│             ▸ coder asks you: ┃                                                                      ┃                       ││                                      │
-┃                              ┃│                 1 Postgres   2┃  Make this computer one of your devices.                             ┃                       ││                                      │
-┃                              ┃│                 coder decides ┃  An invite makes a second member with your name; this makes it you.  ┃                       ││                                      │
-┃                              ┃│                               ┃  It acts as you without your account key: votes ask for your         ┃                       ││                                      │
-┃                              ┃│               coder asks you t┃  passkey; devices, phones and keys stay on the desktop.              ┃                       ││                                      │
-┃                              ┃│                 Allow once let┃  In use already: it asks with a new device key, and the desktop      ┃                       ││                                      │
-┃                              ┃│                 │ cargo test -┃  can then remove the old member (their messages keep their name).    ┃                       ││                                      │
-┃                              ┃│                 in /srv/northw┃                                                                      ┃                       ││                                      │
-┃                              ┃│                 coder describe┃  1 Desktop: My devices > Add a computer (palette: link)              ┃                       ││                                      │
-┃                              ┃│                 Next, after th┃  2 Type the code it shows below (or paste its address)               ┃                       ││                                      │
-┃                              ┃│               ◆ proposal “Sign┃  3 Check both screens show the same code                             ┃                       ││                                      │
+┃                              ┃│                               ┏ Add a workspace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                       ││                                      │
+┃                              ┃│             Ada  12m          ┃  ( ) Create   ( ) Join with an invite   ( ) Connect a deployment     ┃                       ││                                      │
+┃                              ┃│               @Mike can you re┃  (•) Add to my devices                                               ┃                       ││                                      │
+┃                              ┃│                               ┃                                                                      ┃                       ││                                      │
+┃                              ┃│             ▸ coder asks you: ┃  Make this computer one of your devices.                             ┃                       ││                                      │
+┃                              ┃│                 1 Postgres   2┃  An invite makes a second member with your name; this makes it you.  ┃                       ││                                      │
+┃                              ┃│                 coder decides ┃  It acts as you without your account key: votes ask for your         ┃                       ││                                      │
+┃                              ┃│                               ┃  passkey; devices, phones and keys stay on the desktop.              ┃                       ││                                      │
+┃                              ┃│               coder asks you t┃  In use already: it asks with a new device key, and the desktop      ┃                       ││                                      │
+┃                              ┃│                 Allow once let┃  can then remove the old member (their messages keep their name).    ┃                       ││                                      │
+┃                              ┃│                 │ cargo test -┃  Learn more:                                                         ┃                       ││                                      │
+┃                              ┃│                 in /srv/northw┃https://docs.langstroth.ai/ligus/features/linked-devices/#how-it-works┃                       ││                                      │
+┃                              ┃│                 coder describe┃                                                                      ┃                       ││                                      │
+┃                              ┃│                 Next, after th┃  1 Desktop: My devices > Add a computer (palette: link)              ┃                       ││                                      │
+┃                              ┃│               ◆ proposal “Sign┃  2 Type the code it shows below (or paste its address)               ┃                       ││                                      │
+┃                              ┃│                               ┃  3 Check both screens show the same code                             ┃                       ││                                      │
 ┃                              ┃│                               ┃                                                                      ┃                       ││                                      │
 ┃                              ┃│                               ┃  Older desktop? Paste this request there (c copies it):              ┃                       ││                                      │
 ┃                              ┃│                               ┃  Fingerprint    7F3A-91C0-77DE-0B14-5E62                             ┃                       ││                                      │
@@ -37,10 +38,9 @@ expression: screen
 ┃                              ┃│                               ┃                                                                      ┃                       ││                                      │
 ┃                              ┃│                               ┃                                                                      ┃                       ││                                      │
 ┃                              ┃│                               ┃                                                                      ┃                       ││                                      │
-┃                              ┃│                               ┃c copy · o full screen · enter continue · ? more · esc close          ┃                       ││                                      │
+┃                              ┃│                               ┃c copy · o full screen · enter continue · ctrl-o docs · esc close     ┃                       ││                                      │
 ┃                              ┃│                               ┃                                                                      ┃                       ││                                      │
 ┃                              ┃│                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                       ││                                      │
-┃                              ┃│                                                                                                                              ││                                      │
 ┃                              ┃│                                                                                                                              ││                                      │
 ┃                              ┃│                                                                                                                              ││                                      │
 ┃                              ┃│                                                                                                                              ││                                      │

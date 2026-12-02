@@ -1,10 +1,8 @@
-//! This computer's name in Ligus ("lt on Michael’s MacBook Air"): chosen
-//! once, the first time lt opens a data dir, from the most stable name the
-//! OS has, and kept in the data dir. Later launches read it back and never
-//! re-derive it: a Mac's network host name changes with the network
-//! ("Michaels-Air-3" one day, "Michaels-MacBook-Air-3" the next), and a
-//! device name that follows it would show as a different computer each day.
-//! `lt device-rename` is the only thing that changes it afterwards.
+//! This computer's name in Ligus ("lt on Mac"): chosen once, the first
+//! time lt opens a data dir, and kept there. It is what the machine is, never
+//! its Sharing name or host name: those are often a person's real name
+//! ("Michael's MacBook Air"), and other members of a workspace could read
+//! it. `lt device-rename` is the only thing that changes it afterwards.
 
 use std::path::Path;
 
@@ -15,17 +13,23 @@ pub const AUTO_PREFIX: &str = "lt on ";
 /// The longest device name Ligus takes (`ligus_core::profile::MAX_LABEL_CHARS`).
 const MAX_CHARS: usize = 48;
 
-/// The name to give this computer, from what the OS says now: on macOS the
-/// Sharing name (`scutil --get ComputerName`), then its `LocalHostName`; on
-/// Linux `/etc/hostname`; then the host name.
+/// The name to give this computer: "lt on Mac", "lt on Windows PC", "lt
+/// on Linux box".
 pub fn choose() -> String {
-    from_sources(&os_names())
+    fit(&format!("{AUTO_PREFIX}{}", generic_machine()))
 }
 
-/// `lt on ‹the first usable name›`, or `lt on this machine` when none is.
-pub(crate) fn from_sources(names: &[Option<String>]) -> String {
-    let host = names.iter().flatten().find_map(|n| plain(n)).unwrap_or_else(|| "this machine".into());
-    fit(&format!("{AUTO_PREFIX}{host}"))
+/// What this machine is, by platform.
+pub(crate) fn generic_machine() -> &'static str {
+    if cfg!(target_os = "macos") {
+        "Mac"
+    } else if cfg!(target_os = "windows") {
+        "Windows PC"
+    } else if cfg!(target_os = "linux") {
+        "Linux box"
+    } else {
+        "Computer"
+    }
 }
 
 /// Whether `label` looks like one lt picked itself (not a person's rename).
@@ -59,59 +63,13 @@ pub(crate) fn fit(label: &str) -> String {
     clean.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(MAX_CHARS).collect::<String>().trim_end().to_string()
 }
 
-/// A name with any network part dropped ("mini.local", "mini.lan",
-/// "mini.example.com" are all "mini"); none for an empty one or `localhost`.
-fn plain(name: &str) -> Option<String> {
-    let n = name.trim();
-    // A dotted name is a network host name; a Sharing name keeps its dots
-    // only when it has spaces too ("Ana's Mac v2.1"), which a host name never does.
-    let n = if n.contains(' ') { n } else { n.split('.').next().unwrap_or("") };
-    let n = fit(n);
-    (!n.is_empty() && !n.eq_ignore_ascii_case("localhost")).then_some(n)
-}
-
-#[cfg(target_os = "macos")]
-fn os_names() -> Vec<Option<String>> {
-    let scutil = |key: &str| {
-        let out = std::process::Command::new("/usr/sbin/scutil").args(["--get", key]).output().ok()?;
-        out.status.success().then(|| String::from_utf8_lossy(&out.stdout).into_owned())
-    };
-    vec![scutil("ComputerName"), scutil("LocalHostName"), ligus_runtime::machine_hostname()]
-}
-
-#[cfg(not(target_os = "macos"))]
-fn os_names() -> Vec<Option<String>> {
-    vec![std::fs::read_to_string("/etc/hostname").ok(), ligus_runtime::machine_hostname()]
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn s(v: &str) -> Option<String> {
-        Some(v.to_string())
-    }
-
-    #[test]
-    fn prefers_the_computer_name() {
-        let names = [s("Michael’s MacBook Air\n"), s("Michaels-MacBook-Air-3"), s("Michaels-Air-3.local")];
-        assert_eq!(from_sources(&names), "lt on Michael’s MacBook Air");
-    }
-
-    #[test]
-    fn falls_back_in_order() {
-        assert_eq!(from_sources(&[None, s("Michaels-MacBook-Air"), s("x.local")]), "lt on Michaels-MacBook-Air");
-        assert_eq!(from_sources(&[s("  "), None, s("mini.local")]), "lt on mini");
-        assert_eq!(from_sources(&[None, s("localhost"), s("box.example.com")]), "lt on box");
-        assert_eq!(from_sources(&[None, None]), "lt on this machine");
-    }
-
     #[test]
     fn fits_ligus_limits() {
-        let long = "A".repeat(80);
-        let l = from_sources(&[s(&long)]);
-        assert_eq!(l.chars().count(), 48);
-        assert!(l.starts_with(AUTO_PREFIX));
+        assert_eq!(fit(&"A".repeat(80)).chars().count(), 48);
         assert_eq!(fit("a\tb\n  c "), "a b c");
     }
 
@@ -133,8 +91,9 @@ mod tests {
     }
 
     #[test]
-    fn chooses_something_here() {
+    fn chooses_a_generic_name() {
         let l = choose();
-        assert!(l.starts_with(AUTO_PREFIX) && l.chars().count() <= 48 && !l.ends_with(".local"), "{l}");
+        assert!(["lt on Mac", "lt on Windows PC", "lt on Linux box", "lt on Computer"].contains(&l.as_str()), "{l}");
+        assert!(is_auto(&l));
     }
 }

@@ -131,6 +131,21 @@ colourless silhouette in mono, and never appears in plain mode.
 - **Plain mode follows the TUI.** A new view or action gets a plain command
   and a record format.
 
+## Docs links
+
+`src/help_links.rs` holds the docs page and section behind every `?`
+explanation ("Learn more", opened with ctrl-o). It is generated from the
+map in the ligus repo (`web/src/lib/helpLinks.json`, which the desktop uses
+too); never edit it by hand. After the map changes, from a ligus checkout:
+
+```sh
+python3 docs-site/tools/help_links.py rust ../ligus-term/src/help_links.rs
+python3 docs-site/tools/help_links.py rust ../ligus-term/src/help_links.rs --check   # in sync?
+```
+
+A new `?` here uses a help id from that map; add the id there first (ligus
+CI checks every mapped anchor exists in the built docs).
+
 ## Dependencies
 
 Direct dependencies are pinned to releases that were at least 7 days old
