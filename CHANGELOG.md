@@ -27,15 +27,6 @@ turns for messages you wrote on your other devices.
   harness. An agy agent already placed on such a host says so in its
   details. Uses the shared check in the Ligus crates.
 
-### Added
-
-- **Learn more under every `?` explanation.** The first-run question's
-  `?`, Add to my devices' `?` and every Set up flow's explanation end with
-  the docs page and section they come from; **ctrl-o** opens it in your
-  browser.
-
-### Changed
-
 - **Workflows are called Workflows everywhere.** The top bar no longer
   shortens the tab to "Flows" in a narrow terminal.
 - **Hand-offs read in plain words.** An agent's detail shows each hand-off
@@ -49,6 +40,13 @@ turns for messages you wrote on your other devices.
   on (it used to be called dearth mode) says "Guarded mode is on: no device
   can be added until an Admin turns it off", so it no longer reads like a
   chat lockdown. Clearing a chat's lockdown is unchanged.
+
+### Added
+
+- **Learn more under every `?` explanation.** The first-run question's
+  `?`, Add to my devices' `?` and every Set up flow's explanation end with
+  the docs page and section they come from; **ctrl-o** opens it in your
+  browser.
 
 ### Fixed
 
