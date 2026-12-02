@@ -2,7 +2,7 @@
 source: tests/screens.rs
 expression: screen
 ---
-[NA]+1• │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup  Northwin…
+[NA]+1• │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Setup
 ┏ Se┏ Add a workspace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓━━━┓
 ┃You┃  ( ) Create   ( ) Join with an invite   ( ) Connect a deployment     ┃   ┃
 ┃  N┃  (•) Add to my devices                                               ┃   ┃

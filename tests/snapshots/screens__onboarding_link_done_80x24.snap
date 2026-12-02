@@ -2,7 +2,7 @@
 source: tests/screens.rs
 expression: screen
 ---
-[NA] │ Chats Flows Props Agents Hosts Memory People Notifs Setup   Northwind API
+[NA] │ Chats Workflows Props Agents Hosts Memory People Notifs Setup  Northwind…
 ┏ Chats ━━━━━━━━━━━━━━━━━━━┓╭ No chat open ────────────────────────────────────╮
 ┃No chats yet · N new      ┃│                                                  │
 ┃                          ┃│                                                  │

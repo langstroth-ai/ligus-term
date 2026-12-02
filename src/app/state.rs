@@ -43,7 +43,6 @@ impl View {
     /// Shorter still, for an 80-column top bar.
     pub fn tiny(self) -> &'static str {
         match self {
-            View::Workflows => "Flows",
             View::Settings => "Setup",
             v => v.short(),
         }

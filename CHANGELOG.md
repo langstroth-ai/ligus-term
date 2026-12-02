@@ -15,6 +15,14 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
 
 ### Changed
 
+- **Workflows are called Workflows everywhere.** The top bar no longer
+  shortens the tab to "Flows" in a narrow terminal.
+- **Hand-offs read in plain words.** An agent's detail shows each hand-off
+  as one quiet line, the same as the desktop: `→ @reviewer · review the
+  fake-clock change · 3 files · tests passed · notes` (work handed to the
+  agent reads `← @coder · …`; a narrow pane puts the facts on a second
+  line). The task's kind stands in when the task is blank; `notes` means the
+  sender left hand-off notes.
 - **Guarded mode, not "lockdown", when a device can't be added.** With the
   Ligus 0.6.0 crates, linking this terminal while an Admin has Guarded mode
   on (it used to be called dearth mode) says "Guarded mode is on: no device

@@ -2,7 +2,7 @@
 source: tests/screens.rs
 expression: screen
 ---
-[N┏ Set up ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓n…
+[N┏ Set up ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┏ ┃› ⧗ Waiting for your desktop or phone (code K7Q4 M9X2): Add repository “a…┃─╮
 ┃ ┃                                                                          ┃ │
 ┃ ┃  ✓ You          Ana · picture                                            ┃ │

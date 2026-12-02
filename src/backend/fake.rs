@@ -1403,6 +1403,10 @@ fn seed_orchestration(ws: &mut Ws) {
         from: "coder".into(),
         to: "reviewer".into(),
         task: "review the fake-clock change".into(),
+        class: "review".into(),
+        files: 3,
+        tests_passed: Some(true),
+        notes: true,
         at: DEMO_NOW - 20 * MIN,
     }];
 }
