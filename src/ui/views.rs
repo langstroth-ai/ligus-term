@@ -12,7 +12,7 @@ use unicode_width::UnicodeWidthStr;
 use super::{pane, trunc};
 use crate::app::state::WorkflowItem;
 use crate::app::state::{State, ago, ago_phrase};
-use crate::backend::model::{AgentStatus, Allowed, HostKind, RunStatus, StageStatus, UNCONFIRMED};
+use crate::backend::model::{AgentStatus, Allowed, Handoff, HostKind, Millis, RunStatus, StageStatus, UNCONFIRMED};
 use crate::keymap::{Action, Context};
 use crate::theme::Theme;
 
@@ -158,16 +158,45 @@ pub fn agents(f: &mut Frame, area: Rect, s: &State, t: &Theme) {
         lines.push(Line::raw(""));
         lines.push(Line::styled("Hand-offs", t.dim()));
         for h in handoffs.iter().take(5) {
-            let head = format!("@{} → @{} ", h.from, h.to);
-            let age = format!(" {}", ago(s.now, h.at));
-            lines.push(Line::from(vec![
-                Span::styled(head.clone(), t.fg(t.agent)),
-                Span::styled(trunc(&h.task, dw.saturating_sub(head.width() + age.width())), t.text()),
-                Span::styled(age, t.dim()),
-            ]));
+            lines.extend(handoff_lines(h, &a.handle, s.now, dw, t));
         }
     }
     f.render_widget(Paragraph::new(lines).wrap(Wrap { trim: false }).block(pane("Agent", false, t)), detail);
+}
+
+/// One quiet line for a hand-off, seen from `me`: "→ @b · review the
+/// change · 3 files · tests passed · notes  20m" (work handed to `me` reads
+/// "← @a · …"). In a narrow pane the facts go on a second, indented line
+/// rather than squeezing the task away.
+fn handoff_lines(h: &Handoff, me: &str, now: Millis, width: usize, t: &Theme) -> Vec<Line<'static>> {
+    let head = if h.from == me { format!("→ @{}", h.to) } else { format!("← @{}", h.from) };
+    let what = if h.task.trim().is_empty() { h.class.trim().to_string() } else { h.task.trim().to_string() };
+    let what = if what.is_empty() { String::new() } else { format!(" · {what}") };
+    let mut facts = vec![];
+    match h.files {
+        0 => {}
+        1 => facts.push("1 file".to_string()),
+        n => facts.push(format!("{n} files")),
+    }
+    match h.tests_passed {
+        Some(true) => facts.push("tests passed".into()),
+        Some(false) => facts.push("tests failing".into()),
+        None => {}
+    }
+    if h.notes {
+        facts.push("notes".into());
+    }
+    let age = ago(now, h.at);
+    let tail: String = facts.iter().map(|f| format!(" · {f}")).collect::<String>() + "  " + &age;
+    if head.width() + what.width() + tail.width() <= width {
+        return vec![Line::from(vec![Span::styled(head, t.fg(t.agent)), Span::styled(what, t.text()), Span::styled(tail, t.dim())])];
+    }
+    let room = width.saturating_sub(head.width());
+    let below = if facts.is_empty() { age } else { format!("{}  {age}", facts.join(" · ")) };
+    vec![
+        Line::from(vec![Span::styled(head, t.fg(t.agent)), Span::styled(trunc(&what, room), t.text())]),
+        Line::styled(format!("  {}", trunc(&below, width.saturating_sub(2))), t.dim()),
+    ]
 }
 
 /// "Everyone" or "Only its owner" (a shared agent: "Admins only").

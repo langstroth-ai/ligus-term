@@ -10,8 +10,8 @@
 //! Before a turn runs, [`guard_turn`] applies what every Ligus host applies
 //! (`turn_engine::decide_gate_with`): the author-role gate (H1: below the
 //! floor a CLI runs read-only, or not at all), the shell rule (the workspace
-//! Owner's, or granted), the chat's sandbox envelope (a lockdown or dearth
-//! mode narrows egress, or refuses a runtime it can't confine), and this
+//! Owner's, or granted), the chat's sandbox envelope (a lockdown or Guarded
+//! mode, `dearth` in code, narrows egress, or refuses a runtime it can't confine), and this
 //! host's OS sandbox (no sandbox: no CLI agent). The repo gate names the
 //! checkout (`turn_engine::repo_checkout`).
 //!

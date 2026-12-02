@@ -399,6 +399,14 @@ pub struct Handoff {
     pub from: String,
     pub to: String,
     pub task: String,
+    /// The kind of work ("review", "tests", ...), when the task is blank.
+    pub class: String,
+    /// How many files the work touched.
+    pub files: usize,
+    /// The last test run before the hand-off: passed, failing, or none.
+    pub tests_passed: Option<bool>,
+    /// The sender left hand-off notes (key files, decisions, ruled out).
+    pub notes: bool,
     pub at: Millis,
 }
 

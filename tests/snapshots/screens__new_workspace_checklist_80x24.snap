@@ -2,7 +2,7 @@
 source: tests/screens.rs
 expression: screen
 ---
-[AW] │ Chats Flows Props Agents Hosts Memory People Notifs Setup        Acme Web
+[AW] │ Chats Workflows Props Agents Hosts Memory People Notifs Setup    Acme Web
 ╭ Welcome ─────────────────────────────────────────────────────────────────────╮
 │                                                                              │
 │                                                                              │

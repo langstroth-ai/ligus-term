@@ -3,7 +3,7 @@
 Rendered by `tests/screens.rs` (80×24, the in-memory demo backend).
 
 ```text
-[NA]+1• │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup  Northwin…
+[NA]+1• │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Setup
 ┏ People ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Mike (you)  owner · founder                                                   ┃
 ┃Ada         admin                                                             ┃

@@ -2,7 +2,7 @@
 source: tests/screens.rs
 expression: screen
 ---
-[DS]+1 │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup   docs-site
+[DS]+1 │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Setup
 ┏ People ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Jo          owner · founder                                                   ┃
 ┃Mike (you)  viewer                                                            ┃

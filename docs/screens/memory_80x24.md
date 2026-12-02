@@ -3,7 +3,7 @@
 Rendered by `tests/screens.rs` (80×24, the in-memory demo backend).
 
 ```text
-[NA]+1• │ Chats Flows Props Agents Hosts Memory People Notifs 1 Setup  Northwin…
+[NA]+1• │ Chats Workflows Props Agents Hosts Memory People Notifs 1 Setup
 ┏ Task state 2 · Memory 3 · 1 propo┓╭ Detail ──────────────────────────────────╮
 ┃@coder working 40% wiring the…    ┃│@coder  working                           │
 ┃@scout done 100% checked th…      ┃│in Fix flaky checkout test · 2m ago       │

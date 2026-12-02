@@ -379,6 +379,7 @@ async fn gallery(dir: &Path) {
         ("proposals-archived", &[KeyCode::Char('p'), KeyCode::Char('v')]),
         ("proposals-archived-menu", &[KeyCode::Char('p'), KeyCode::Char('v'), KeyCode::Char('.')]),
         ("agents", &[KeyCode::Char('a')]),
+        ("agents-handoffs", &[KeyCode::Char('a'), KeyCode::Down]),
         ("agents-menu", &[KeyCode::Char('a'), KeyCode::Char('.')]),
         ("agents-add", &[KeyCode::Char('a'), KeyCode::Char('N')]),
         ("hosts", &[KeyCode::Char('h')]),

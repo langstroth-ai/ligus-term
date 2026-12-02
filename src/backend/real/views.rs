@@ -473,6 +473,10 @@ pub fn handoffs(s: &ChatSession) -> Vec<Handoff> {
             from: if h.from_name.is_empty() { h.from.clone() } else { h.from_name.clone() },
             to: if h.to_name.is_empty() { h.to.clone() } else { h.to_name.clone() },
             task: h.task.clone(),
+            class: h.task_class.clone(),
+            files: h.files.len(),
+            tests_passed: h.quality.tests_passed,
+            notes: h.parcel.as_ref().is_some_and(|p| !p.is_empty()),
             at: h.at_ms,
         })
         .collect()
