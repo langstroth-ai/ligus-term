@@ -15,6 +15,13 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   taken. Set up Ligus shows the new **Sandbox** row (with the AppArmor fix
   from `ligus doctor --sandbox`) and the **Workspace home** row when this
   device's relay or base branch differs from the workspace home.
+- **agy is never placed where it can't run.** Google Antigravity (`agy`)
+  runs only on a Linux host with the bubblewrap sandbox. In Add an agent and
+  an agent's **Runs on…**, this Mac, other Macs and Landlock-only Linux
+  hosts are shown dimmed for an agy agent with the reason, and picking one
+  shows the fix: place it on a Linux host with bubblewrap, or pick another
+  harness. An agy agent already placed on such a host says so in its
+  details. Uses the shared check in the Ligus crates.
 
 ### Added
 

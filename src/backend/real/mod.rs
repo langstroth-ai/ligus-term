@@ -1378,6 +1378,7 @@ impl Backend for RealBackend {
                         format!("{}{pct}: {}", t.status, t.summary)
                     });
                     let access = i.agent_access(ws, a, true)?;
+                    let placement_note = i.placement_note(ws, a, &host, &device);
                     Ok(Agent {
                         id: AgentId::new(a.id.to_string()),
                         handle: a.name.clone(),
@@ -1391,6 +1392,7 @@ impl Backend for RealBackend {
                         unavailable: access.unavailable,
                         can_manage: access.can_manage,
                         usage: access.usage,
+                        placement_note,
                     })
                 })
                 .collect::<Result<Vec<_>>>()
@@ -2211,6 +2213,32 @@ impl Inner {
         match ligus_runtime::event_store::peek_workspace_folder(&self.db(), ws, storage::FOLDER_SOURCE) {
             Some(row) => row,
             None => lock(&self.local).checkouts.get(&ws.to_string()).map(PathBuf::from),
+        }
+    }
+
+    /// One calm line for an agent placed where its harness can't run (agy
+    /// on a Mac or a Landlock-only Linux host), with the fix: judged on
+    /// this device's own OS and sandbox, or a host's signed beat. `host` is
+    /// where it runs ([`Self::agent_host`]; empty: someone else's devices).
+    fn placement_note(&self, ws: Uuid, a: &ligus_core::WorkspaceAgent, host: &str, device: &str) -> Option<String> {
+        use ligus_core::host_fit::{HostFit, can_host_runtime};
+        if host.is_empty() {
+            return None;
+        }
+        let (os, tier) = if host == device {
+            ligus_runtime::host_offers::platform()
+        } else {
+            let st = self.beats(ws).status_of(host)?;
+            (st.os, st.sandbox)
+        };
+        // Cheap first: a host that runs every harness needs no lookup.
+        if !can_host_runtime(ligus_core::ModelProviderKind::Antigravity, &os, &tier).is_unsupported() {
+            return None;
+        }
+        let kind = self.read(ws, |svc| Ok(svc.agent_harness(ws, a))).ok().flatten()?;
+        match can_host_runtime(kind, &os, &tier) {
+            HostFit::Unsupported { reason, suggestion } => Some(format!("{reason}. {suggestion}")),
+            _ => None,
         }
     }
 

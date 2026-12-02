@@ -756,6 +756,7 @@ fn agent(id: &str, handle: &str, runtime: &str, host: Option<&str>, role: Option
         unavailable: None,
         can_manage: false,
         usage: None,
+        placement_note: None,
     }
 }
 

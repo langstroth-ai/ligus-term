@@ -145,6 +145,9 @@ pub fn agents(f: &mut Frame, area: Rect, s: &State, t: &Theme) {
             t,
         ),
     ];
+    if let Some(n) = &a.placement_note {
+        lines.push(kv("", vec![Span::styled(format!("Can't run where it's placed: {n}"), t.dim())], t));
+    }
     if let Some(d) = a.doing.clone().or_else(|| a.role.clone()) {
         lines.push(kv("Doing", vec![Span::styled(trunc(&d, dw.saturating_sub(12)), t.text())], t));
     }
