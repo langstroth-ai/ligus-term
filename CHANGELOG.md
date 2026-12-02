@@ -13,6 +13,14 @@ ligustica). Versions follow [semver](https://semver.org); releases are on
   the docs page and section they come from; **ctrl-o** opens it in your
   browser.
 
+### Changed
+
+- **Guarded mode, not "lockdown", when a device can't be added.** With the
+  Ligus 0.6.0 crates, linking this terminal while an Admin has Guarded mode
+  on (it used to be called dearth mode) says "Guarded mode is on: no device
+  can be added until an Admin turns it off", so it no longer reads like a
+  chat lockdown. Clearing a chat's lockdown is unchanged.
+
 ### Fixed
 
 - **Agents placed on this computer answer messages from your other
