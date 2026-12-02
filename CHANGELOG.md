@@ -4,7 +4,11 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
-## Unreleased
+## v0.6.0
+
+lt on the Ligus 0.6.0 crates: it opens rules-5 workspaces, says Guarded mode,
+never places agy where it can't run, shows the docs behind every `?`, and runs
+turns for messages you wrote on your other devices.
 
 ### Changed
 
