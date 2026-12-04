@@ -15,7 +15,7 @@ a release tag (`tag = ...` in `Cargo.toml`), or between releases to an
 exact commit (`rev = ...`; today the passkey hand-off's, until Ligus 0.5 is
 tagged). Cargo fetches them, so no sibling checkout is needed.
 
-Rust 1.91 or newer, edition 2024. The binary is `target/debug/lt`.
+Rust 1.94 or newer, edition 2024. The binary is `target/debug/lt`.
 
 ## Test
 

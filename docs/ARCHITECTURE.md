@@ -258,8 +258,8 @@ ligus-runtime = { version = "0.1.0", git = "https://github.com/langstroth-ai/lig
   for now; the dev-dependency adds `test-relay` for the tests.
 - **`version = "0.1.0"`** sits next to `git` so cargo-deny doesn't count
   the git dependencies as wildcards; `deny.toml` allows the git source.
-- **Toolchain.** The crates are edition 2021 with `rust-version = 1.91`,
-  which is why `lt` declares 1.91 too. Mixing editions across crates is
+- **Toolchain.** The crates are edition 2021 with `rust-version = 1.94`,
+  which is why `lt` declares 1.94 too. Mixing editions across crates is
   fine.
 - **Lockfile.** `lt`'s own `Cargo.lock` resolves the crates' transitive
   dependencies independently of the ligus repo's lock; it was seeded from

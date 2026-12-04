@@ -113,7 +113,7 @@ the secret store). `lt help completions` has the same.
 
 ### From source
 
-Rust 1.91 or newer:
+Rust 1.94 or newer:
 
 ```sh
 cargo install --locked --git https://github.com/langstroth-ai/ligus-term --tag v0.5.0

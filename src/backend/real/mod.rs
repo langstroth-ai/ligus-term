@@ -747,7 +747,7 @@ impl Inner {
             }
             svc.ensure_self_member(config, ws)?;
             if let Some(ka) = &ka {
-                let _ = svc.publish_key_agreement(ws, ka.public_key_bytes());
+                let _ = svc.publish_key_agreement(ws, ka);
             }
             // The one-time move to a kept name: replace the network-derived
             // name an older lt synced (never a name a person gave it).
