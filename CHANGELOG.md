@@ -4,6 +4,22 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## v0.7.0
+
+lt on the Ligus 0.7.0 crates (Ligus is short for ligustica): the workspace
+key reaches it quantum-safe.
+
+### Changed
+
+- **Built on the Ligus 0.7.0 crates.** `lt` publishes this device's
+  post-quantum key (ML-KEM-768, derived from the same seed as its X25519
+  key) on its own, so each new workspace key is sealed to it with X25519
+  and ML-KEM-768 together. An `lt` on 0.7 counts as updated for **Require
+  quantum-safe key delivery**; an older `lt` gets no new keys while that
+  setting is on. Once `lt` runs 0.7, don't go back to an older one: it
+  couldn't open the keys sealed to it.
+- **Rust 1.94 or newer** to build from source (the ML-KEM crate needs it).
+
 ## v0.6.0
 
 lt on the Ligus 0.6.0 crates: it opens rules-5 workspaces, says Guarded mode,
