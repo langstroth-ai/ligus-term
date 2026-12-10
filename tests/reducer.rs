@@ -365,6 +365,8 @@ fn streaming_events_build_the_reply_and_thinking_set() {
         streaming: true,
         tools: vec![],
         note: None,
+        thread_of: None,
+        workers: vec![],
     };
     update(&mut s, Msg::Event(Event::MessageAdded { workspace: w.clone(), message: m }));
     for d in ["a ", "b"] {
@@ -1792,6 +1794,8 @@ fn transcript_dump_and_exit_summary() {
         streaming: false,
         tools: vec![ToolCall { name: "read_file".into(), preview: "src/a.rs".into(), ok: true, ..ToolCall::default() }],
         note: None,
+        thread_of: None,
+        workers: vec![],
     };
     update(&mut s, Msg::Transcript(WorkspaceId::new("a"), ChatId::new("c1"), Ok(vec![m])));
     let fx = key(&mut s, KeyCode::Char('D'));

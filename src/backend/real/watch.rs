@@ -125,15 +125,21 @@ pub fn spawn_translator(inner: Arc<Inner>, mut rx: broadcast::Receiver<ChatChang
         loop {
             let mut batch: Batch = HashMap::new();
             let mut posted_here: HashSet<Uuid> = HashSet::new();
-            let add = |c: ChatChange, batch: &mut Batch, posted_here: &mut HashSet<Uuid>| {
+            // Chats where something other than a streamed chunk changed: only
+            // those can start or finish a fan-out's turns.
+            let mut settled: HashSet<Uuid> = HashSet::new();
+            let add = |c: ChatChange, batch: &mut Batch, posted_here: &mut HashSet<Uuid>, settled: &mut HashSet<Uuid>| {
                 if let Some(id) = local_post(&c) {
                     posted_here.insert(id);
+                }
+                if !matches!(c.event.as_ref().map(|e| &e.payload), Some(ligus_core::SessionEvent::MessageChunkReceived { .. })) {
+                    settled.insert(c.session_id);
                 }
                 let e = batch.entry(c.session_id).or_insert((c.workspace_id, false));
                 e.1 |= c.origin == ChangeOrigin::Synced;
             };
             match rx.recv().await {
-                Ok(c) => add(c, &mut batch, &mut posted_here),
+                Ok(c) => add(c, &mut batch, &mut posted_here, &mut settled),
                 Err(broadcast::error::RecvError::Lagged(_)) => {
                     inner.emit(Event::WorkspacesChanged);
                     continue;
@@ -143,10 +149,31 @@ pub fn spawn_translator(inner: Arc<Inner>, mut rx: broadcast::Receiver<ChatChang
             // Coalesce a burst (a streamed reply appends many chunks).
             tokio::time::sleep(Duration::from_millis(30)).await;
             while let Ok(c) = rx.try_recv() {
-                add(c, &mut batch, &mut posted_here);
+                add(c, &mut batch, &mut posted_here, &mut settled);
             }
+            let changed: Vec<(Uuid, Uuid)> =
+                batch.iter().filter(|(sid, _)| settled.contains(*sid)).map(|(sid, (ws, _))| (*ws, *sid)).collect();
             let i = inner.clone();
             let triggers = tokio::task::spawn_blocking(move || diff(&i, batch, &posted_here)).await.unwrap_or_default();
+            // A fan-out's turns: a worker card that arrived (or was written
+            // here), and the gathering turn once the last worker's reply is
+            // in, whichever device it came from.
+            let i = inner.clone();
+            let fan_out = tokio::task::spawn_blocking(move || {
+                changed
+                    .into_iter()
+                    .filter_map(|(ws, sid)| {
+                        let s = i.read(ws, |svc| svc.load_in(ws, sid)).ok().flatten()?;
+                        Some(turns::fan_out_turns(&s).into_iter().map(move |(agent, trigger)| (ws, sid, agent, trigger)))
+                    })
+                    .flatten()
+                    .collect::<Vec<_>>()
+            })
+            .await
+            .unwrap_or_default();
+            for (ws, sid, agent, trigger) in fan_out {
+                turns::start_handoff(inner.clone(), ws, sid, agent, trigger);
+            }
             for (ws, sid, trigger) in triggers {
                 let i = inner.clone();
                 tokio::spawn(async move {

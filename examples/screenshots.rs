@@ -649,6 +649,8 @@ async fn stream_reply(h: &mut Harness) {
         streaming: true,
         tools: vec![],
         note: None,
+        thread_of: None,
+        workers: vec![],
     };
     h.send(Msg::Event(Event::MessageAdded { workspace: ws.clone(), message })).await;
     for (name, preview) in [("read_file", "src/checkout.rs"), ("edit_file", "src/checkout.rs")] {

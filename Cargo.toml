@@ -37,9 +37,10 @@ uuid = { version = "1.29.1", features = ["v4"] }
 serde_json = "1.0.154"
 zeroize = "1.9.1"
 # The Ligus crates (Ligus is short for ligustica), pinned to the ligus
-# repo's v0.7.0 release commit (9a7bf24, the commit tagged v0.7.0).
-ligus-core = { version = "0.7.0", git = "https://github.com/langstroth-ai/ligus", rev = "9a7bf2466b693dde0fda628c292e242595b5e1b5" }
-ligus-runtime = { version = "0.7.0", git = "https://github.com/langstroth-ai/ligus", rev = "9a7bf2466b693dde0fda628c292e242595b5e1b5", default-features = false }
+# repo's main after v0.7.0 (c1b0ae9: splitting work between agents),
+# until the next Ligus release is tagged.
+ligus-core = { version = "0.7.0", git = "https://github.com/langstroth-ai/ligus", rev = "c1b0ae93920897b58b1bd4b180cb599374123858" }
+ligus-runtime = { version = "0.7.0", git = "https://github.com/langstroth-ai/ligus", rev = "c1b0ae93920897b58b1bd4b180cb599374123858", default-features = false }
 
 # poll(2) on stdin for the terminal's background colour (OSC 11).
 [target.'cfg(unix)'.dependencies]
@@ -50,7 +51,7 @@ insta = "1.48.0"
 tempfile = "3.27.0"
 # The in-process mock relay two test devices sync through (the same rev as
 # above).
-ligus-runtime = { version = "0.7.0", git = "https://github.com/langstroth-ai/ligus", rev = "9a7bf2466b693dde0fda628c292e242595b5e1b5", default-features = false, features = ["test-relay"] }
+ligus-runtime = { version = "0.7.0", git = "https://github.com/langstroth-ai/ligus", rev = "c1b0ae93920897b58b1bd4b180cb599374123858", default-features = false, features = ["test-relay"] }
 axum = "0.8.9"
 
 [profile.release]

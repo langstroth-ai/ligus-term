@@ -225,6 +225,29 @@ pub struct Message {
     /// One quiet line under the message: where your message's turn waits or
     /// why it can't run, or how a reply ended when it didn't post normally.
     pub note: Option<TurnNote>,
+    /// A fan-out worker's reply: the coordinator's message it answers. It is
+    /// drawn in that message's thread, not in the main flow.
+    pub thread_of: Option<MessageId>,
+    /// On a coordinator's message that split the work: its workers.
+    pub workers: Vec<Worker>,
+}
+
+/// One agent a coordinator gave a part of the work to (`ligus_fan_out`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Worker {
+    pub handle: String,
+    /// The coordinator's instruction to it.
+    pub task: String,
+    pub status: WorkerStatus,
+    /// Its reply, once it has answered.
+    pub reply: Option<MessageId>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WorkerStatus {
+    Working,
+    Done,
+    Failed,
 }
 
 /// A line under a message about its turn.

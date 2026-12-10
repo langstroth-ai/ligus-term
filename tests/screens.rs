@@ -470,6 +470,8 @@ async fn chat_streaming_reply() {
         streaming: true,
         tools: vec![],
         note: None,
+        thread_of: None,
+        workers: vec![],
     };
     h.send(Msg::Event(Event::MessageAdded { workspace: ws.clone(), message })).await;
     h.send(Msg::Event(Event::ToolActivity {
@@ -890,6 +892,8 @@ async fn transcript_markdown_and_tools() {
             ToolCall { name: "edit_file".into(), preview: "src/checkout.rs".into(), ok: false, duration_ms: Some(120), output: String::new() },
         ],
         note: None,
+        thread_of: None,
+        workers: vec![],
     });
     h.state.transcript.push(Message {
         id: MessageId::new("md-2"),
@@ -900,6 +904,8 @@ async fn transcript_markdown_and_tools() {
         streaming: true,
         tools: vec![],
         note: None,
+        thread_of: None,
+        workers: vec![],
     });
     let screen = h.screen(W, 44);
     assert!(screen.contains("▸ run_command") && screen.contains("done 9s") && screen.contains("error 0.1s"), "{screen}");
@@ -913,6 +919,55 @@ async fn transcript_markdown_and_tools() {
     for (w, ht) in [(80, 24), (200, 50)] {
         insta::assert_snapshot!(format!("transcript_markdown_{w}x{ht}"), h.screen(w, ht));
     }
+}
+
+/// A coordinator split the work: its workers as a thread under its
+/// message (each with its task and where it stands), a finished worker's
+/// reply indented under its row, and none of the replies in the main flow.
+#[tokio::test]
+async fn fan_out_thread_under_the_coordinator() {
+    use ligus_term::backend::fake::DEMO_NOW;
+    use ligus_term::backend::model::{Worker, WorkerStatus};
+    let mut h = demo().await;
+    let chat = h.state.open_chat.clone().unwrap();
+    let agent =
+        |handle: &str| Author::Agent { id: AgentId::new(format!("a-{handle}")), handle: handle.into(), runtime: "claude-code".into() };
+    let plain = |id: &str, author: Author, text: &str, at: i64, thread_of: Option<&str>| Message {
+        id: MessageId::new(id),
+        chat: chat.clone(),
+        author,
+        text: text.into(),
+        at,
+        streaming: false,
+        tools: vec![],
+        note: None,
+        thread_of: thread_of.map(MessageId::new),
+        workers: vec![],
+    };
+    let mut lead = plain("fo-1", agent("builder"), "Splitting the checks between @scout and @tester.", DEMO_NOW - 120_000, None);
+    lead.workers = vec![
+        Worker {
+            handle: "scout".into(),
+            task: "Review the 15°C floor in src/scheduler.rs".into(),
+            status: WorkerStatus::Done,
+            reply: Some(MessageId::new("fo-2")),
+        },
+        Worker { handle: "tester".into(), task: "Write tests for cold days".into(), status: WorkerStatus::Working, reply: None },
+    ];
+    h.state.transcript.push(lead);
+    h.state.transcript.push(plain(
+        "fo-2",
+        agent("scout"),
+        "The floor is inclusive, as asked. One nit: name the constant.",
+        DEMO_NOW - 60_000,
+        Some("fo-1"),
+    ));
+    let screen = h.screen(W, 44);
+    assert!(screen.contains("Split into 2 parts · 1 of 2 answered"), "{screen}");
+    assert!(screen.contains("@scout") && screen.contains("done") && screen.contains("working…"), "{screen}");
+    assert!(screen.contains("│   The floor is inclusive"), "the reply sits in the thread: {screen}");
+    assert_eq!(screen.matches("The floor is inclusive").count(), 1, "not also in the main flow: {screen}");
+    snap_at("fan_out_thread", "A coordinator's split: its workers as a thread under its message", W, 44, screen);
 }
 
 /// Your waiting turn's line, quiet under your message, with the key that
@@ -936,6 +991,8 @@ async fn turn_lines_under_messages() {
             text: "@coder runs on box-1, which is offline. It will answer when box-1 is back.".into(),
             run_here: true,
         }),
+        thread_of: None,
+        workers: vec![],
     });
     h.state.transcript.push(Message {
         id: MessageId::new("w-2"),
@@ -946,6 +1003,8 @@ async fn turn_lines_under_messages() {
         streaming: false,
         tools: vec![],
         note: Some(TurnNote { kind: NoteKind::Failed, text: "Failed · opus on box-1".into(), run_here: false }),
+        thread_of: None,
+        workers: vec![],
     });
     let screen = h.screen(W, 44);
     assert!(screen.contains("which is offline") && screen.contains("T Run here this time"), "{screen}");
@@ -1170,6 +1229,8 @@ async fn remote_text_cannot_reorder_or_hide_what_is_shown() {
             ..ToolCall::default()
         }],
         note: None,
+        thread_of: None,
+        workers: vec![],
     };
     h.send(Msg::Event(Event::MessageAdded { workspace: ws.clone(), message })).await;
     // The tool's output too, shown with o.

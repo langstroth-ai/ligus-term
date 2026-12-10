@@ -558,6 +558,8 @@ impl FakeBackend {
                     streaming: true,
                     tools: vec![],
                     note: None,
+                    thread_of: None,
+                    workers: vec![],
                 };
                 if let Ok(wsd) = w.ws(&ws) {
                     wsd.messages.entry(chat.clone()).or_default().push(m.clone());
@@ -804,7 +806,18 @@ fn member(id: &str, name: &str, role: Role, founder: bool, service: bool) -> Mem
 }
 
 fn msg(id: &str, chat: &str, author: Author, text: &str, at: Millis) -> Message {
-    Message { id: MessageId::new(id), chat: ChatId::new(chat), author, text: text.into(), at, streaming: false, tools: vec![], note: None }
+    Message {
+        id: MessageId::new(id),
+        chat: ChatId::new(chat),
+        author,
+        text: text.into(),
+        at,
+        streaming: false,
+        tools: vec![],
+        note: None,
+        thread_of: None,
+        workers: vec![],
+    }
 }
 
 fn human(id: &str, name: &str) -> Author {
@@ -1938,6 +1951,8 @@ impl Backend for FakeBackend {
                 streaming: false,
                 tools: vec![],
                 note: None,
+                thread_of: None,
+                workers: vec![],
             };
             ws.messages.entry(chat.clone()).or_default().push(m.clone());
             let lower = text.to_lowercase();

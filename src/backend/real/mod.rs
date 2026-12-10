@@ -185,6 +185,10 @@ pub(crate) struct Inner {
     relabel: std::sync::atomic::AtomicBool,
     /// The Antigravity sign-in check the setup forms and runs share.
     agy: Arc<setup_ops::AgyCheck>,
+    /// Hand-off turns being started or run here, as (chat, agent, trigger):
+    /// the tool's start and the sync watcher both offer a fan-out's turns,
+    /// and each starts once.
+    handoffs_running: Mutex<std::collections::HashSet<(Uuid, Uuid, Uuid)>>,
 }
 
 /// The open device.
@@ -315,6 +319,7 @@ impl RealBackend {
             label: RwLock::new(stored_label.clone().unwrap_or_else(|| cfg.device_name.clone())),
             relabel: std::sync::atomic::AtomicBool::new(false),
             agy: Arc::default(),
+            handoffs_running: Mutex::new(std::collections::HashSet::new()),
             cfg,
             tx,
         });
