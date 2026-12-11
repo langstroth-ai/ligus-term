@@ -270,7 +270,7 @@ dependencies = [
  "regex",
  "rustc-hash",
  "shlex",
- "syn 2.0.119",
+ "syn 3.0.9",
 ]
 
 [[package]]
@@ -1990,8 +1990,8 @@ dependencies = [
 
 [[package]]
 name = "ligus-core"
-version = "0.7.0"
-source = "git+https://github.com/langstroth-ai/ligus?rev=c1b0ae93920897b58b1bd4b180cb599374123858#c1b0ae93920897b58b1bd4b180cb599374123858"
+version = "0.8.0"
+source = "git+https://github.com/langstroth-ai/ligus?tag=v0.8.0#40f97794ab8817f5daa1664e8aeee204c02183c9"
 dependencies = [
  "argon2",
  "base64",
@@ -2018,8 +2018,8 @@ dependencies = [
 
 [[package]]
 name = "ligus-forge"
-version = "0.7.0"
-source = "git+https://github.com/langstroth-ai/ligus?rev=c1b0ae93920897b58b1bd4b180cb599374123858#c1b0ae93920897b58b1bd4b180cb599374123858"
+version = "0.8.0"
+source = "git+https://github.com/langstroth-ai/ligus?tag=v0.8.0#40f97794ab8817f5daa1664e8aeee204c02183c9"
 dependencies = [
  "async-trait",
  "http",
@@ -2042,8 +2042,8 @@ dependencies = [
 
 [[package]]
 name = "ligus-proto"
-version = "0.7.0"
-source = "git+https://github.com/langstroth-ai/ligus?rev=c1b0ae93920897b58b1bd4b180cb599374123858#c1b0ae93920897b58b1bd4b180cb599374123858"
+version = "0.8.0"
+source = "git+https://github.com/langstroth-ai/ligus?tag=v0.8.0#40f97794ab8817f5daa1664e8aeee204c02183c9"
 dependencies = [
  "serde",
  "ts-rs",
@@ -2051,8 +2051,8 @@ dependencies = [
 
 [[package]]
 name = "ligus-runtime"
-version = "0.7.0"
-source = "git+https://github.com/langstroth-ai/ligus?rev=c1b0ae93920897b58b1bd4b180cb599374123858#c1b0ae93920897b58b1bd4b180cb599374123858"
+version = "0.8.0"
+source = "git+https://github.com/langstroth-ai/ligus?tag=v0.8.0#40f97794ab8817f5daa1664e8aeee204c02183c9"
 dependencies = [
  "aho-corasick",
  "anyhow",
