@@ -246,12 +246,41 @@ fn restore_local_models(list: &[ligus_runtime::host_config::LocalSource]) {
 }
 
 /// [`RealBackend::open`], keeping the tests' model servers in this
-/// process's host config (opening loads the data dir's `host.toml` over it).
+/// process's host config. Opening installs the data dir's `host.toml` as
+/// the process's, and tests running in parallel read it at any moment (a
+/// synced turn decides once whether this computer has the agent's model):
+/// so the servers go into this device's `host.toml` first, and opening
+/// never drops them, not even briefly.
 pub fn open_backend(cfg: RealConfig) -> std::result::Result<RealBackend, String> {
     let list = LOCAL_MODELS.lock().unwrap();
+    if !list.is_empty() {
+        list_in_host_toml(&cfg.data_dir, &list);
+    }
     let b = RealBackend::open(cfg);
     restore_local_models(&list);
     b
+}
+
+/// Add `list`'s model servers to `data_dir`'s `host.toml` (created
+/// owner-only, as lt creates the data dir).
+fn list_in_host_toml(data_dir: &Path, list: &[ligus_runtime::host_config::LocalSource]) {
+    use ligus_runtime::host_config::HostConfig;
+    std::fs::create_dir_all(data_dir).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(data_dir, std::fs::Permissions::from_mode(0o700)).unwrap();
+    }
+    let mut cfg = HostConfig::load(data_dir).unwrap();
+    let before = cfg.local.len();
+    for l in list {
+        if !cfg.local.iter().any(|x| x.name == l.name) {
+            cfg.local.push(l.clone());
+        }
+    }
+    if cfg.local.len() != before {
+        cfg.save(data_dir).unwrap();
+    }
 }
 
 /// A model server this machine lists in its `host.toml` (rules 4 keeps a

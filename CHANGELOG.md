@@ -4,6 +4,27 @@ All notable changes to `lt`, the Ligus terminal app (Ligus is short for
 ligustica). Versions follow [semver](https://semver.org); releases are on
 [GitHub](https://github.com/langstroth-ai/ligus-term/releases).
 
+## Unreleased
+
+### Added
+
+- **Agents can split work (fan-out).** On the Ligus crates after 0.7.0, an
+  agent can give 2 to 4 other agents one part each (`ligus_fan_out`). `lt`
+  runs the parts placed on this computer, whether the split was made here
+  or synced from another device, and runs the coordinator's gathering turn
+  here once every worker has answered. Each runs once, after the usual
+  placement, access and turn-claim checks.
+- **The split as a thread.** Under the coordinator's message, a line says
+  how far the split is ("Split into 2 parts · 1 of 2 answered"), then each
+  worker with its task and status, and each finished reply indented under
+  its worker; those replies leave the main flow.
+
+### Fixed
+
+- **Dependency advisories.** `serde_json` 1.0.157 (RUSTSEC-2026-0649 and
+  -0650, one a stack overflow on deeply nested untrusted JSON), and newer
+  `serde` and `ecdsa` in place of yanked releases.
+
 ## v0.7.0
 
 lt on the Ligus 0.7.0 crates (Ligus is short for ligustica): the workspace

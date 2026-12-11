@@ -44,6 +44,31 @@ pub fn allowed(refusal: Option<String>) -> Allowed {
 }
 
 /// A message, with its author as the transcript shows it.
+/// The workers message `anchor` started, when it split the work
+/// (`ligus_core::flow::fan_out`): each with its task, where it stands, and its
+/// reply once it has one.
+fn workers(s: &ChatSession, anchor: uuid::Uuid) -> Vec<crate::backend::model::Worker> {
+    use crate::backend::model::{Worker, WorkerStatus};
+    use ligus_core::flow::fan_out;
+    let Some(g) = fan_out::groups(s).into_iter().find(|g| g.anchor == anchor) else { return Vec::new() };
+    g.workers
+        .iter()
+        .map(|w| {
+            let failed = w.reply.and_then(|r| r.outcome.as_ref()).is_some_and(|o| o.status == ligus_core::outcome::ReplyStatus::Failed);
+            Worker {
+                handle: w.card.to_name.clone(),
+                task: w.card.fan_out.as_ref().map(|f| f.task.clone()).unwrap_or_else(|| w.card.task.clone()),
+                status: match (w.reply, failed) {
+                    (None, _) => WorkerStatus::Working,
+                    (Some(_), true) => WorkerStatus::Failed,
+                    (Some(_), false) => WorkerStatus::Done,
+                },
+                reply: w.reply.map(|r| MessageId::new(r.id.to_string())),
+            }
+        })
+        .collect()
+}
+
 pub fn message(s: &ChatSession, m: &ChatMessage) -> Message {
     let author = match m.role {
         MessageRole::System => Author::System,
@@ -71,6 +96,8 @@ pub fn message(s: &ChatSession, m: &ChatMessage) -> Message {
         at: ms(&s.display_at(m)),
         streaming: m.is_streaming,
         note: outcome_note(s, m),
+        thread_of: ligus_core::flow::fan_out::thread_anchor(s, m).map(|a| MessageId::new(a.to_string())),
+        workers: workers(s, m.id),
         tools: m
             .tool_calls
             .iter()

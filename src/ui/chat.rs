@@ -360,10 +360,23 @@ fn transcript_lines(s: &State, width: usize, t: &Theme) -> Vec<Line<'static>> {
         s.proposals.iter().filter(|p| p.chat.is_some() && p.chat.as_ref() == s.open_chat.as_ref()).collect();
     props.sort_by_key(|p| p.created_at);
     let mut next_prop = 0;
+    // Fan-out workers' replies are drawn in their coordinator's thread,
+    // under its message, when that message is here and lists them.
+    let threaded: std::collections::HashSet<&crate::backend::model::MessageId> = s
+        .transcript
+        .iter()
+        .flat_map(|m| m.workers.iter().filter_map(|w| w.reply.as_ref()))
+        .filter(|r| s.transcript.iter().any(|m| &m.id == *r && m.thread_of.is_some()))
+        .collect();
+    let mut drawn = 0;
     for (i, m) in s.transcript.iter().enumerate() {
-        if i > 0 {
+        if threaded.contains(&m.id) {
+            continue;
+        }
+        if drawn > 0 {
             out.push(Line::raw(""));
         }
+        drawn += 1;
         out.push(header(s, m, t));
         for call in &m.tools {
             out.extend(tool_lines(call, s.tools_expanded, body_w, t));
@@ -377,6 +390,9 @@ fn transcript_lines(s: &State, width: usize, t: &Theme) -> Vec<Line<'static>> {
         }
         if let Some(n) = &m.note {
             out.extend(note_lines(s, n, body_w, t));
+        }
+        if !m.workers.is_empty() {
+            out.extend(worker_lines(s, m, body_w, t));
         }
         for a in s.asks.iter().filter(|a| a.turn.as_ref() == Some(&m.id)) {
             out.push(Line::raw(""));
@@ -395,6 +411,48 @@ fn transcript_lines(s: &State, width: usize, t: &Theme) -> Vec<Line<'static>> {
     for a in s.asks.iter().filter(|a| !a.turn.as_ref().is_some_and(|t| s.transcript.iter().any(|m| &m.id == t))) {
         out.push(Line::raw(""));
         out.extend(ask_lines(s, a, body_w, t));
+    }
+    out
+}
+
+/// The workers a coordinator's message started, as its thread under it: a
+/// summary line, then each worker with its task and where it stands, and
+/// the reply of each one that has answered, indented beneath it.
+fn worker_lines(s: &State, m: &crate::backend::model::Message, width: usize, t: &Theme) -> Vec<Line<'static>> {
+    use crate::backend::model::WorkerStatus;
+    let rail = || Span::styled("  │ ", t.dim());
+    let total = m.workers.len();
+    let answered = m.workers.iter().filter(|w| w.status != WorkerStatus::Working).count();
+    let failed = m.workers.iter().filter(|w| w.status == WorkerStatus::Failed).count();
+    let summary = match (answered == total, failed) {
+        (true, 0) => format!("Split into {total} parts · all {total} done"),
+        (true, f) => format!("Split into {total} parts · all {total} answered · {f} failed"),
+        (false, _) => format!("Split into {total} parts · {answered} of {total} answered"),
+    };
+    let mut out = vec![Line::raw(""), Line::from(vec![rail(), Span::styled(summary, t.dim())])];
+    let inner_w = width.saturating_sub(6).max(10);
+    for w in &m.workers {
+        let (status, style) = match w.status {
+            WorkerStatus::Working => ("working…", t.dim()),
+            WorkerStatus::Done => ("done", t.fg(t.good)),
+            WorkerStatus::Failed => ("failed", t.fg(t.bad)),
+        };
+        let lead = format!("@{} ", w.handle);
+        let task_room = width.saturating_sub(lead.width() + status.width() + 9).max(8);
+        out.push(Line::from(vec![
+            rail(),
+            Span::styled(lead, t.fg(t.agent).add_modifier(Modifier::BOLD)),
+            Span::styled(format!("{} · ", trunc(w.task.lines().next().unwrap_or(""), task_room)), t.dim()),
+            Span::styled(status, style),
+        ]));
+        let reply = w.reply.as_ref().and_then(|r| s.transcript.iter().find(|x| &x.id == r));
+        if let Some(r) = reply.filter(|r| !r.text.trim().is_empty()) {
+            for l in markdown_lines(&r.text, inner_w, t) {
+                let mut spans = vec![rail()];
+                spans.extend(l.spans);
+                out.push(Line::from(spans));
+            }
+        }
     }
     out
 }

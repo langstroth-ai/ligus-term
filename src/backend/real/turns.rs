@@ -381,6 +381,48 @@ pub fn guard_turn(
 }
 
 /// Run `plan` in the background.
+/// Start agent `agent`'s hand-off turn answering `trigger` in chat `sid`,
+/// when it is this device's to run ([`plan_handoff`]: placement, access,
+/// the turn claim), at most once while it runs here.
+pub fn start_handoff(inner: Arc<Inner>, ws: Uuid, sid: Uuid, agent: Uuid, trigger: Uuid) {
+    let key = (sid, agent, trigger);
+    if !super::lock(&inner.handoffs_running).insert(key) {
+        return;
+    }
+    tokio::spawn(async move {
+        match blocking(&inner, move |i| plan_handoff(i, ws, sid, agent, trigger)).await {
+            Ok(Some(plan)) => {
+                if let Err(e) = run_turn(&inner, &plan).await {
+                    tracing_like(&inner, &plan, &e.0);
+                }
+            }
+            Ok(None) => {}
+            Err(e) => inner.emit(Event::Sync { workspace: WorkspaceId::new(ws.to_string()), status: format!("hand-off failed: {e}") }),
+        }
+        super::lock(&inner.handoffs_running).remove(&key);
+    });
+}
+
+/// The fan-out turns waiting in a chat (`ligus_core::flow::fan_out`), as
+/// (agent, trigger): each worker that hasn't answered its coordinator's
+/// message, and the coordinator's gathering turn once all have. Read from
+/// the synced chat, so every device agrees; [`start_handoff`] runs the ones
+/// placed here.
+pub fn fan_out_turns(s: &ligus_core::ChatSession) -> Vec<(Uuid, Uuid)> {
+    use ligus_core::flow::fan_out;
+    if s.cascade_depth() >= ligus_core::MAX_CASCADE_DEPTH {
+        return Vec::new();
+    }
+    let mut out: Vec<(Uuid, Uuid)> =
+        fan_out::groups(s).iter().flat_map(|g| g.workers.iter().filter(|w| w.reply.is_none()).map(|w| (w.agent, g.anchor))).collect();
+    // A worker whose reply is streaming has started somewhere.
+    out.retain(|(agent, anchor)| {
+        !s.messages.iter().any(|m| m.responder_id == Some(*agent) && m.reply_to_message_id == Some(*anchor) && !m.superseded)
+    });
+    out.extend(fan_out::pending_joins(s).into_iter().map(|j| (j.coordinator, j.trigger)));
+    out
+}
+
 pub fn spawn_turn(inner: Arc<Inner>, plan: Plan) {
     tokio::spawn(async move {
         if let Err(e) = run_turn(&inner, &plan).await {
@@ -581,15 +623,7 @@ impl LigusHost for TermLigusHost {
 
     fn start_turn(&self, chat: Uuid, agent: Uuid, trigger: Uuid) {
         let Some(inner) = self.inner.upgrade() else { return };
-        let ws = self.ws;
-        let i = inner.clone();
-        tokio::spawn(async move {
-            match blocking(&i, move |i| plan_handoff(i, ws, chat, agent, trigger)).await {
-                Ok(Some(plan)) => spawn_turn(inner, plan),
-                Ok(None) => {}
-                Err(e) => inner.emit(Event::Sync { workspace: WorkspaceId::new(ws.to_string()), status: format!("hand-off failed: {e}") }),
-            }
-        });
+        start_handoff(inner, self.ws, chat, agent, trigger);
     }
 
     fn ask_posted(&self, chat: Uuid, _ask: &ligus_core::flow::HumanAsk) {
@@ -912,6 +946,48 @@ impl TermHost {
 mod tests {
     use super::*;
     use ligus_core::{ActorIdentity, ActorKind, SigningKeypair};
+
+    /// A coordinator's split, read from the chat: each worker's turn until it
+    /// has started, then the coordinator's gathering turn once all have
+    /// answered, and nothing once it has gathered.
+    #[test]
+    fn fan_out_turns_are_the_workers_then_the_gathering_turn() {
+        use ligus_core::{ChatMessage, MessageRole, flow::FlowRecord};
+        let mut s = ChatSession::new("t", Uuid::new_v4(), "rt");
+        let (lead, a, b, group) = (Uuid::new_v4(), Uuid::new_v4(), Uuid::new_v4(), Uuid::new_v4());
+        let reply = |agent: Uuid, to: Uuid, body: &str| {
+            let mut m = ChatMessage::new(MessageRole::Agent, "x", body);
+            (m.responder_id, m.reply_to_message_id) = (Some(agent), Some(to));
+            m
+        };
+        let ask = ChatMessage::new(MessageRole::User, "ana", "@lead split it");
+        let anchor = reply(lead, ask.id, "Splitting this.");
+        let anchor_id = anchor.id;
+        s.messages.extend([ask, anchor]);
+        for (to, name) in [(a, "a"), (b, "b")] {
+            let card: ligus_core::flow::HandoffCard = serde_json::from_value(serde_json::json!({
+                "id": Uuid::new_v4(), "from": lead.to_string(), "to": to.to_string(), "fromName": "lead", "toName": name,
+                "messageId": anchor_id, "task": "part", "taskClass": "general", "via": "tool", "atMs": 1,
+                "fanOut": {"group": group, "workers": 2, "task": format!("part for {name}")}
+            }))
+            .unwrap();
+            s.flow.apply(&FlowRecord::Handoff(card));
+        }
+        assert_eq!(fan_out_turns(&s), [(a, anchor_id), (b, anchor_id)]);
+        // @a has started (its reply streams): only @b is still to start.
+        let mut ra = reply(a, anchor_id, "");
+        ra.is_streaming = true;
+        let ra_id = ra.id;
+        s.messages.push(ra);
+        assert_eq!(fan_out_turns(&s), [(b, anchor_id)]);
+        s.messages.iter_mut().find(|m| m.id == ra_id).unwrap().is_streaming = false;
+        let rb = reply(b, anchor_id, "b done");
+        let rb_id = rb.id;
+        s.messages.push(rb);
+        assert_eq!(fan_out_turns(&s), [(lead, rb_id)], "the coordinator gathers");
+        s.messages.push(reply(lead, rb_id, "Both parts are in."));
+        assert!(fan_out_turns(&s).is_empty(), "gathered once");
+    }
     use ligus_runtime::author_gate::GatePlan;
     use ligus_runtime::{ChatService, EventStore};
 
